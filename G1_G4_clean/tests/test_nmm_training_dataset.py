@@ -127,7 +127,7 @@ class NMMTrainingDatasetTests(unittest.TestCase):
         self.build(source_mode='selected',background_bank_dirs=[bg],source_snr_db=10)
         sample=NMMRecipeDataset(self.root/'index',self.backend)[0]
         self.assertEqual(sample['manifest']['background_policy'],'independent_rest')
-        self.assertEqual(len(sample['manifest']['parent_data_group_ids']),2)
+        self.assertEqual(len(sample['manifest']['parent_data_group_ids']),4)
         self.assertAlmostEqual(sample['manifest']['realized_source_snr_db'],10)
 
     def test_threaded_batch_and_bounded_prefetch_equal_serial(self):

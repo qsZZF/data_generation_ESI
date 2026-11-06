@@ -21,7 +21,7 @@ from Simulation_G1.spatial import SpatialDynamicsConfig, resolve_spatial_config
 from Simulation_G1.amplitude import validate_amplitude_settings
 from Simulation_G1.real_noise import load_noise_window
 from Simulation_G2.g2_simulation_core import G2SourceSimulator, load_projection_matrix
-from Simulation_G2.nmm_bank import prepare_bank_segment, projection_hash, parent_group_ids
+from Simulation_G2.nmm_bank import noise_stream_ids, prepare_bank_segment, projection_hash, parent_group_ids
 from Simulation_G2.nmm_mixing import (mix_sources, make_sensors, disjoint_baseline_start,
                                      project_baseline, apply_physical_source_amplitude, validate_sensor_snr_settings)
 from Simulation_G3.atlas_profiles import get_atlas_profile
@@ -394,10 +394,11 @@ class NMMSourceSimulator:
         arrays.update(sensor_arrays)
         arrays['time_ms'] = np.arange(foreground.shape[1]) * 1000 / config.srate
         parents = [entry['simulation_group_id']]
-        data_parents=set(parent_group_ids(entry))
+        data_parents=set(parent_group_ids(entry))|set(noise_stream_ids(entry))
         if background_entry:
             parents.append(background_entry['simulation_group_id'])
             data_parents.update(parent_group_ids(background_entry))
+            data_parents.update(noise_stream_ids(background_entry))
         if real_noise_provenance:
             data_parents.update(real_noise_provenance.get('parent_data_group_ids',[real_noise_provenance['parent_group_id']]))
         manifest = dict(generator_type='Unified_G2_G3_NMM', config=asdict(config),

@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from dataclasses import asdict, dataclass, field
+from fractions import Fraction
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -66,7 +67,9 @@ def prepare_nmm_clip(clip: Array, srate: float, time_window: tuple[float, float]
     if clip.ndim != 2 or clip.shape[1] != int(NMM_SRATE_HZ * NMM_DURATION_S) or not np.isfinite(clip).all():
         raise ValueError("Expected a finite regions-by-500 native NMM clip")
     if round(n_samples) != clip.shape[1]:
-        clip = scipy.signal.resample(clip, num=round(n_samples), axis=1)
+        # NMM clips are not periodic: FFT resampling would ring at both ends.
+        ratio = Fraction(round(n_samples), clip.shape[1])
+        clip = scipy.signal.resample_poly(clip, ratio.numerator, ratio.denominator, axis=1, padtype="line")
     return clip
 
 
