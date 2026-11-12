@@ -135,7 +135,7 @@ class UnifiedNMMTests(unittest.TestCase):
         self.assertEqual(a['start_sample'], b['start_sample'])
         self.assertEqual(a['n_samples'], 200)
         self.assertEqual(a['baseline_stop_sample'], a['event_start_sample'])
-        self.assertEqual(len(first['manifest']['parent_data_group_ids']), 3)
+        self.assertEqual(len(first['manifest']['parent_data_group_ids']), 5)
 
     def test_saved_sample_contains_component_truth_and_refuses_overwrite(self):
         metadata = self.sim.save_sample(self.root / 'out', self.config)

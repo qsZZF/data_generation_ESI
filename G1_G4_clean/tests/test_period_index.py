@@ -138,7 +138,7 @@ class PeriodIndexTests(unittest.TestCase):
         row = self.rows()[0]
         self.assertEqual(row["background"]["sample_id"], "rest")
         self.assertIn(foreground["simulation_group_id"], row["parent_data_group_ids"])
-        self.assertEqual(len(row["parent_data_group_ids"]), 2)
+        self.assertEqual(len(row["parent_data_group_ids"]), 4)
         self.assertLessEqual(row["background"]["stop_sample"], 40)
         self.assertGreaterEqual(row["background"]["start_sample"], 0)
 

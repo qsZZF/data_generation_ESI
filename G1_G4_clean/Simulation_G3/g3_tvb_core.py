@@ -4,11 +4,12 @@ import json
 import os
 import sys
 from dataclasses import dataclass, field
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-from scipy.signal import resample
+from scipy.signal import resample_poly
 
 if __package__ in {None, ""}:
     from atlas_profiles import ATLAS_CHOICES, get_atlas_profile, validate_atlas_connectivity, load_connectivity_metadata
@@ -354,8 +355,16 @@ class TVBSourceGenerator:
         n_samples = int(round(sample_count))
         if n_samples < 1 or not np.isclose(sample_count, n_samples, rtol=0, atol=1e-7):
             raise ValueError("Retained duration must contain a whole number of output samples")
-        resampled = resample(region_source, num=n_samples, axis=1)
-        new_time = np.arange(n_samples, dtype=float) * (1000.0 / output_srate_hz)
+        # PSP trajectories are not periodic: FFT resampling would ring at both ends.
+        native_rate = time_ms.size * 1000.0 / duration_ms
+        ratio = Fraction(float(output_srate_hz / native_rate)).limit_denominator(1_000_000)
+        if not np.isclose(float(ratio), output_srate_hz / native_rate, rtol=1e-10, atol=0):
+            raise ValueError("Sampling rates do not admit an accurate rational resampling ratio")
+        resampled = (region_source.copy() if ratio == 1 else
+                     resample_poly(region_source, ratio.numerator, ratio.denominator, axis=1, padtype="line"))
+        if resampled.shape[1] != n_samples:
+            raise ValueError("Resampled TVB length differs from the requested duration")
+        new_time =np.arange(n_samples, dtype=float) * (1000.0 / output_srate_hz)
         return new_time, resampled
 
     @staticmethod

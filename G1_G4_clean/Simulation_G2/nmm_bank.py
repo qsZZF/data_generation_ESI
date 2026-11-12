@@ -91,6 +91,25 @@ def parent_group_ids(entry):
     return sorted(parents)
 
 
+def noise_stream_ids(entry):
+    """Name the seeded stochastic stream a recording shares with same-seed runs.
+
+    One seed drives the same noise under different presets, active regions and
+    code versions, so non-active regions can nearly repeat across those runs.
+    simulation_group_id differs for them. Split grouping must add this identity.
+    It is kept out of parent_group_ids so existing period indices still replay.
+    """
+    manifest = entry.get("manifest") or {}
+    seed = manifest.get("random_seed")
+    if seed is None:
+        seed = (entry.get("provenance") or {}).get("config", {}).get("random_seed")
+    if type(seed) is not int or seed < 0:
+        return []
+    model = manifest.get("model")
+    model_class = model.get("class") if isinstance(model, dict) else None
+    return [f"noise_stream:{model_class or 'unspecified'}:{seed}"]
+
+
 def initialize_bank(path, *, atlas_id, n_regions, projection_sha256, schema_version=1):
     if (not isinstance(n_regions, (int, np.integer)) or isinstance(n_regions, bool) or n_regions < 1
             or not isinstance(atlas_id, str) or not atlas_id

@@ -1,5 +1,14 @@
 # Unified G3 generation / G2 replay
 
+## Seeds and resampling
+
+Recordings with the same `random_seed` and model class share one noise stream, even under
+different presets or active regions. Period splits keep them in one fold through
+`noise_stream_ids`, so give independent recordings distinct seeds. A plan with too few
+independent seeds for its positive folds stops with "Not enough independent parent groups".
+TVB output and legacy clips use polyphase resampling because trajectories are not periodic.
+New output differs from banks made with FFT resampling; old banks replay unchanged by ID.
+
 ## Period index and training dataset (2026-10-24)
 
 The offline path is now `G3 generation → training-bank conversion → period index

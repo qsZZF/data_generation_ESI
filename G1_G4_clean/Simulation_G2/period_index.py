@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .nmm_bank import read_bank, parent_group_ids
+from .nmm_bank import noise_stream_ids, read_bank, parent_group_ids
 from .nmm_mixing import disjoint_baseline_start, validate_sensor_snr_settings
 from Simulation_G1.noise_covariance import baseline_sample_count
 from Simulation_G1.real_noise import load_noise_registry
@@ -25,11 +25,11 @@ def _sha256(path):
 
 
 def _parents(entry):
-    """Include inherited data identities, even when a trajectory has a new seed."""
+    """Include inherited data and shared noise-stream identities in split grouping."""
     group = entry.get("simulation_group_id")
     if not isinstance(group, str) or not group:
         raise ValueError("Each recording needs a simulation_group_id")
-    return set(parent_group_ids(entry))
+    return set(parent_group_ids(entry)) | set(noise_stream_ids(entry))
 
 
 def _components(records):
