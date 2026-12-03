@@ -205,7 +205,7 @@ def _integrate(parameters, targets, sources, weights, delay_steps, dt, warmup_st
 def simulate(parameters, connectivity, *, duration_s=2.0, warmup_s=1.0,
              sampling_rate_hz=256.0, dt_ms=0.5, seed=0,
              connectivity_orientation="target_source", connectivity_mode="raw",
-             drive_sampling_hz=256.0, drive_mode="shared", drive_correlation=None):
+             drive_sampling_hz=256.0, drive_mode="shared", drive_correlation=None, drive_fn=None):
     """Return raw source PSP (regions,time) in mV, relative time, and metadata.
 
     Connectivity must contain dimensionless weights in [0,2]. ``max`` mode
@@ -221,6 +221,10 @@ def simulate(parameters, connectivity, *, duration_s=2.0, warmup_s=1.0,
     regions separately; ``mixed`` has pairwise input correlation rho (default
     0.15) with unchanged marginal mean/variance. Output correlations need not
     equal rho because regional dynamics and coupling also shape synchrony.
+    ``drive_fn`` (T2.05/T2.11 ESI mode; None = the default Gaussian drive, bit-identical to before) replaces the
+    external input: ``drive_fn(n_drive_samples, n_regions, drive_sampling_hz) -> (n_drive_samples, n_regions)``
+    rates in s^-1 on the fixed drive grid (sample 0 at the start of the warm-up). It must carry a ``name``
+    attribute, recorded in the metadata. The inversion bank never passes it.
     """
     drive_settings = drive_config(drive_mode, drive_correlation)
     for name, value in (("duration_s", duration_s), ("sampling_rate_hz", sampling_rate_hz),
@@ -288,8 +292,13 @@ def simulate(parameters, connectivity, *, duration_s=2.0, warmup_s=1.0,
     warmup_steps = int(math.ceil(warmup_s * internal_rate - 1e-10))
     saved_steps = int(math.ceil(n_samples * internal_rate / sampling_rate_hz - 1e-10))
     total_steps = warmup_steps + saved_steps
-    drive = _generate_drive(seed, int(math.ceil(total_steps / stride)), n_regions,
-                            drive_mode, drive_settings["drive_correlation"])
+    n_drive = int(math.ceil(total_steps / stride))
+    if drive_fn is None:
+        drive = _generate_drive(seed, n_drive, n_regions, drive_mode, drive_settings["drive_correlation"])
+    else:
+        drive = np.ascontiguousarray(drive_fn(n_drive, n_regions, float(drive_sampling_hz)), dtype=float)
+        if drive.shape != (n_drive, n_regions) or not np.isfinite(drive).all():
+            raise ValueError(f"drive_fn must return finite rates of shape ({n_drive}, {n_regions})")
     targets, sources = np.nonzero(matrix)
     weights = matrix[targets, sources]
     native = _integrate(np.ascontiguousarray(values), targets, sources,
@@ -322,4 +331,6 @@ def simulate(parameters, connectivity, *, duration_s=2.0, warmup_s=1.0,
         "initial_state": "zero", "coupling_statistics": "cumulative_population_Welford",
         "parameter_roundoff_repairs": roundoff_repairs,
     }
+    if drive_fn is not None:
+        meta["drive"] = f"override:{getattr(drive_fn, 'name', 'unnamed')}"
     return source, time, meta

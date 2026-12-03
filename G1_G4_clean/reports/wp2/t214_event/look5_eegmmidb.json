@@ -1,0 +1,895 @@
+{
+ "gate": {
+  "n_rows": 1176,
+  "ranges": {
+   "snr_db": [
+    -14.0,
+    5.0
+   ],
+   "erd_depth": [
+    0.4,
+    0.9
+   ],
+   "ipsi_ratio": [
+    0.5,
+    1.0
+   ]
+  },
+  "statistics": {
+   "mu_erd_contra": {
+    "cls": "signal",
+    "S": 0.3265726468139212,
+    "position": NaN,
+    "position_pass": false,
+    "width": 0.9938554875800227,
+    "width_ci": [
+     0.9216455184957333,
+     1.0763868428448726
+    ],
+    "width_pass": true,
+    "covered": 15,
+    "need": 15,
+    "n": 18,
+    "coverage_pass": true,
+    "sim_median": -0.30822498540018606,
+    "real_median": NaN,
+    "per_subject": {
+     "sub-018": {
+      "value": -0.3010239502066697,
+      "covered": true
+     },
+     "sub-030": {
+      "value": -0.25426896085400175,
+      "covered": true
+     },
+     "sub-040": {
+      "value": -0.05910323164968127,
+      "covered": true
+     },
+     "sub-046": {
+      "value": -0.19309607078855173,
+      "covered": true
+     },
+     "sub-051": {
+      "value": -0.1972116336186657,
+      "covered": true
+     },
+     "sub-057": {
+      "value": -0.38771118465367205,
+      "covered": true
+     },
+     "sub-061": {
+      "value": -0.1116457599755246,
+      "covered": true
+     },
+     "sub-062": {
+      "value": -0.6281076533720418,
+      "covered": true
+     },
+     "sub-064": {
+      "value": -0.3386366366981891,
+      "covered": true
+     },
+     "sub-070": {
+      "value": -0.1771444459283112,
+      "covered": true
+     },
+     "sub-071": {
+      "value": -0.30542982402396535,
+      "covered": true
+     },
+     "sub-079": {
+      "value": -0.21040363441137436,
+      "covered": true
+     },
+     "sub-081": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-096": {
+      "value": -0.16339261497646937,
+      "covered": true
+     },
+     "sub-097": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-101": {
+      "value": 0.10982855897915725,
+      "covered": false
+     },
+     "sub-102": {
+      "value": -0.21931975157837275,
+      "covered": true
+     },
+     "sub-103": {
+      "value": -0.3338222925744078,
+      "covered": true
+     }
+    },
+    "pass": false
+   },
+   "mu_lateralization": {
+    "cls": "signal",
+    "S": 0.26794889713215175,
+    "position": NaN,
+    "position_pass": false,
+    "width": 1.0351583551474126,
+    "width_ci": [
+     0.955554213743819,
+     1.0973872512142608
+    ],
+    "width_pass": true,
+    "covered": 16,
+    "need": 15,
+    "n": 18,
+    "coverage_pass": true,
+    "sim_median": -0.08192749787295311,
+    "real_median": NaN,
+    "per_subject": {
+     "sub-018": {
+      "value": 0.0584824865208681,
+      "covered": true
+     },
+     "sub-030": {
+      "value": 0.03437786232823849,
+      "covered": true
+     },
+     "sub-040": {
+      "value": 0.007740859924058041,
+      "covered": true
+     },
+     "sub-046": {
+      "value": -0.17311375413606395,
+      "covered": true
+     },
+     "sub-051": {
+      "value": 0.03249555654541156,
+      "covered": true
+     },
+     "sub-057": {
+      "value": -0.026499267348910935,
+      "covered": true
+     },
+     "sub-061": {
+      "value": -0.04872261453637264,
+      "covered": true
+     },
+     "sub-062": {
+      "value": -0.22081366059672847,
+      "covered": true
+     },
+     "sub-064": {
+      "value": -0.007588567713906508,
+      "covered": true
+     },
+     "sub-070": {
+      "value": -0.015273099269238588,
+      "covered": true
+     },
+     "sub-071": {
+      "value": -0.2585997161917663,
+      "covered": true
+     },
+     "sub-079": {
+      "value": -0.04666827327226519,
+      "covered": true
+     },
+     "sub-081": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-096": {
+      "value": 0.01745935482085416,
+      "covered": true
+     },
+     "sub-097": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-101": {
+      "value": 0.056865380235518126,
+      "covered": true
+     },
+     "sub-102": {
+      "value": -0.15798148971934717,
+      "covered": true
+     },
+     "sub-103": {
+      "value": -0.015583933091820552,
+      "covered": true
+     }
+    },
+    "pass": false
+   },
+   "mu_erd_ipsi": {
+    "cls": "report_only",
+    "S": 0.27393790825682934,
+    "position": NaN,
+    "position_pass": false,
+    "width": 0.9886174266013752,
+    "width_ci": [
+     0.90891104195844,
+     1.048420988444728
+    ],
+    "width_pass": true,
+    "covered": 16,
+    "need": 15,
+    "n": 18,
+    "coverage_pass": true,
+    "sim_median": -0.23708145733063396,
+    "real_median": NaN,
+    "per_subject": {
+     "sub-018": {
+      "value": -0.35801595688157983,
+      "covered": true
+     },
+     "sub-030": {
+      "value": -0.2704084419088088,
+      "covered": true
+     },
+     "sub-040": {
+      "value": -0.06684409157373931,
+      "covered": true
+     },
+     "sub-046": {
+      "value": -0.006150036983300411,
+      "covered": true
+     },
+     "sub-051": {
+      "value": -0.21068743907757115,
+      "covered": true
+     },
+     "sub-057": {
+      "value": -0.21822506732213412,
+      "covered": true
+     },
+     "sub-061": {
+      "value": -0.14116277767886898,
+      "covered": true
+     },
+     "sub-062": {
+      "value": -0.4184234112286745,
+      "covered": true
+     },
+     "sub-064": {
+      "value": -0.3502360168079647,
+      "covered": true
+     },
+     "sub-070": {
+      "value": -0.1710195320481619,
+      "covered": true
+     },
+     "sub-071": {
+      "value": -0.04872933673426727,
+      "covered": true
+     },
+     "sub-079": {
+      "value": -0.16373536113910916,
+      "covered": true
+     },
+     "sub-081": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-096": {
+      "value": -0.19764737981084762,
+      "covered": true
+     },
+     "sub-097": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-101": {
+      "value": 0.01517880527602817,
+      "covered": true
+     },
+     "sub-102": {
+      "value": -0.054245705834793025,
+      "covered": true
+     },
+     "sub-103": {
+      "value": -0.3073977966608874,
+      "covered": true
+     }
+    },
+    "pass": null
+   },
+   "beta_erd_contra": {
+    "cls": "report_only",
+    "S": 0.2428100363556535,
+    "position": NaN,
+    "position_pass": false,
+    "width": 1.1846042256423597,
+    "width_ci": [
+     1.109818990906602,
+     1.2459373070808357
+    ],
+    "width_pass": true,
+    "covered": 16,
+    "need": 15,
+    "n": 18,
+    "coverage_pass": true,
+    "sim_median": -0.23527945348419857,
+    "real_median": NaN,
+    "per_subject": {
+     "sub-018": {
+      "value": -0.2117739601376959,
+      "covered": true
+     },
+     "sub-030": {
+      "value": -0.32112975956918666,
+      "covered": true
+     },
+     "sub-040": {
+      "value": -0.16325035206715607,
+      "covered": true
+     },
+     "sub-046": {
+      "value": -0.11407028477815892,
+      "covered": true
+     },
+     "sub-051": {
+      "value": -0.3458297159298317,
+      "covered": true
+     },
+     "sub-057": {
+      "value": -0.4453882968722787,
+      "covered": true
+     },
+     "sub-061": {
+      "value": -0.19913095801220188,
+      "covered": true
+     },
+     "sub-062": {
+      "value": -0.40053266289945416,
+      "covered": true
+     },
+     "sub-064": {
+      "value": -0.39876136148377916,
+      "covered": true
+     },
+     "sub-070": {
+      "value": -0.2929358505662938,
+      "covered": true
+     },
+     "sub-071": {
+      "value": -0.19311803618819479,
+      "covered": true
+     },
+     "sub-079": {
+      "value": -0.20531260469843385,
+      "covered": true
+     },
+     "sub-081": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-096": {
+      "value": -0.25765196574390725,
+      "covered": true
+     },
+     "sub-097": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-101": {
+      "value": -0.16142894256715237,
+      "covered": true
+     },
+     "sub-102": {
+      "value": -0.4782315372854816,
+      "covered": true
+     },
+     "sub-103": {
+      "value": -0.285334884531621,
+      "covered": true
+     }
+    },
+    "pass": null
+   },
+   "beta_lateralization": {
+    "cls": "report_only",
+    "S": 0.2239937374268079,
+    "position": NaN,
+    "position_pass": false,
+    "width": 0.9674811841181776,
+    "width_ci": [
+     0.9091063332036903,
+     1.041331578846061
+    ],
+    "width_pass": true,
+    "covered": 16,
+    "need": 15,
+    "n": 18,
+    "coverage_pass": true,
+    "sim_median": -0.05393150130356176,
+    "real_median": NaN,
+    "per_subject": {
+     "sub-018": {
+      "value": -0.034110213910613696,
+      "covered": true
+     },
+     "sub-030": {
+      "value": -0.011556405844773826,
+      "covered": true
+     },
+     "sub-040": {
+      "value": -0.08498252192671073,
+      "covered": true
+     },
+     "sub-046": {
+      "value": -0.06954556861511728,
+      "covered": true
+     },
+     "sub-051": {
+      "value": -0.06618740813631216,
+      "covered": true
+     },
+     "sub-057": {
+      "value": -0.15082079268395077,
+      "covered": true
+     },
+     "sub-061": {
+      "value": -0.09478567658180936,
+      "covered": true
+     },
+     "sub-062": {
+      "value": -0.05029495427756028,
+      "covered": true
+     },
+     "sub-064": {
+      "value": -0.06126832335510263,
+      "covered": true
+     },
+     "sub-070": {
+      "value": -0.04519408977773215,
+      "covered": true
+     },
+     "sub-071": {
+      "value": -0.10666737869571238,
+      "covered": true
+     },
+     "sub-079": {
+      "value": -0.13566361108182545,
+      "covered": true
+     },
+     "sub-081": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-096": {
+      "value": 0.05077351357523742,
+      "covered": true
+     },
+     "sub-097": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-101": {
+      "value": -0.004247646059361246,
+      "covered": true
+     },
+     "sub-102": {
+      "value": -0.11120281074883068,
+      "covered": true
+     },
+     "sub-103": {
+      "value": -0.1596329356249596,
+      "covered": true
+     }
+    },
+    "pass": null
+   },
+   "mu_onset_ms": {
+    "cls": "report_only",
+    "S": 39.0625,
+    "position": NaN,
+    "position_pass": false,
+    "width": 0.0,
+    "width_ci": [
+     0.0,
+     0.0
+    ],
+    "width_pass": false,
+    "covered": 15,
+    "need": 15,
+    "n": 18,
+    "coverage_pass": true,
+    "sim_median": 0.0,
+    "real_median": NaN,
+    "per_subject": {
+     "sub-018": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-030": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-040": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-046": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-051": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-057": {
+      "value": 187.5,
+      "covered": true
+     },
+     "sub-061": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-062": {
+      "value": 125.0,
+      "covered": true
+     },
+     "sub-064": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-070": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-071": {
+      "value": 488.28125,
+      "covered": false
+     },
+     "sub-079": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-081": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-096": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-097": {
+      "value": NaN,
+      "covered": false
+     },
+     "sub-101": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-102": {
+      "value": 0.0,
+      "covered": true
+     },
+     "sub-103": {
+      "value": 0.0,
+      "covered": true
+     }
+    },
+    "pass": null
+   }
+  },
+  "core_failures": [
+   "mu_erd_contra",
+   "mu_lateralization"
+  ],
+  "below_min": false
+ },
+ "kfold_report_only": {
+  "k": 10,
+  "folds": [
+   {
+    "held_out": [
+     "sub-015",
+     "sub-011",
+     "sub-102",
+     "sub-094",
+     "sub-081",
+     "sub-072"
+    ],
+    "ranges": {
+     "snr_db": [
+      -12.0,
+      15.0
+     ],
+     "erd_depth": [
+      0.0,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 2697,
+    "report_only": false
+   },
+   {
+    "held_out": [
+     "sub-093",
+     "sub-052",
+     "sub-080",
+     "sub-068",
+     "sub-026",
+     "sub-044"
+    ],
+    "ranges": {
+     "snr_db": [
+      -10.0,
+      13.0
+     ],
+     "erd_depth": [
+      0.0,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 2181,
+    "report_only": false
+   },
+   {
+    "held_out": [
+     "sub-071",
+     "sub-064",
+     "sub-079",
+     "sub-096",
+     "sub-082",
+     "sub-040"
+    ],
+    "ranges": {
+     "snr_db": [
+      -14.0,
+      5.0
+     ],
+     "erd_depth": [
+      0.3,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 1364,
+    "report_only": false
+   },
+   {
+    "held_out": [
+     "sub-041",
+     "sub-029",
+     "sub-046",
+     "sub-023",
+     "sub-033"
+    ],
+    "ranges": {
+     "snr_db": [
+      -12.0,
+      15.0
+     ],
+     "erd_depth": [
+      0.0,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 2704,
+    "report_only": false
+   },
+   {
+    "held_out": [
+     "sub-107",
+     "sub-078",
+     "sub-018",
+     "sub-097",
+     "sub-057"
+    ],
+    "ranges": {
+     "snr_db": [
+      -15.0,
+      6.0
+     ],
+     "erd_depth": [
+      0.3,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 1461,
+    "report_only": false
+   },
+   {
+    "held_out": [
+     "sub-070",
+     "sub-042",
+     "sub-061",
+     "sub-099",
+     "sub-049"
+    ],
+    "ranges": {
+     "snr_db": [
+      -12.0,
+      12.0
+     ],
+     "erd_depth": [
+      0.1,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 2209,
+    "report_only": false
+   },
+   {
+    "held_out": [
+     "sub-106",
+     "sub-098",
+     "sub-039",
+     "sub-103",
+     "sub-074"
+    ],
+    "ranges": {
+     "snr_db": [
+      -13.0,
+      15.0
+     ],
+     "erd_depth": [
+      0.0,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 2819,
+    "report_only": false
+   },
+   {
+    "held_out": [
+     "sub-034",
+     "sub-075",
+     "sub-051",
+     "sub-019",
+     "sub-038"
+    ],
+    "ranges": {
+     "snr_db": [
+      -15.0,
+      15.0
+     ],
+     "erd_depth": [
+      0.1,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 2679,
+    "report_only": false
+   },
+   {
+    "held_out": [
+     "sub-004",
+     "sub-062",
+     "sub-021",
+     "sub-087",
+     "sub-010"
+    ],
+    "ranges": {
+     "snr_db": [
+      -11.0,
+      13.0
+     ],
+     "erd_depth": [
+      0.0,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 2442,
+    "report_only": false
+   },
+   {
+    "held_out": [
+     "sub-045",
+     "sub-020",
+     "sub-101",
+     "sub-083",
+     "sub-030"
+    ],
+    "ranges": {
+     "snr_db": [
+      -15.0,
+      6.0
+     ],
+     "erd_depth": [
+      0.3,
+      0.9
+     ],
+     "ipsi_ratio": [
+      0.5,
+      1.0
+     ]
+    },
+    "n_rows": 1417,
+    "report_only": false
+   }
+  ],
+  "statistics": {
+   "mu_erd_contra": {
+    "position": NaN,
+    "covered": 51,
+    "n": 53,
+    "need": 48
+   },
+   "mu_lateralization": {
+    "position": NaN,
+    "covered": 51,
+    "n": 53,
+    "need": 48
+   }
+  }
+ },
+ "dataset": "eegmmidb",
+ "look": 5,
+ "acceptance": {
+  "schema": "acceptance-v5",
+  "rules_sha256": "97e1302088c0d2d49611c39cfe6c54498c83c6d2f05f45ed2389b09e121c0ff6"
+ },
+ "g_compose": {
+  "timecourse_cache_dir": "generated_simulation_dataset/compose_cache/timecourses",
+  "libraries": {
+   "G2.npz": "dc279f3214a6cd1c23e83cf8b262239bee55ccc5b574c9e07b7e5bc1eaa77da6",
+   "G3.npz": "1ba244cbd10888e6485f455b46356e8c2e93b655534e85d129766a1acee8a56d",
+   "G4.npz": "daddce26df16c6a565ff7611f5f935af5d1fd1d54c7446610af67f86c0a18371"
+  },
+  "library_frequency_balancing": true,
+  "code_and_config_sha256": "0b329822b923c920d9d52b0d585fb9f3c8cb5b359d6cdabfb876bb07fbdda825",
+  "git_head": "b44fbb2476d0096bb4e724d33f8103669b83d9d6",
+  "git_note": "G-Compose and WP0/WP1 code are uncommitted; the digest identifies the version",
+  "p1_pinned": false,
+  "p2_merged": false,
+  "p2_t215": true
+ },
+ "tasks_sha256": "7cfdb8d91855ca1443314d78b887825a1f9c849a774d265b9f35bb69cfe37d20",
+ "production_ranges": {
+  "snr_db": [
+   -14.0,
+   5.0
+  ],
+  "erd_depth": [
+   0.4,
+   0.9
+  ],
+  "ipsi_ratio": [
+   0.5,
+   1.0
+  ]
+ },
+ "n_pool": 7000,
+ "n_pool_errors": 0,
+ "utc": "2026-12-03T09:17:33+00:00"
+}

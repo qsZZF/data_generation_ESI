@@ -25,16 +25,27 @@ DEFAULTS = dict(
     network_fraction=.3, scenario='rest', event_onset_s=.2, event_duration_s=.5,
     erp_latency_s=.1, erp_width_s=.05, erp_amplitude=3., erp_latency_jitter_s=0.,
     erp_spatial_mode='random', erp_local_width_mm=35., erp_roi_power_ratio=2.,
-    erp_component_interval_s=.2, erp_secondary_gain=.2,
+    erp_component_interval_s=.2, erp_secondary_gain=.2, erp_polarity_mode='fixed',
     ersp_depth=.5, ersp_beta_depth=0., ersp_onset_jitter_s=0.)
 ASSET_KEYS = {'basis_path', 'basis_sha256', 'network_path', 'network_sha256',
               'network_indices', 'n_modes'}
+# Opt-in spatial options; absent keys leave every random draw and output unchanged.
+OPTIONAL_KEYS = {'rhythm_network_indices', 'rhythm_network_fraction', 'network_lateralization'}
+TEXT_KEYS = {'scenario', 'erp_spatial_mode', 'erp_polarity_mode'}
+
+
+def _index_list(values, name):
+    indices = np.asarray(values)
+    if (indices.ndim != 1 or not len(indices) or indices.dtype.kind not in 'iu'
+            or len(np.unique(indices)) != len(indices) or np.any(indices < 0)):
+        raise ValueError(f'{name} must be unique nonnegative integer map indices')
+    return indices
 
 
 def _settings(settings):
     if not isinstance(settings, dict):
         raise ValueError('spectral settings must be a dictionary')
-    unknown = set(settings) - set(DEFAULTS) - ASSET_KEYS
+    unknown = set(settings) - set(DEFAULTS) - ASSET_KEYS - OPTIONAL_KEYS
     if unknown:
         raise ValueError(f'Unknown spectral settings: {sorted(unknown)}')
     resolved = {**DEFAULTS, **settings}
@@ -44,7 +55,9 @@ def _settings(settings):
         raise ValueError('erp_spatial_mode must be random, fixed or geodesic')
     if resolved['erp_spatial_mode'] == 'geodesic' and resolved['scenario'] != 'erp':
         raise ValueError('geodesic ERP requires scenario=erp')
-    for key in set(DEFAULTS) - {'scenario', 'erp_spatial_mode'}:
+    if resolved['erp_polarity_mode'] not in ('fixed', 'random'):
+        raise ValueError('erp_polarity_mode must be fixed or random')
+    for key in set(DEFAULTS) - TEXT_KEYS:
         value = resolved[key]
         if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, float, np.number)) or not np.isfinite(value):
             raise ValueError(f'{key} must be a finite number')
@@ -66,7 +79,53 @@ def _settings(settings):
             raise ValueError(f'{key} must be positive')
     if not 0 <= resolved['erp_secondary_gain'] <= 1:
         raise ValueError('erp_secondary_gain must lie in [0,1]')
+    if resolved.get('rhythm_network_indices') is not None:
+        _index_list(resolved['rhythm_network_indices'], 'rhythm_network_indices')
+    fraction = resolved.get('rhythm_network_fraction')
+    if fraction is not None and (isinstance(fraction, (bool, np.bool_)) or not isinstance(fraction, (int, float, np.number))
+                                 or not np.isfinite(fraction) or not 0 <= fraction <= 1):
+        raise ValueError('rhythm_network_fraction must lie in [0,1]')
+    lateral = resolved.get('network_lateralization')
+    if lateral is not None:
+        values = np.asarray(lateral)
+        if (values.ndim != 1 or not len(values) or values.dtype.kind not in 'iuf'
+                or not np.isfinite(values).all() or np.any(np.abs(values) > 1)):
+            raise ValueError('network_lateralization must be a list of values in [-1,1]')
+        selected = resolved.get('network_indices')
+        if selected is None or len(selected) != len(values):
+            raise ValueError('network_lateralization needs one value per explicit network_indices entry')
     return resolved
+
+
+def hemisphere_gains(lateralization):
+    """Amplitude gains for the (first, second) mesh component; l=1 keeps only the first."""
+    values = np.asarray(lateralization, dtype=float)
+    return np.sqrt(1 + values), np.sqrt(1 - values)
+
+
+def _mode_components(bundle, n_modes):
+    labels = np.asarray(bundle.get('component_labels', []))
+    basis = bundle.get('basis')
+    if basis is None or labels.ndim != 1 or len(np.unique(labels)) != 2:
+        raise ValueError('network_lateralization requires a two-hemisphere basis with component labels')
+    basis = np.asarray(basis)[:, :n_modes]
+    modes = labels[np.argmax(np.abs(basis), axis=0)]
+    for column, label in enumerate(modes):
+        if np.any(basis[labels != label, column] != 0):
+            raise ValueError('Each basis mode must belong to one hemisphere for lateralization')
+    return modes
+
+
+def _network_matrix(all_networks, indices, n_modes, lateralization=None, bundle=None):
+    networks = all_networks[:n_modes, indices]
+    if lateralization is not None:
+        first, second = hemisphere_gains(lateralization)
+        in_first = _mode_components(bundle, n_modes) == np.unique(bundle['component_labels'])[0]
+        networks = networks * np.where(in_first[:, None], first[None, :], second[None, :])
+    norms = np.linalg.norm(networks, axis=0)
+    if np.any(norms <= np.finfo(float).eps):
+        raise ValueError('Selected network has zero energy in the retained basis')
+    return networks / norms[None, :] / np.sqrt(len(indices))
 
 
 def _fft_process(rng, n_components, n_samples, spectrum):
@@ -121,25 +180,33 @@ def generate_coefficients(bundle, settings, *, srate, time_window, baseline_dura
 
     networks = None
     selected = None
+    rhythm_networks = None
+    rhythm_selected = None
     if network_coefficients is not None:
-        networks = np.asarray(network_coefficients, dtype=float)
-        if networks.ndim != 2 or networks.shape[0] < n_modes or not networks.shape[1] or not np.isfinite(networks).all():
+        all_networks = np.asarray(network_coefficients, dtype=float)
+        if all_networks.ndim != 2 or all_networks.shape[0] < n_modes or not all_networks.shape[1] or not np.isfinite(all_networks).all():
             raise ValueError('network_coefficients must be finite modes x networks')
-        selected = resolved.get('network_indices', list(range(networks.shape[1])))
+        selected = resolved.get('network_indices', list(range(all_networks.shape[1])))
         indices = np.asarray(selected)
         if (indices.ndim != 1 or not len(indices) or indices.dtype.kind not in 'iu'
-                or len(np.unique(indices)) != len(indices) or np.any(indices < 0) or np.any(indices >= networks.shape[1])):
+                or len(np.unique(indices)) != len(indices) or np.any(indices < 0) or np.any(indices >= all_networks.shape[1])):
             raise ValueError('network_indices must be unique valid integer map indices')
         selected = indices.tolist()
-        networks = networks[:n_modes, indices]
-        norms = np.linalg.norm(networks, axis=0)
-        if np.any(norms <= np.finfo(float).eps):
-            raise ValueError('Selected network has zero energy in the retained basis')
-        networks = networks / norms[None, :] / np.sqrt(len(indices))
-    elif 'network_indices' in settings or ('network_fraction' in settings and settings['network_fraction'] != 0):
+        networks = _network_matrix(all_networks, indices, n_modes, resolved.get('network_lateralization'), bundle)
+        rhythm_networks = networks
+        if resolved.get('rhythm_network_indices') is not None:
+            rhythm_indices = _index_list(resolved['rhythm_network_indices'], 'rhythm_network_indices')
+            if np.any(rhythm_indices >= all_networks.shape[1]):
+                raise ValueError('rhythm_network_indices outside the network asset')
+            rhythm_selected = rhythm_indices.tolist()
+            rhythm_networks = _network_matrix(all_networks, rhythm_indices, n_modes)
+    elif ('network_indices' in settings or ('network_fraction' in settings and settings['network_fraction'] != 0)
+          or any(settings.get(key) is not None for key in OPTIONAL_KEYS)):
         raise ValueError('Network settings require network_coefficients')
     fraction = resolved['network_fraction'] if networks is not None else 0.
     resolved['network_fraction'] = fraction
+    rhythm_fraction = resolved.get('rhythm_network_fraction')
+    rhythm_fraction = fraction if rhythm_fraction is None or networks is None else rhythm_fraction
 
     n_total = baseline_n + event_n
     freqs = np.fft.rfftfreq(n_total, 1 / srate)
@@ -147,23 +214,23 @@ def generate_coefficients(bundle, settings, *, srate, time_window, baseline_dura
     alpha_psd = np.exp(-.5 * ((freqs - resolved['alpha_hz']) / resolved['alpha_width_hz']) ** 2)
     aperiodic_psd[0] = alpha_psd[0] = 0
 
-    def draw(spectrum):
-        coefficients = np.sqrt(1 - fraction) * weights[:, None] * _fft_process(rng, n_modes, n_total, spectrum)
-        if fraction:
-            coefficients += np.sqrt(fraction) * (networks @ _fft_process(rng, networks.shape[1], n_total, spectrum))
+    def draw(spectrum, mixing=fraction, maps=networks):
+        coefficients = np.sqrt(1 - mixing) * weights[:, None] * _fft_process(rng, n_modes, n_total, spectrum)
+        if mixing:
+            coefficients += np.sqrt(mixing) * (maps @ _fft_process(rng, maps.shape[1], n_total, spectrum))
         return coefficients
 
     ratio = resolved['alpha_power_ratio']
     beta_ratio = resolved['beta_power_ratio']
     total_power = 1 + ratio + beta_ratio
     aperiodic = draw(aperiodic_psd) / np.sqrt(total_power)
-    alpha = np.sqrt(ratio / total_power) * draw(alpha_psd)
+    alpha = np.sqrt(ratio / total_power) * draw(alpha_psd, rhythm_fraction, rhythm_networks)
     joint = aperiodic + alpha
     beta = None
     if beta_ratio > 0:
         beta_psd = np.exp(-.5 * ((freqs - resolved['beta_hz']) / resolved['beta_width_hz']) ** 2)
         beta_psd[0] = 0
-        beta = np.sqrt(beta_ratio / total_power) * draw(beta_psd)
+        beta = np.sqrt(beta_ratio / total_power) * draw(beta_psd, rhythm_fraction, rhythm_networks)
         joint += beta
     background = joint[:, baseline_n:].copy()
     baseline = joint[:, :baseline_n].copy()
@@ -185,7 +252,9 @@ def generate_coefficients(bundle, settings, *, srate, time_window, baseline_dura
     elif scenario == 'erp':
         if not window[0] <= resolved['event_onset_s'] < window[1]:
             raise ValueError('ERP onset must lie inside time_window')
-        latency = resolved['event_onset_s'] + resolved['erp_latency_s'] + rng.normal(0, resolved['erp_latency_jitter_s'])
+        # Clipped like network_erp: a Gaussian tail must not move the peak before onset at replay.
+        latency = resolved['event_onset_s'] + resolved['erp_latency_s'] + float(np.clip(
+            rng.normal(0, resolved['erp_latency_jitter_s']), -resolved['erp_latency_s'], resolved['erp_latency_s']))
         if not resolved['event_onset_s'] <= latency < window[1]:
             raise ValueError('Realized ERP latency lies outside time_window; reduce jitter or adjust timing')
         mode = resolved['erp_spatial_mode']
@@ -211,7 +280,7 @@ def generate_coefficients(bundle, settings, *, srate, time_window, baseline_dura
         response *= np.sin(.5*np.pi*ramp)**2
         foreground = pattern[:, None] / pattern_norm * response[None, :]
         realized['erp_latency_s'] = float(latency)
-        realized['coefficient_erp_support'] = 'causal before exported field centering; smooth onset ramp of min(50ms,width)'
+        realized['coefficient_erp_support'] = 'causal, zero before onset in the exported field; smooth onset ramp of min(50ms,width)'
         target = 'evoked_response_over_stationary_rest_background'
     else:
         onset = resolved['event_onset_s'] + rng.normal(0, resolved['ersp_onset_jitter_s'])
@@ -227,6 +296,11 @@ def generate_coefficients(bundle, settings, *, srate, time_window, baseline_dura
         target = 'alpha_amplitude_modulation_delta_over_unmodulated_rest_background'
         if beta is not None:
             target = 'alpha_beta_amplitude_modulation_delta_over_unmodulated_rest_background'
+    if any(resolved.get(key) is not None for key in OPTIONAL_KEYS):
+        realized.update(rhythm_network_indices=rhythm_selected if rhythm_selected is not None else selected,
+                        rhythm_network_fraction=float(rhythm_fraction),
+                        network_lateralization_definition=('l in [-1,1]; first/second mesh component amplitude '
+                                                           'sqrt(1+l)/sqrt(1-l) before unit-energy normalization'))
     metadata = dict(spectral_parameters=resolved, n_modes=int(n_modes),
                     mesh_sha256=str(bundle.get('mesh_sha256', 'unspecified')),
                     source_units='model_current_arbitrary', amplitude_unit='model_current_arbitrary',
@@ -448,7 +522,12 @@ def generate_source_components(simulator, config, *, components=None):
     basis = np.asarray(bundle['basis'])[:, :generated['metadata']['n_modes']]
     foreground = basis @ generated['foreground']
     foreground[~simulator.cortex_mask] = 0
-    foreground -= foreground.mean(axis=1, keepdims=True)
+    # Not demeaned: an evoked foreground keeps its zero prestimulus baseline (rest fields are zero-mean already).
+    try:
+        from .g1_simulation_core import flush_negligible
+    except ImportError:
+        from g1_simulation_core import flush_negligible
+    flush_negligible(foreground)
     has_background = resolved['scenario'] != 'rest'
     if has_background:
         background = basis @ generated['background']
@@ -472,7 +551,6 @@ def generate_source_components(simulator, config, *, components=None):
         source = (foreground + background).astype(np.float32)
     else:
         source = foreground.astype(np.float32)
-    source -= source.mean(axis=1, keepdims=True)
     scale = max(float(np.max(np.abs(source))), 1e-12) if config.normalize_source else 1.
     source /= scale
     if has_background:
@@ -493,7 +571,7 @@ def generate_source_components(simulator, config, *, components=None):
                     cortex_mask_applied=True,
                     cortex_mask_sha256=hashlib.sha256(simulator.cortex_mask.astype(np.uint8).tobytes()).hexdigest(),
                     coefficient_energy='coarse modal identity before cortical masking; exported field energy uses masked vertex arrays',
-                    exported_foreground_centering='whole-event per-vertex temporal mean removed; a causal ERP acquires a constant offset before onset')
+                    exported_foreground_centering='none; a causal ERP is exactly zero before onset (background demeaned per segment)')
     if resolved['scenario'] == 'erp':
         metadata['erp_spatial_seed'] = spatial_seed if resolved['erp_spatial_mode'] == 'random' else None
     if multiscale_info is not None:

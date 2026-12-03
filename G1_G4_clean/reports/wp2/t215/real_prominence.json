@@ -1,0 +1,2088 @@
+{
+ "definition": "(stats.spectral.peak_prominence): largest peak above a robust aperiodic fit on 2-40 Hz, as a linear power\nratio. Real unit = subject: median-channel Welch PSD of every good 2 s window (as stats.ongoing), averaged over the\nsubject's windows. Simulated unit = one stored library row (one region's recording): Welch PSD with 2 s Hann segments,\n50 % overlap, at the library rate (128 Hz).",
+ "split": "calibration",
+ "n_subjects": 137,
+ "p50": 8.093936003444725,
+ "p90": 37.05344037216277,
+ "p99": 85.78504507150144,
+ "max": 98.80302550414966,
+ "limit": 171.5700901430029,
+ "per_dataset": {
+  "gigadb": {
+   "n": 22,
+   "p50": 2.6699687395881444,
+   "p99": 16.294569278139175,
+   "peak_hz_median": 11.5
+  },
+  "lemon": {
+   "n": 80,
+   "p50": 9.622863007253649,
+   "p99": 93.86202596278692,
+   "peak_hz_median": 10.0
+  },
+  "eegmmidb": {
+   "n": 35,
+   "p50": 10.394264171405414,
+   "p99": 65.77539975147337,
+   "peak_hz_median": 10.5
+  }
+ },
+ "subjects": [
+  {
+   "dataset": "gigadb",
+   "subject": "sub-01",
+   "n_windows": 30,
+   "peak_hz": 11.0,
+   "prominence": 7.923669452625646,
+   "exponent": 1.042535367323137
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-02",
+   "n_windows": 33,
+   "peak_hz": 10.0,
+   "prominence": 2.341285520032321,
+   "exponent": 1.0479827217210482
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-04",
+   "n_windows": 33,
+   "peak_hz": 10.5,
+   "prominence": 15.17212880536726,
+   "exponent": 1.1224383931347734
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-17",
+   "n_windows": 29,
+   "peak_hz": 15.5,
+   "prominence": 1.4056171062303038,
+   "exponent": 1.4455368147852965
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-18",
+   "n_windows": 28,
+   "peak_hz": 26.0,
+   "prominence": 1.7704232580753845,
+   "exponent": 1.2838423830695513
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-21",
+   "n_windows": 32,
+   "peak_hz": 10.5,
+   "prominence": 5.768470480473126,
+   "exponent": 1.192968882877356
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-23",
+   "n_windows": 32,
+   "peak_hz": 10.0,
+   "prominence": 5.710824006416571,
+   "exponent": 0.8980118131112006
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-24",
+   "n_windows": 31,
+   "peak_hz": 31.5,
+   "prominence": 1.4807654803488988,
+   "exponent": 0.9893735536621424
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-29",
+   "n_windows": 29,
+   "peak_hz": 20.0,
+   "prominence": 1.4286320183777874,
+   "exponent": 1.3953097889049622
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-30",
+   "n_windows": 33,
+   "peak_hz": 19.5,
+   "prominence": 2.4252071407392313,
+   "exponent": 0.932994215645169
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-32",
+   "n_windows": 30,
+   "peak_hz": 11.0,
+   "prominence": 1.3787651512247638,
+   "exponent": 1.1185306425483823
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-33",
+   "n_windows": 32,
+   "peak_hz": 11.5,
+   "prominence": 4.321203799605345,
+   "exponent": 0.5884512003008786
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-34",
+   "n_windows": 31,
+   "peak_hz": 24.0,
+   "prominence": 1.4977230719236205,
+   "exponent": 1.316817617999925
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-35",
+   "n_windows": 32,
+   "peak_hz": 19.5,
+   "prominence": 4.2768759646575045,
+   "exponent": 1.2369795038396452
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-36",
+   "n_windows": 32,
+   "peak_hz": 10.0,
+   "prominence": 2.869078268656284,
+   "exponent": 1.2077450917008452
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-37",
+   "n_windows": 29,
+   "peak_hz": 8.0,
+   "prominence": 1.3650106180428363,
+   "exponent": 0.9885316966681161
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-40",
+   "n_windows": 32,
+   "peak_hz": 10.5,
+   "prominence": 16.592939530395004,
+   "exponent": 1.1562484413521597
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-41",
+   "n_windows": 31,
+   "peak_hz": 12.0,
+   "prominence": 2.9780143982513394,
+   "exponent": 0.7687723916196706
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-42",
+   "n_windows": 32,
+   "peak_hz": 13.5,
+   "prominence": 2.4708592105200045,
+   "exponent": 1.2529107816239538
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-43",
+   "n_windows": 33,
+   "peak_hz": 12.0,
+   "prominence": 2.282461179851714,
+   "exponent": 0.8368133982057165
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-50",
+   "n_windows": 30,
+   "peak_hz": 9.5,
+   "prominence": 9.66768825540449,
+   "exponent": 1.3917495563881666
+  },
+  {
+   "dataset": "gigadb",
+   "subject": "sub-51",
+   "n_windows": 31,
+   "peak_hz": 11.5,
+   "prominence": 10.013180708818407,
+   "exponent": 1.25786526408128
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032301",
+   "n_windows": 480,
+   "peak_hz": 10.5,
+   "prominence": 5.696168068940829,
+   "exponent": 0.9333061705436788,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 8.893581550053877,
+     "exponent": 0.9661570798852358
+    },
+    "eo": {
+     "peak_hz": 18.0,
+     "prominence": 5.117080039107431,
+     "exponent": 0.9293723967953263
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032303",
+   "n_windows": 477,
+   "peak_hz": 9.5,
+   "prominence": 6.685958718820487,
+   "exponent": 1.3179108684647278,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 9.42117905973615,
+     "exponent": 1.4204778903398414
+    },
+    "eo": {
+     "peak_hz": 8.0,
+     "prominence": 5.309324136558476,
+     "exponent": 1.1870189525603294
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032304",
+   "n_windows": 477,
+   "peak_hz": 9.5,
+   "prominence": 13.541306218063808,
+   "exponent": 1.9832044487413587,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 24.802418651832003,
+     "exponent": 1.9547176792057948
+    },
+    "eo": {
+     "peak_hz": 9.5,
+     "prominence": 6.010601515226428,
+     "exponent": 1.9827574922279856
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032310",
+   "n_windows": 478,
+   "peak_hz": 12.5,
+   "prominence": 3.248236427032291,
+   "exponent": 1.321873890537946,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 12.5,
+     "prominence": 4.043771655309093,
+     "exponent": 1.3045673162230662
+    },
+    "eo": {
+     "peak_hz": 14.0,
+     "prominence": 3.7033623600384025,
+     "exponent": 1.3371697304912105
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032311",
+   "n_windows": 456,
+   "peak_hz": 11.0,
+   "prominence": 6.5721279952430445,
+   "exponent": 1.475312614143887,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 8.980744913429682,
+     "exponent": 1.4638650005381333
+    },
+    "eo": {
+     "peak_hz": 11.0,
+     "prominence": 4.506799662574518,
+     "exponent": 1.4907094937196146
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032312",
+   "n_windows": 479,
+   "peak_hz": 11.0,
+   "prominence": 10.866889209361643,
+   "exponent": 1.425522786212305,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 19.538761911071788,
+     "exponent": 1.5230704814806182
+    },
+    "eo": {
+     "peak_hz": 18.5,
+     "prominence": 3.277920226061848,
+     "exponent": 1.384940485181836
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032316",
+   "n_windows": 479,
+   "peak_hz": 10.0,
+   "prominence": 8.093936003444725,
+   "exponent": 1.4464247896420068,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 8.124488455217087,
+     "exponent": 1.491246638047535
+    },
+    "eo": {
+     "peak_hz": 10.5,
+     "prominence": 7.315610327547231,
+     "exponent": 1.466162674414479
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032317",
+   "n_windows": 479,
+   "peak_hz": 9.5,
+   "prominence": 98.80302550414966,
+   "exponent": 1.591014576494702,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 121.28581025849023,
+     "exponent": 1.7124745523081992
+    },
+    "eo": {
+     "peak_hz": 9.5,
+     "prominence": 52.33333519223467,
+     "exponent": 1.4187933510351682
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032320",
+   "n_windows": 480,
+   "peak_hz": 10.5,
+   "prominence": 11.647754637309976,
+   "exponent": 1.4193175335598895,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 20.333249878271005,
+     "exponent": 1.40767347916378
+    },
+    "eo": {
+     "peak_hz": 10.5,
+     "prominence": 3.8362349262837725,
+     "exponent": 1.4243565390153383
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032324",
+   "n_windows": 479,
+   "peak_hz": 10.5,
+   "prominence": 7.936830906726035,
+   "exponent": 1.2539603970814397,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 10.51463622889953,
+     "exponent": 1.226468669029745
+    },
+    "eo": {
+     "peak_hz": 10.5,
+     "prominence": 6.129902340048187,
+     "exponent": 1.2713763484777092
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032330",
+   "n_windows": 479,
+   "peak_hz": 11.0,
+   "prominence": 20.105751088052173,
+   "exponent": 1.3639422154245526,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 26.933694161349187,
+     "exponent": 1.4108178610816768
+    },
+    "eo": {
+     "peak_hz": 10.5,
+     "prominence": 11.636483423445682,
+     "exponent": 1.3451630044157565
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032332",
+   "n_windows": 480,
+   "peak_hz": 10.0,
+   "prominence": 92.54859570495637,
+   "exponent": 1.653996863352831,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 111.4825822204357,
+     "exponent": 1.7213254827865838
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 69.06685429753858,
+     "exponent": 1.5634978031111018
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032333",
+   "n_windows": 472,
+   "peak_hz": 11.0,
+   "prominence": 11.559969675744096,
+   "exponent": 1.2132081477019363,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 14.527641024691302,
+     "exponent": 1.2128800737615635
+    },
+    "eo": {
+     "peak_hz": 11.0,
+     "prominence": 8.894881870760562,
+     "exponent": 1.2045075003714314
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032334",
+   "n_windows": 477,
+   "peak_hz": 10.5,
+   "prominence": 3.0794932324241673,
+   "exponent": 1.0548515236266853,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 4.298469416957918,
+     "exponent": 1.1084476729244486
+    },
+    "eo": {
+     "peak_hz": 13.0,
+     "prominence": 1.6827959071253504,
+     "exponent": 1.0480910123819966
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032338",
+   "n_windows": 476,
+   "peak_hz": 22.5,
+   "prominence": 2.1507945531691015,
+   "exponent": 1.3001416110484558,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 20.0,
+     "prominence": 3.059936085711261,
+     "exponent": 1.3637561763117338
+    },
+    "eo": {
+     "peak_hz": 22.5,
+     "prominence": 1.533091880261086,
+     "exponent": 1.1414656540843617
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032339",
+   "n_windows": 448,
+   "peak_hz": 9.5,
+   "prominence": 37.414203797723545,
+   "exponent": 1.0091616333588391,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 66.86266172394548,
+     "exponent": 1.0265392682725862
+    },
+    "eo": {
+     "peak_hz": 21.0,
+     "prominence": 4.748830753108604,
+     "exponent": 1.0062387794543595
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032340",
+   "n_windows": 476,
+   "peak_hz": 10.0,
+   "prominence": 3.2095281003453047,
+   "exponent": 0.6787855327151365,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 3.671213234742675,
+     "exponent": 0.6890666645161229
+    },
+    "eo": {
+     "peak_hz": 17.5,
+     "prominence": 3.1853106456883773,
+     "exponent": 0.7715584610523019
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032342",
+   "n_windows": 479,
+   "peak_hz": 9.5,
+   "prominence": 5.501391687003792,
+   "exponent": 0.8954042186512411,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 9.92873495922663,
+     "exponent": 0.8966514040251395
+    },
+    "eo": {
+     "peak_hz": 19.5,
+     "prominence": 3.276188332563755,
+     "exponent": 0.994003354624458
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032344",
+   "n_windows": 480,
+   "peak_hz": 12.0,
+   "prominence": 2.080750591052305,
+   "exponent": 1.5163962476176505,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 12.0,
+     "prominence": 2.343273302772543,
+     "exponent": 1.5101050474165278
+    },
+    "eo": {
+     "peak_hz": 12.0,
+     "prominence": 1.961988193540657,
+     "exponent": 1.548055576428444
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032348",
+   "n_windows": 480,
+   "peak_hz": 9.0,
+   "prominence": 67.49860118955726,
+   "exponent": 1.605622570581068,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.0,
+     "prominence": 91.41531531996091,
+     "exponent": 1.8595180701695844
+    },
+    "eo": {
+     "peak_hz": 9.0,
+     "prominence": 27.157934508543956,
+     "exponent": 1.2830140007247002
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032349",
+   "n_windows": 480,
+   "peak_hz": 11.0,
+   "prominence": 8.67399066364947,
+   "exponent": 1.3195642554271079,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 11.426458306694924,
+     "exponent": 1.346430946731915
+    },
+    "eo": {
+     "peak_hz": 10.5,
+     "prominence": 6.5629399388111365,
+     "exponent": 1.2822827828748256
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032350",
+   "n_windows": 477,
+   "peak_hz": 10.5,
+   "prominence": 14.873025310168352,
+   "exponent": 1.7416714362199848,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 21.445548076341105,
+     "exponent": 1.7335728209686556
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 12.190499911360561,
+     "exponent": 1.7517949496073053
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032351",
+   "n_windows": 478,
+   "peak_hz": 9.5,
+   "prominence": 64.4857548224228,
+   "exponent": 1.249163112742079,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 115.92514024161274,
+     "exponent": 1.250257209745635
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 19.081220374077013,
+     "exponent": 1.2677429324911291
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032355",
+   "n_windows": 468,
+   "peak_hz": 10.0,
+   "prominence": 34.08790818423236,
+   "exponent": 1.5363429894408935,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 34.96558411359811,
+     "exponent": 1.4994506343591476
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 38.80163185607305,
+     "exponent": 1.4824481797400422
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032362",
+   "n_windows": 473,
+   "peak_hz": 10.0,
+   "prominence": 24.60700642312083,
+   "exponent": 1.3231365176751377,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 45.01566015151826,
+     "exponent": 1.3349828784940854
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 2.3979102100713736,
+     "exponent": 1.3381070999090923
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032363",
+   "n_windows": 479,
+   "peak_hz": 10.5,
+   "prominence": 36.81293142178892,
+   "exponent": 1.4039746055736304,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 56.76285530699384,
+     "exponent": 1.466821240369704
+    },
+    "eo": {
+     "peak_hz": 11.0,
+     "prominence": 16.56722182638341,
+     "exponent": 1.3502644932645942
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032364",
+   "n_windows": 480,
+   "peak_hz": 12.0,
+   "prominence": 6.9690972844875,
+   "exponent": 1.5640689308651898,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 12.0,
+     "prominence": 9.295810520034754,
+     "exponent": 1.5459444709722177
+    },
+    "eo": {
+     "peak_hz": 12.0,
+     "prominence": 4.7961361914593335,
+     "exponent": 1.6241743456621591
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032368",
+   "n_windows": 480,
+   "peak_hz": 9.0,
+   "prominence": 34.59278812685624,
+   "exponent": 1.263990649895889,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.0,
+     "prominence": 56.2161203360731,
+     "exponent": 1.327040090519192
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 6.752538011983881,
+     "exponent": 1.178667807188647
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032377",
+   "n_windows": 479,
+   "peak_hz": 16.0,
+   "prominence": 7.625974785351856,
+   "exponent": 1.5315671070361832,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 9.528138681872807,
+     "exponent": 1.5595457215919608
+    },
+    "eo": {
+     "peak_hz": 16.0,
+     "prominence": 7.5311477618978255,
+     "exponent": 1.5026824448446914
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032379",
+   "n_windows": 421,
+   "peak_hz": 9.5,
+   "prominence": 8.915861557885343,
+   "exponent": 1.2319948163488659,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 15.982130270266945,
+     "exponent": 1.2507639966212178
+    },
+    "eo": {
+     "peak_hz": 9.0,
+     "prominence": 2.03284879689286,
+     "exponent": 1.202546512344016
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032386",
+   "n_windows": 480,
+   "peak_hz": 10.5,
+   "prominence": 3.6274356504861096,
+   "exponent": 1.4056254546943372,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 6.169245173991274,
+     "exponent": 1.4188738157560337
+    },
+    "eo": {
+     "peak_hz": 13.5,
+     "prominence": 1.581070862396603,
+     "exponent": 1.4144887239838908
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032387",
+   "n_windows": 480,
+   "peak_hz": 10.0,
+   "prominence": 5.018691214358508,
+   "exponent": 1.4319617349687737,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 8.416084102655612,
+     "exponent": 1.4243090840968684
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 1.7451553761183483,
+     "exponent": 1.4457462159150662
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032391",
+   "n_windows": 475,
+   "peak_hz": 12.5,
+   "prominence": 6.371308048283023,
+   "exponent": 1.261536665962849,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 12.5,
+     "prominence": 10.51362380060473,
+     "exponent": 1.247669307023738
+    },
+    "eo": {
+     "peak_hz": 12.5,
+     "prominence": 2.4612936274359027,
+     "exponent": 1.2719843903406571
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032393",
+   "n_windows": 479,
+   "peak_hz": 8.5,
+   "prominence": 7.421857934544539,
+   "exponent": 0.9703083608855213,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 8.5,
+     "prominence": 10.284036210959174,
+     "exponent": 0.9591380473287732
+    },
+    "eo": {
+     "peak_hz": 9.0,
+     "prominence": 3.410121546193495,
+     "exponent": 1.0174278352642165
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032405",
+   "n_windows": 472,
+   "peak_hz": 8.5,
+   "prominence": 10.253919182298755,
+   "exponent": 1.2923918103940373,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 8.5,
+     "prominence": 10.32338789570224,
+     "exponent": 1.3372463737061275
+    },
+    "eo": {
+     "peak_hz": 9.0,
+     "prominence": 10.331786198816577,
+     "exponent": 1.2587359514804066
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032406",
+   "n_windows": 475,
+   "peak_hz": 10.0,
+   "prominence": 13.753130685674641,
+   "exponent": 1.3779291825166258,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 18.99610699072575,
+     "exponent": 1.4558590169145966
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 5.922344632252099,
+     "exponent": 1.3029987652550783
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032409",
+   "n_windows": 479,
+   "peak_hz": 10.5,
+   "prominence": 11.642933127450432,
+   "exponent": 1.3125932916489982,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 20.594736022283065,
+     "exponent": 1.3048191253268455
+    },
+    "eo": {
+     "peak_hz": 15.0,
+     "prominence": 2.6202570679864494,
+     "exponent": 1.3259717138478508
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032413",
+   "n_windows": 458,
+   "peak_hz": 9.5,
+   "prominence": 12.152312444193882,
+   "exponent": 1.5588915693167296,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 19.522350905483652,
+     "exponent": 1.6056957481300071
+    },
+    "eo": {
+     "peak_hz": 9.5,
+     "prominence": 4.725589904044477,
+     "exponent": 1.5161705481366128
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032414",
+   "n_windows": 480,
+   "peak_hz": 5.5,
+   "prominence": 2.242310732867081,
+   "exponent": 1.5456015413092303,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 5.5,
+     "prominence": 2.2596532185875633,
+     "exponent": 1.566853984869493
+    },
+    "eo": {
+     "peak_hz": 5.5,
+     "prominence": 2.2276256479391554,
+     "exponent": 1.52392118005527
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032416",
+   "n_windows": 445,
+   "peak_hz": 9.5,
+   "prominence": 52.7178000597218,
+   "exponent": 1.5194748991170535,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 85.23114120265724,
+     "exponent": 1.53897400378896
+    },
+    "eo": {
+     "peak_hz": 9.5,
+     "prominence": 14.88159906273737,
+     "exponent": 1.487918112586573
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032417",
+   "n_windows": 480,
+   "peak_hz": 9.5,
+   "prominence": 2.2603574976456797,
+   "exponent": 1.5292086995852718,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 3.464708383956749,
+     "exponent": 1.5353561339198634
+    },
+    "eo": {
+     "peak_hz": 23.5,
+     "prominence": 1.5822616305635864,
+     "exponent": 1.513330402097981
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032421",
+   "n_windows": 478,
+   "peak_hz": 11.0,
+   "prominence": 1.4715351003638344,
+   "exponent": 1.6519787662860976,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 8.5,
+     "prominence": 2.0138759140937954,
+     "exponent": 1.631999444994814
+    },
+    "eo": {
+     "peak_hz": 20.5,
+     "prominence": 1.4670135208808184,
+     "exponent": 1.5823108378370327
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032425",
+   "n_windows": 477,
+   "peak_hz": 17.5,
+   "prominence": 4.39598291794116,
+   "exponent": 1.165704026893205,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 5.885107074207288,
+     "exponent": 1.1986047062629854
+    },
+    "eo": {
+     "peak_hz": 19.5,
+     "prominence": 4.109531916210643,
+     "exponent": 1.1540992437198225
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032426",
+   "n_windows": 480,
+   "peak_hz": 10.5,
+   "prominence": 3.8901432728573693,
+   "exponent": 1.393716451821328,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 5.504096577370929,
+     "exponent": 1.3834829769396182
+    },
+    "eo": {
+     "peak_hz": 11.0,
+     "prominence": 3.579055631278038,
+     "exponent": 1.39028410879199
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032431",
+   "n_windows": 480,
+   "peak_hz": 22.0,
+   "prominence": 4.604708215313057,
+   "exponent": 0.9263217863064138,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 22.0,
+     "prominence": 5.9570085891469,
+     "exponent": 0.8052147282932872
+    },
+    "eo": {
+     "peak_hz": 22.5,
+     "prominence": 4.048774464207844,
+     "exponent": 0.9824233099979353
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032434",
+   "n_windows": 434,
+   "peak_hz": 11.0,
+   "prominence": 7.308564932880466,
+   "exponent": 1.24202450989343,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 11.942106537719628,
+     "exponent": 1.1846435489027693
+    },
+    "eo": {
+     "peak_hz": 11.5,
+     "prominence": 3.632109316849147,
+     "exponent": 1.3038942058190366
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032436",
+   "n_windows": 468,
+   "peak_hz": 10.5,
+   "prominence": 2.5155253765335694,
+   "exponent": 1.5426678668757696,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 3.192762738683822,
+     "exponent": 1.5266504080983307
+    },
+    "eo": {
+     "peak_hz": 10.5,
+     "prominence": 1.8710591041425366,
+     "exponent": 1.5332280258906001
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032438",
+   "n_windows": 475,
+   "peak_hz": 9.5,
+   "prominence": 26.331394520916433,
+   "exponent": 1.5091655399471984,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 33.539131394877714,
+     "exponent": 1.6445398520651133
+    },
+    "eo": {
+     "peak_hz": 12.5,
+     "prominence": 36.095076438862925,
+     "exponent": 1.3797163753138826
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032439",
+   "n_windows": 477,
+   "peak_hz": 11.0,
+   "prominence": 11.884130152619012,
+   "exponent": 1.4934308954730555,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 17.063863070014758,
+     "exponent": 1.5128163274331305
+    },
+    "eo": {
+     "peak_hz": 11.0,
+     "prominence": 7.910857001121093,
+     "exponent": 1.4844174091992546
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032441",
+   "n_windows": 480,
+   "peak_hz": 10.5,
+   "prominence": 15.576202888690027,
+   "exponent": 1.5254800397847281,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 27.499180572851007,
+     "exponent": 1.5067327717488657
+    },
+    "eo": {
+     "peak_hz": 10.5,
+     "prominence": 3.628225029156131,
+     "exponent": 1.5549964847940212
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032444",
+   "n_windows": 475,
+   "peak_hz": 9.5,
+   "prominence": 10.047809281317601,
+   "exponent": 1.3704204214636537,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 16.330294591461136,
+     "exponent": 1.3959749467681106
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 2.1895167367261776,
+     "exponent": 1.349995822498898
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032448",
+   "n_windows": 480,
+   "peak_hz": 10.0,
+   "prominence": 5.210584161214396,
+   "exponent": 1.5840664432513247,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 8.488344845998679,
+     "exponent": 1.5562122785455232
+    },
+    "eo": {
+     "peak_hz": 10.5,
+     "prominence": 1.8300772414753883,
+     "exponent": 1.6401818945177271
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032449",
+   "n_windows": 480,
+   "peak_hz": 14.5,
+   "prominence": 2.1733474961708974,
+   "exponent": 1.1586254148255217,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 13.0,
+     "prominence": 2.1656303299599142,
+     "exponent": 1.1280398490747015
+    },
+    "eo": {
+     "peak_hz": 14.5,
+     "prominence": 2.232420767579713,
+     "exponent": 1.175471448734623
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032452",
+   "n_windows": 480,
+   "peak_hz": 19.5,
+   "prominence": 4.667567402860305,
+   "exponent": 1.0450977480727235,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 12.5,
+     "prominence": 4.839490128231267,
+     "exponent": 1.1213524582912404
+    },
+    "eo": {
+     "peak_hz": 19.5,
+     "prominence": 4.564725871672881,
+     "exponent": 0.9293026940536697
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032453",
+   "n_windows": 480,
+   "peak_hz": 8.5,
+   "prominence": 21.709144857593607,
+   "exponent": 1.3832754994979626,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 8.5,
+     "prominence": 33.36062501039587,
+     "exponent": 1.540042142207502
+    },
+    "eo": {
+     "peak_hz": 8.0,
+     "prominence": 5.241290731134492,
+     "exponent": 1.1705195061454232
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032454",
+   "n_windows": 480,
+   "peak_hz": 9.0,
+   "prominence": 35.826499631179054,
+   "exponent": 1.1865786434639018,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.0,
+     "prominence": 53.274588223121924,
+     "exponent": 1.2234725886611157
+    },
+    "eo": {
+     "peak_hz": 8.0,
+     "prominence": 15.927987003751648,
+     "exponent": 1.211375470479167
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032460",
+   "n_windows": 479,
+   "peak_hz": 10.0,
+   "prominence": 14.190924323397356,
+   "exponent": 1.686555325500869,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 18.696817040643122,
+     "exponent": 1.832977374919176
+    },
+    "eo": {
+     "peak_hz": 11.0,
+     "prominence": 11.32574528890295,
+     "exponent": 1.4014101435912991
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032462",
+   "n_windows": 478,
+   "peak_hz": 9.0,
+   "prominence": 18.990076871538818,
+   "exponent": 1.0662957779600053,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.0,
+     "prominence": 33.59861592273228,
+     "exponent": 1.0604601296890992
+    },
+    "eo": {
+     "peak_hz": 9.5,
+     "prominence": 6.027057126954319,
+     "exponent": 1.0721659142556712
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032464",
+   "n_windows": 479,
+   "peak_hz": 10.0,
+   "prominence": 6.51152683707843,
+   "exponent": 1.346490536634658,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 6.6243479165692944,
+     "exponent": 1.3785073162174275
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 6.576035861128969,
+     "exponent": 1.3077019672549746
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032469",
+   "n_windows": 480,
+   "peak_hz": 10.0,
+   "prominence": 57.01645007041287,
+   "exponent": 1.5654085297219145,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 67.71222498592114,
+     "exponent": 1.6916043575587176
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 43.12247745621336,
+     "exponent": 1.348037612901887
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032472",
+   "n_windows": 480,
+   "peak_hz": 11.0,
+   "prominence": 23.242314658009526,
+   "exponent": 1.1874848976014138,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 39.70173571182129,
+     "exponent": 1.1660998145825994
+    },
+    "eo": {
+     "peak_hz": 11.0,
+     "prominence": 4.427912539559931,
+     "exponent": 1.261083176749661
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032473",
+   "n_windows": 470,
+   "peak_hz": 28.0,
+   "prominence": 5.752499012980736,
+   "exponent": 1.0057085634737677,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 6.9772642461068966,
+     "exponent": 1.0529219782230705
+    },
+    "eo": {
+     "peak_hz": 28.0,
+     "prominence": 5.4096003249631766,
+     "exponent": 0.9566659556199837
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032476",
+   "n_windows": 478,
+   "peak_hz": 11.0,
+   "prominence": 23.71561540704122,
+   "exponent": 1.3466038907400766,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 32.88317952063444,
+     "exponent": 1.3894837681988337
+    },
+    "eo": {
+     "peak_hz": 10.5,
+     "prominence": 17.83907475926754,
+     "exponent": 1.3104236219377805
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032480",
+   "n_windows": 477,
+   "peak_hz": 9.0,
+   "prominence": 10.476930167588167,
+   "exponent": 1.3697213595482731,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.0,
+     "prominence": 23.798065930901437,
+     "exponent": 1.4006640041812934
+    },
+    "eo": {
+     "peak_hz": 11.5,
+     "prominence": 1.465452891478897,
+     "exponent": 1.386138600203514
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032481",
+   "n_windows": 480,
+   "peak_hz": 10.0,
+   "prominence": 18.90003513606255,
+   "exponent": 1.001440110328934,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 35.894958940826655,
+     "exponent": 1.0878222904983734
+    },
+    "eo": {
+     "peak_hz": 17.5,
+     "prominence": 4.185826957652047,
+     "exponent": 0.9020323367357543
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032482",
+   "n_windows": 480,
+   "peak_hz": 18.0,
+   "prominence": 3.0758401151712658,
+   "exponent": 1.152056383906714,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 18.0,
+     "prominence": 4.908899383356259,
+     "exponent": 1.1684924274079214
+    },
+    "eo": {
+     "peak_hz": 24.0,
+     "prominence": 2.2865602360137034,
+     "exponent": 1.0910372847027168
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032484",
+   "n_windows": 478,
+   "peak_hz": 26.5,
+   "prominence": 2.4063592866879713,
+   "exponent": 0.9685642990253739,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 26.5,
+     "prominence": 2.633293928583016,
+     "exponent": 0.9692631258885207
+    },
+    "eo": {
+     "peak_hz": 26.5,
+     "prominence": 2.16168155895481,
+     "exponent": 0.9548167470233795
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032491",
+   "n_windows": 480,
+   "peak_hz": 18.0,
+   "prominence": 3.531095439247249,
+   "exponent": 1.2017437043448453,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 8.5,
+     "prominence": 3.7217052572186797,
+     "exponent": 1.1668738237417644
+    },
+    "eo": {
+     "peak_hz": 18.0,
+     "prominence": 3.7416284795654167,
+     "exponent": 1.2290598671163975
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032495",
+   "n_windows": 477,
+   "peak_hz": 10.0,
+   "prominence": 6.023759955129527,
+   "exponent": 0.957716878764703,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 9.345985901198665,
+     "exponent": 1.0359968185643205
+    },
+    "eo": {
+     "peak_hz": 20.5,
+     "prominence": 3.595958736941439,
+     "exponent": 0.8391086256563329
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032499",
+   "n_windows": 480,
+   "peak_hz": 10.5,
+   "prominence": 9.197916733189698,
+   "exponent": 1.3180798996898624,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 12.093456134160025,
+     "exponent": 1.3324284154915957
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 6.234866021736171,
+     "exponent": 1.3198196327333382
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032502",
+   "n_windows": 471,
+   "peak_hz": 9.5,
+   "prominence": 46.991570221924256,
+   "exponent": 1.3766559916231305,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 69.75623504889647,
+     "exponent": 1.3684593592432854
+    },
+    "eo": {
+     "peak_hz": 9.0,
+     "prominence": 24.965806232276147,
+     "exponent": 1.3622181957495774
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032504",
+   "n_windows": 479,
+   "peak_hz": 11.0,
+   "prominence": 6.093628725423466,
+   "exponent": 1.6443735891893831,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 9.498304303137322,
+     "exponent": 1.6484732765660917
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 2.184462527659939,
+     "exponent": 1.644193203923961
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032512",
+   "n_windows": 451,
+   "peak_hz": 9.5,
+   "prominence": 32.418917294608896,
+   "exponent": 1.591543508182877,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 43.04417036606937,
+     "exponent": 1.705685267457188
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 14.664407950733235,
+     "exponent": 1.3840003587984337
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032514",
+   "n_windows": 480,
+   "peak_hz": 11.0,
+   "prominence": 6.1092098532248675,
+   "exponent": 1.2204986935813937,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 11.0,
+     "prominence": 10.254754458640425,
+     "exponent": 1.2284134308099859
+    },
+    "eo": {
+     "peak_hz": 17.0,
+     "prominence": 5.599209457987096,
+     "exponent": 1.2424646480318013
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032515",
+   "n_windows": 478,
+   "peak_hz": 9.0,
+   "prominence": 3.5304808869981206,
+   "exponent": 1.4579078713341098,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 8.5,
+     "prominence": 4.686334704925133,
+     "exponent": 1.466673751695968
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 3.6080007809496624,
+     "exponent": 1.4704329344156415
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032517",
+   "n_windows": 441,
+   "peak_hz": 10.5,
+   "prominence": 10.365166420461243,
+   "exponent": 1.4539417015647496,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.5,
+     "prominence": 18.522883019753195,
+     "exponent": 1.4357017428784173
+    },
+    "eo": {
+     "peak_hz": 12.0,
+     "prominence": 3.869778301186939,
+     "exponent": 1.4488355158933772
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032523",
+   "n_windows": 477,
+   "peak_hz": 10.0,
+   "prominence": 10.942000774845711,
+   "exponent": 1.3562127837937064,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 20.935991538195815,
+     "exponent": 1.399083762691076
+    },
+    "eo": {
+     "peak_hz": 5.0,
+     "prominence": 1.438377670071241,
+     "exponent": 1.346424710244582
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032524",
+   "n_windows": 477,
+   "peak_hz": 10.0,
+   "prominence": 11.131975772995158,
+   "exponent": 1.466330516229866,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.5,
+     "prominence": 21.078752582745963,
+     "exponent": 1.4567996796325922
+    },
+    "eo": {
+     "peak_hz": 11.0,
+     "prominence": 6.066361304426409,
+     "exponent": 1.459916229431109
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032526",
+   "n_windows": 480,
+   "peak_hz": 10.0,
+   "prominence": 41.96628686328223,
+   "exponent": 1.6749610042948324,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 10.0,
+     "prominence": 55.937841039776295,
+     "exponent": 1.76528878827694
+    },
+    "eo": {
+     "peak_hz": 10.0,
+     "prominence": 23.851325544089946,
+     "exponent": 1.5587816669956176
+    }
+   }
+  },
+  {
+   "dataset": "lemon",
+   "subject": "sub-032528",
+   "n_windows": 480,
+   "peak_hz": 9.0,
+   "prominence": 47.09045329797256,
+   "exponent": 1.578215642775429,
+   "by_condition": {
+    "ec": {
+     "peak_hz": 9.0,
+     "prominence": 53.68329351414451,
+     "exponent": 1.6670122647509684
+    },
+    "eo": {
+     "peak_hz": 9.0,
+     "prominence": 33.931444763521704,
+     "exponent": 1.3705179396305112
+    }
+   }
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-004",
+   "n_windows": 59,
+   "peak_hz": 10.5,
+   "prominence": 34.07918702585095,
+   "exponent": 0.894559218783716
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-010",
+   "n_windows": 59,
+   "peak_hz": 9.0,
+   "prominence": 11.644265277015407,
+   "exponent": 1.5579443664761055
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-011",
+   "n_windows": 59,
+   "peak_hz": 10.5,
+   "prominence": 20.151759671303758,
+   "exponent": 1.2543170452721
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-015",
+   "n_windows": 60,
+   "peak_hz": 10.5,
+   "prominence": 8.76194742445529,
+   "exponent": 0.9737597043771432
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-019",
+   "n_windows": 59,
+   "peak_hz": 25.0,
+   "prominence": 2.9541186887325765,
+   "exponent": 1.2563024437023027
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-020",
+   "n_windows": 60,
+   "peak_hz": 11.0,
+   "prominence": 5.637030782096847,
+   "exponent": 0.9670546102675681
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-021",
+   "n_windows": 60,
+   "peak_hz": 9.5,
+   "prominence": 42.75459711372353,
+   "exponent": 1.0479513485702514
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-023",
+   "n_windows": 56,
+   "peak_hz": 10.0,
+   "prominence": 10.394264171405414,
+   "exponent": 1.217783909890744
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-026",
+   "n_windows": 60,
+   "peak_hz": 9.5,
+   "prominence": 2.936594828937576,
+   "exponent": 0.6554597430096853
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-029",
+   "n_windows": 59,
+   "peak_hz": 9.5,
+   "prominence": 73.76095505647118,
+   "exponent": 1.0681837480612302
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-033",
+   "n_windows": 58,
+   "peak_hz": 10.5,
+   "prominence": 6.296744080961638,
+   "exponent": 0.9338743472276437
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-034",
+   "n_windows": 59,
+   "peak_hz": 10.5,
+   "prominence": 8.3632881454322,
+   "exponent": 1.6777082697225942
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-038",
+   "n_windows": 59,
+   "peak_hz": 11.0,
+   "prominence": 6.483421917909937,
+   "exponent": 1.356949596054121
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-039",
+   "n_windows": 57,
+   "peak_hz": 28.5,
+   "prominence": 1.8879259756385067,
+   "exponent": 1.5831031039800032
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-041",
+   "n_windows": 57,
+   "peak_hz": 16.0,
+   "prominence": 3.9401184169822687,
+   "exponent": 1.2725618348189927
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-042",
+   "n_windows": 59,
+   "peak_hz": 11.5,
+   "prominence": 50.274027688830834,
+   "exponent": 1.2931623665317267
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-044",
+   "n_windows": 54,
+   "peak_hz": 10.0,
+   "prominence": 49.500937570333704,
+   "exponent": 1.2532347309288046
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-045",
+   "n_windows": 59,
+   "peak_hz": 11.5,
+   "prominence": 3.922477004051593,
+   "exponent": 1.0090693253553547
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-049",
+   "n_windows": 52,
+   "peak_hz": 29.0,
+   "prominence": 11.494330217620572,
+   "exponent": 1.5164259802250022
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-052",
+   "n_windows": 44,
+   "peak_hz": 10.0,
+   "prominence": 18.9450794695094,
+   "exponent": 1.5104256344260423
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-068",
+   "n_windows": 59,
+   "peak_hz": 10.5,
+   "prominence": 3.0817606472106442,
+   "exponent": 1.2870221359449545
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-072",
+   "n_windows": 60,
+   "peak_hz": 9.5,
+   "prominence": 5.680669443519567,
+   "exponent": 1.4434830213381444
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-074",
+   "n_windows": 60,
+   "peak_hz": 10.0,
+   "prominence": 6.387263467853529,
+   "exponent": 0.7131019932637499
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-075",
+   "n_windows": 49,
+   "peak_hz": 9.0,
+   "prominence": 12.084162405273716,
+   "exponent": 1.3724161156621726
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-078",
+   "n_windows": 60,
+   "peak_hz": 9.5,
+   "prominence": 26.09476335925485,
+   "exponent": 1.287167307788273
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-080",
+   "n_windows": 60,
+   "peak_hz": 10.5,
+   "prominence": 19.720642460719915,
+   "exponent": 1.2798259370192115
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-082",
+   "n_windows": 60,
+   "peak_hz": 9.5,
+   "prominence": 12.551292662734664,
+   "exponent": 1.491127957260119
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-083",
+   "n_windows": 60,
+   "peak_hz": 21.0,
+   "prominence": 6.896913519971254,
+   "exponent": 1.0674284804092868
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-087",
+   "n_windows": 57,
+   "peak_hz": 9.5,
+   "prominence": 14.08746652449969,
+   "exponent": 1.473513568312637
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-093",
+   "n_windows": 59,
+   "peak_hz": 10.5,
+   "prominence": 5.645540493908643,
+   "exponent": 1.5524264817884743
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-094",
+   "n_windows": 56,
+   "peak_hz": 11.5,
+   "prominence": 5.167244506849584,
+   "exponent": 1.1303652996067795
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-098",
+   "n_windows": 60,
+   "peak_hz": 10.0,
+   "prominence": 17.412688804699844,
+   "exponent": 0.9805349155530967
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-099",
+   "n_windows": 59,
+   "peak_hz": 8.5,
+   "prominence": 8.657480109352889,
+   "exponent": 0.8415277008216454
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-106",
+   "n_windows": 57,
+   "peak_hz": 10.0,
+   "prominence": 24.44413911344062,
+   "exponent": 1.2191444057464822
+  },
+  {
+   "dataset": "eegmmidb",
+   "subject": "sub-107",
+   "n_windows": 59,
+   "peak_hz": 10.0,
+   "prominence": 23.56313791118496,
+   "exponent": 1.4898234303835622
+  }
+ ]
+}

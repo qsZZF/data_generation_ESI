@@ -1,0 +1,26 @@
+{
+ "step": "T2.06 (2026-12-01)",
+ "previous_code_and_config_sha256": "8925efac (P2 merge, reports/wp1/p2_gcompose_merge_provenance.json)",
+ "g_compose": {
+  "timecourse_cache_dir": "generated_simulation_dataset/compose_cache/timecourses",
+  "libraries": {
+   "G2.npz": "dc279f3214a6cd1c23e83cf8b262239bee55ccc5b574c9e07b7e5bc1eaa77da6",
+   "G3.npz": "1ba244cbd10888e6485f455b46356e8c2e93b655534e85d129766a1acee8a56d",
+   "G4.npz": "70ba17a34fbd902aed3bdc4dd894b97c145feafe1ce4f2241c59184ed97a992b"
+  },
+  "library_frequency_balancing": true,
+  "code_and_config_sha256": "c7553fb45f6c8b161d80fb560a71894cc8d5a29462ebc32a9eebc1822790ae89",
+  "git_head": "b44fbb2476d0096bb4e724d33f8103669b83d9d6",
+  "git_note": "G-Compose and WP0/WP1 code are uncommitted; the digest identifies the version",
+  "p1_pinned": false,
+  "p2_merged": true
+ },
+ "changed": [
+  "Simulation_Compose/compose.py",
+  "Simulation_Compose/slots.py",
+  "Simulation_Compose/timecourses.py",
+  "Simulation_Compose/compose.default.yaml",
+  "Simulation_Compose/runner.py"
+ ],
+ "check": "reports/wp2/t206_merge_check.json (calibration only)"
+}

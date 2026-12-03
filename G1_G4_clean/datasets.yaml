@@ -1,0 +1,177 @@
+schema: datasets-v1
+created_utc: '2026-11-24T10:14:46+00:00'
+sampling_hz: 128
+derivative: wp0_128hz
+derivative_root: Dataset/RealEEG/<dir>/derivatives/wp0_128hz
+leadfield_library: Dataset/RealEEG/leadfields
+datasets:
+  gigadb:
+    name: GigaDB resting EEG (Cho et al. 2017)
+    dir: GigaDB
+    raw: Dataset/GigaDB
+    task: ongoing
+    content: eyes-open rest
+    native_sfreq: 512
+    n_eeg: 64
+    layout: biosemi_64
+    reference: CMS/DRL, unreferenced
+    uses:
+    - noise donor
+    - ongoing yardstick
+    - G4 rest calibration
+    profile: ongoing
+    notes: values are BioSemi ADC counts; loader scales by 31.25 nV (inferred)
+    n_processed: 52
+    n_unusable: 0
+    n_selected: 44
+    n_excluded_a_priori: 0
+    leadfield: Dataset/RealEEG/leadfields/gigadb.npz
+    split_counts:
+      calibration:
+        all: 26
+        selected: 22
+      validation:
+        all: 13
+        selected: 11
+      test:
+        all: 13
+        selected: 11
+  lemon:
+    name: MPI LEMON
+    dir: LEMON
+    raw: Dataset/RealEEG/LEMON/raw
+    task: ongoing
+    content: 16 x 1 min blocks, eyes closed / open alternating
+    native_sfreq: 2500
+    n_eeg: 62
+    layout: lemon_62
+    reference: FCz (restored)
+    uses:
+    - G4 rest calibration
+    - eyes-open/closed alpha
+    - block-to-block drift
+    - WP5 individual head (needs MRI, not downloaded)
+    profile: ongoing
+    notes: digitized positions for 145 of 215 subjects (EEG_Localizer_BIDS_ID)
+    n_processed: 212
+    n_unusable: 3
+    n_selected: 160
+    n_excluded_a_priori: 0
+    leadfield: Dataset/RealEEG/leadfields/lemon.npz
+    split_counts:
+      calibration:
+        all: 108
+        selected: 80
+      validation:
+        all: 54
+        selected: 40
+      test:
+        all: 53
+        selected: 40
+  eegmmidb:
+    name: PhysioNet EEG Motor Movement/Imagery
+    dir: EEGMMIDB
+    raw: Dataset/RealEEG/EEGMMIDB/raw
+    task: event
+    content: baselines (eyes open, closed; ongoing) and executed/imagined fist and
+      feet tasks
+    native_sfreq: 160
+    n_eeg: 64
+    layout: mmidb_64
+    reference: unreferenced (EDF)
+    uses:
+    - G4 local ERD/ERS calibration
+    - resting baseline (ongoing)
+    profile: event_erd
+    notes: subjects 088, 089, 092, 100 excluded a priori (sampling rate / annotation
+      timing)
+    n_processed: 105
+    n_unusable: 0
+    n_selected: 70
+    n_excluded_a_priori: 4
+    leadfield: Dataset/RealEEG/leadfields/eegmmidb.npz
+    split_counts:
+      calibration:
+        all: 55
+        selected: 35
+      validation:
+        all: 27
+        selected: 18
+      test:
+        all: 27
+        selected: 17
+  ssvep:
+    name: Tsinghua SSVEP Benchmark (Wang et al. 2017)
+    dir: SSVEP_Benchmark
+    raw: Dataset/RealEEG/SSVEP_Benchmark/raw
+    task: event
+    content: 40-target speller, 8-15.8 Hz, epochs -0.5..5.5 s
+    native_sfreq: 250
+    n_eeg: 64
+    layout: ssvep_64
+    reference: Cz (restored)
+    uses:
+    - SSVEP generator
+    - G4 periodic drive
+    profile: event_ssvep
+    notes: distributed epoched and notched at 50 Hz; M1/M2 swapped in the .loc file
+    n_processed: 35
+    n_unusable: 0
+    n_selected: 27
+    n_excluded_a_priori: 0
+    leadfield: Dataset/RealEEG/leadfields/ssvep.npz
+    split_counts:
+      calibration:
+        all: 18
+        selected: 14
+      validation:
+        all: 9
+        selected: 7
+      test:
+        all: 8
+        selected: 6
+  ds000117:
+    name: Wakeman-Henson multimodal faces (OpenNeuro ds000117)
+    dir: ds000117
+    raw: Dataset/RealEEG/ds000117/raw
+    task: evoked_avg
+    content: famous, unfamiliar, scrambled faces; ~300 trials per condition
+    native_sfreq: 1100
+    n_eeg: 70
+    layout: wakeman_70
+    reference: nose (re-referenced to average)
+    uses:
+    - 'evoked yardstick: +/- average residual, baseline statistics, GFP, topography'
+    profile: evoked_avg
+    notes: MEG and T1w on disk but unused
+    n_processed: 16
+    n_unusable: 0
+    n_selected: 14
+    n_excluded_a_priori: 0
+    leadfield: Dataset/RealEEG/leadfields/ds000117.npz
+    split_counts:
+      calibration:
+        all: 8
+        selected: 7
+      validation:
+        all: 4
+        selected: 4
+      test:
+        all: 4
+        selected: 3
+localize_mi:
+  name: Localize-MI (Mikulan et al. 2020)
+  path: Dataset/DBSData
+  task: evoked_avg
+  layout: localize_mi_256
+  content: intracerebral single-pulse stimulation with 256-channel HD-EEG; 7 subjects,
+    61 sessions
+  uses:
+  - final localization benchmark (P4 only)
+  profile: localize_mi
+  splits: all test; not opened before P4
+not_included_this_round:
+- FACED
+- ERP CORE
+- Tsinghua SSVEP BETA
+- TUH TUEV

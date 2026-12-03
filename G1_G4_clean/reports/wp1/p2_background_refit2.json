@@ -1,0 +1,128 @@
+{
+ "declared_rules": "P2 next-step 11, option 1, round 2 (owner 2026-11-30: \"try again\"). CALIBRATION ONLY; not a look.\n\nRound 1 (wp1.p2_background_refit, p2_background_refit.json) fitted temporal_alpha by the T1.08 objective on GigaDB +\nLEMON and chose [0.6, 1.9]; the merge check then failed on GigaDB (aperiodic exponent position 0.13 -> 0.53): a\nuniform exponent shift cannot serve GigaDB (real 1.11) and LEMON (real 1.35) at once, and the objective was free to\nfavour LEMON. Round 2 builds the merge rule into the selection.\n\nRules, declared before any round-2 run (written to the output first):\n  1. G-Compose config: the merge candidate (retarget restored); everything else as round 1.\n  2. Candidates: temporal_alpha in CANDIDATES, a finer grid around the shift that the merge rule allows (from the\n     merged run's exponent 1.088, a uniform +0.03 to +0.11 keeps every dataset within 0.1 S of pinned).\n  3. Screen: N_SCREEN per family through all three calibration datasets; feasible if every merge check (as\n     wp1.p2_gcompose_merge: per dataset for the non-heterogeneous core statistics, pooled for corr_0_40mm) worsens\n     by at most 0.1 - MARGIN S against the pinned look-4 positions at n = 1000 (MARGIN for sampling noise).\n  4. Among feasible candidates the lowest T1.08 objective (GigaDB + LEMON, as round 1) wins; ties within TIE go to\n     the smallest shift. If none is feasible, stop and report (no confirmation run).\n  5. Confirmation = the merge check with N_CONFIRM per family; that alone decides the merge.\n\n    python -m wp1.p2_background_refit2 [--jobs 20]\n",
+ "declared_utc": "2026-11-30T10:14:35+00:00",
+ "g_compose": {
+  "timecourse_cache_dir": "generated_simulation_dataset/compose_cache/timecourses",
+  "libraries": {
+   "G2.npz": "dc279f3214a6cd1c23e83cf8b262239bee55ccc5b574c9e07b7e5bc1eaa77da6",
+   "G3.npz": "1ba244cbd10888e6485f455b46356e8c2e93b655534e85d129766a1acee8a56d",
+   "G4.npz": "70ba17a34fbd902aed3bdc4dd894b97c145feafe1ce4f2241c59184ed97a992b"
+  },
+  "library_frequency_balancing": true,
+  "code_and_config_sha256": "8925efac19b246bb7fad5668e7fb294b6d5ebc87e4c99c75c44aac9611620655",
+  "git_head": "b44fbb2476d0096bb4e724d33f8103669b83d9d6",
+  "git_note": "G-Compose and WP0/WP1 code are uncommitted; the digest identifies the version",
+  "p1_pinned": false
+ },
+ "candidates": [
+  [
+   0.35,
+   1.65
+  ],
+  [
+   0.4,
+   1.7
+  ],
+  [
+   0.45,
+   1.75
+  ]
+ ],
+ "n_screen": 300,
+ "margin": 0.03,
+ "results": [
+  {
+   "tag": "p2_refit2/c0",
+   "temporal_alpha": [
+    0.35,
+    1.65
+   ],
+   "objective": 3.3803813196274,
+   "feasible": true,
+   "changes": {
+    "gigadb/aperiodic_exponent": -0.034940099041205694,
+    "gigadb/alpha_peak_db": -0.045133698522665466,
+    "gigadb/eig_2to5_share": 0.029921930765118676,
+    "lemon/aperiodic_exponent": 0.06417191275842665,
+    "lemon/alpha_peak_db": 0.06613403968060058,
+    "lemon/eig_2to5_share": -0.02310357328947621,
+    "eegmmidb/aperiodic_exponent": 0.02946079417570277,
+    "eegmmidb/alpha_peak_db": 0.05741272311528539,
+    "eegmmidb/eig_2to5_share": 0.01008010915679508,
+    "pooled/corr_0_40mm": -0.022972837093228837
+   },
+   "exponent": {
+    "gigadb": 1.1458005403534819,
+    "lemon": 1.135587265962326,
+    "eegmmidb": 1.1472507808801133
+   },
+   "errors": 0
+  },
+  {
+   "tag": "p2_refit2/c1",
+   "temporal_alpha": [
+    0.4,
+    1.7
+   ],
+   "objective": 3.369651598863481,
+   "feasible": true,
+   "changes": {
+    "gigadb/aperiodic_exponent": 0.06470260360766797,
+    "gigadb/alpha_peak_db": -0.04275029864258023,
+    "gigadb/eig_2to5_share": 0.029847941680599288,
+    "lemon/aperiodic_exponent": -0.03365714496239741,
+    "lemon/alpha_peak_db": 0.06683887160763438,
+    "lemon/eig_2to5_share": -0.03989441962338178,
+    "eegmmidb/aperiodic_exponent": -0.0569778969133615,
+    "eegmmidb/alpha_peak_db": 0.06154160832746311,
+    "eegmmidb/eig_2to5_share": 0.005605342553383574,
+    "pooled/corr_0_40mm": -0.027822239440704388
+   },
+   "exponent": {
+    "gigadb": 1.1847921761624676,
+    "lemon": 1.1738691961868444,
+    "eegmmidb": 1.181075495316322
+   },
+   "errors": 0
+  },
+  {
+   "tag": "p2_refit2/c2",
+   "temporal_alpha": [
+    0.45,
+    1.75
+   ],
+   "objective": 3.4126998039175267,
+   "feasible": false,
+   "changes": {
+    "gigadb/aperiodic_exponent": 0.16300446331764396,
+    "gigadb/alpha_peak_db": -0.037457832646406064,
+    "gigadb/eig_2to5_share": 0.044459634592728225,
+    "lemon/aperiodic_exponent": -0.12182794091622323,
+    "lemon/alpha_peak_db": 0.06467507938702624,
+    "lemon/eig_2to5_share": -0.03231620408002761,
+    "eegmmidb/aperiodic_exponent": -0.1496953971499636,
+    "eegmmidb/alpha_peak_db": 0.05862208355719803,
+    "eegmmidb/eig_2to5_share": 0.016438390060463992,
+    "pooled/corr_0_40mm": -0.032766172917071734
+   },
+   "exponent": {
+    "gigadb": 1.2232591206678183,
+    "lemon": 1.2083717083972438,
+    "eegmmidb": 1.2173571989056415
+   },
+   "errors": 0
+  }
+ ],
+ "winner": {
+  "temporal_alpha": [
+   0.35,
+   1.65
+  ],
+  "objective": 3.3803813196274,
+  "tag": "p2_refit2/c0"
+ },
+ "confirmation_run": {
+  "name": "p2_gcompose_merge_candidate_refit2",
+  "errors": 0
+ }
+}

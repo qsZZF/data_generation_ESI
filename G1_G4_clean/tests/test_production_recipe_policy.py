@@ -36,13 +36,25 @@ class ProductionRecipePolicyTests(unittest.TestCase):
         args = _parse_args(['--config', str(config)])
         self.assertEqual((args.n_supports, args.variants_per_support, args.eval_variants_per_support), (25000, 32, 16))
         self.assertEqual(20000*args.variants_per_support+5000*args.eval_variants_per_support, 720000)
-        self.assertEqual((args.srate, args.duration_s, args.baseline_duration_s), (256, 2, 2))
+        self.assertEqual((args.srate, args.duration_s, args.baseline_duration_s), (128, 2, 2))  # DATA_GENERATION_PLAN.md
         self.assertEqual(args.path_root, root)
-        settings = _read_settings(args.background_spectral_config, args.path_root)
+        self.assertEqual((args.source_snr_mode, args.global_background_modes), ('summed_active', 0))
+        settings =_read_settings(args.background_spectral_config, args.path_root)
         self.assertTrue(Path(settings['basis_path']).is_absolute())
         self.assertEqual(args.background_multiscale_config['fraction'], .1)
         changed = _parse_args(['--config', str(config), '--n-supports', '60', '--variants-per-support', '20'])
         self.assertEqual((changed.n_supports, changed.variants_per_support), (60, 20))
+
+    def test_network_production_json(self):
+        from Simulation_G1 import network_recipes
+        root = Path(__file__).resolve().parents[1]
+        args = network_recipes._parse_args(['--config', str(root/'Simulation_G1/network_recipe.production.json')])
+        self.assertEqual(args.n_groups*len(args.presets)*args.variants_per_group, 240000)
+        self.assertEqual((args.srate, args.duration_s, args.baseline_duration_s), (128, 2, 2))
+        self.assertEqual(len(args.sensor_snrs), args.variants_per_group)
+        self.assertEqual({name: value['sensor_snr_mode'] for name, value in args.preset_overrides.items()},
+                         {'rest_calibrated': 'global_rms', 'rest_lbo': 'global_rms', 'erp_network': 'active_rms'})
+        self.assertEqual((args.resource_root, args.output), (root, root/'generated_simulation_dataset/G1_network_recipes'))
 
     def test_stratified_sample_covers_marginal_states_and_is_not_prefix(self):
         strata = {(split, difficulty, profile, arrangement, count, family): [index, index+100]

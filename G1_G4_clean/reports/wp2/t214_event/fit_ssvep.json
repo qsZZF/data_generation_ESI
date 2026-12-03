@@ -1,0 +1,356 @@
+{
+ "dataset": "ssvep",
+ "n_pool": 9800,
+ "n_pool_errors": 0,
+ "chosen": {
+  "ranges": {
+   "snr_db": [
+    -18.0,
+    -8.0
+   ],
+   "latency_ms": [
+    108.0,
+    164.0
+   ]
+  },
+  "n": 4007,
+  "score": 0.029024130481148738,
+  "detail": {
+   "snr_f_db": {
+    "position_iqr": 0.017900808511009038,
+    "inside": 14,
+    "need": 12,
+    "width_iqr": 1.5638323278236488
+   },
+   "apparent_latency_ms": {
+    "position_iqr": 0.0111233219701397,
+    "inside": 14,
+    "need": 12,
+    "width_iqr": 2.4930785411408243
+   }
+  }
+ },
+ "top10": [
+  {
+   "ranges": {
+    "snr_db": [
+     -17.0,
+     -9.0
+    ],
+    "latency_ms": [
+     116.0,
+     156.0
+    ]
+   },
+   "n": 2320,
+   "score": 0.009951615982551534,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.006091288857824661,
+     "inside": 13,
+     "need": 12,
+     "width_iqr": 1.377342798868375
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.0038603271247268723,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 1.7408986080760076
+    }
+   }
+  },
+  {
+   "ranges": {
+    "snr_db": [
+     -17.0,
+     -9.0
+    ],
+    "latency_ms": [
+     114.0,
+     158.0
+    ]
+   },
+   "n": 2538,
+   "score": 0.011679008705901054,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.005080598313328188,
+     "inside": 13,
+     "need": 12,
+     "width_iqr": 1.3721444877470457
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.0065984103925728664,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 1.9234738512694634
+    }
+   }
+  },
+  {
+   "ranges": {
+    "snr_db": [
+     -17.0,
+     -9.0
+    ],
+    "latency_ms": [
+     120.0,
+     152.0
+    ]
+   },
+   "n": 1855,
+   "score": 0.013287914654012165,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.011431150883414088,
+     "inside": 13,
+     "need": 12,
+     "width_iqr": 1.3559172609509598
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.0018567637705980775,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 1.3947961366804467
+    }
+   }
+  },
+  {
+   "ranges": {
+    "snr_db": [
+     -16.0,
+     -10.0
+    ],
+    "latency_ms": [
+     118.0,
+     154.0
+    ]
+   },
+   "n": 1567,
+   "score": 0.013556905867302908,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.008282158609618862,
+     "inside": 13,
+     "need": 12,
+     "width_iqr": 1.2541245678271402
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.005274747257684046,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 1.5238786666402984
+    }
+   }
+  },
+  {
+   "ranges": {
+    "snr_db": [
+     -17.0,
+     -9.0
+    ],
+    "latency_ms": [
+     122.0,
+     150.0
+    ]
+   },
+   "n": 1606,
+   "score": 0.020108409488906923,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.0012741559332715199,
+     "inside": 13,
+     "need": 12,
+     "width_iqr": 1.3466241691201
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.0188342535556354,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 1.2214578872292765
+    }
+   }
+  },
+  {
+   "ranges": {
+    "snr_db": [
+     -17.0,
+     -9.0
+    ],
+    "latency_ms": [
+     106.0,
+     166.0
+    ]
+   },
+   "n": 3436,
+   "score": 0.020390308088443415,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.01724868120048354,
+     "inside": 13,
+     "need": 12,
+     "width_iqr": 1.3868466460099718
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.003141626887959875,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 2.6148423187327685
+    }
+   }
+  },
+  {
+   "ranges": {
+    "snr_db": [
+     -17.0,
+     -9.0
+    ],
+    "latency_ms": [
+     108.0,
+     164.0
+    ]
+   },
+   "n": 3198,
+   "score": 0.020835792971640336,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.013426018301465484,
+     "inside": 13,
+     "need": 12,
+     "width_iqr": 1.3840813233972027
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.007409774670174854,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 2.436664280152283
+    }
+   }
+  },
+  {
+   "ranges": {
+    "snr_db": [
+     -16.0,
+     -10.0
+    ],
+    "latency_ms": [
+     110.0,
+     162.0
+    ]
+   },
+   "n": 2234,
+   "score": 0.02255733512963814,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.016707707035004498,
+     "inside": 13,
+     "need": 12,
+     "width_iqr": 1.2681190197265353
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.00584962809463364,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 2.2187765512099267
+    }
+   }
+  },
+  {
+   "ranges": {
+    "snr_db": [
+     -18.0,
+     -8.0
+    ],
+    "latency_ms": [
+     114.0,
+     158.0
+    ]
+   },
+   "n": 3158,
+   "score": 0.023444078099534263,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.015205971673364559,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 1.5496648786425373
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.008238106426169704,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 1.9665911022400053
+    }
+   }
+  },
+  {
+   "ranges": {
+    "snr_db": [
+     -16.0,
+     -10.0
+    ],
+    "latency_ms": [
+     120.0,
+     152.0
+    ]
+   },
+   "n": 1410,
+   "score": 0.02359126818259221,
+   "detail": {
+    "snr_f_db": {
+     "position_iqr": 0.018515288155544117,
+     "inside": 13,
+     "need": 12,
+     "width_iqr": 1.2402422327362184
+    },
+    "apparent_latency_ms": {
+     "position_iqr": 0.005075980027048094,
+     "inside": 14,
+     "need": 12,
+     "width_iqr": 1.3834805748009436
+    }
+   }
+  }
+ ],
+ "in_sample_report_only": {
+  "n_rows": 4007,
+  "statistics": {
+   "snr_f_db": {
+    "position": 0.017900808511009038,
+    "width": 1.5638323278236488,
+    "covered": 14,
+    "n": 14,
+    "need": 12,
+    "sim_median": 9.856840389694387,
+    "real_median": 9.91048755347596
+   },
+   "apparent_latency_ms": {
+    "position": 0.0111233219701397,
+    "width": 2.4930785411408243,
+    "covered": 14,
+    "n": 14,
+    "need": 12,
+    "sim_median": 140.57935650136645,
+    "real_median": 140.70717437489807
+   },
+   "snr_2f_db": {
+    "position": 0.10640700622383546,
+    "width": 1.7886394887685821,
+    "covered": 14,
+    "n": 14,
+    "need": 12,
+    "sim_median": 9.070575301341194,
+    "real_median": 9.400962458660965
+   },
+   "occipital_fraction": {
+    "position": 0.5303862179665909,
+    "width": 1.2717692942466463,
+    "covered": 13,
+    "n": 14,
+    "need": 12,
+    "sim_median": 0.46635361634838635,
+    "real_median": 0.5339184221106945
+   }
+  }
+ }
+}

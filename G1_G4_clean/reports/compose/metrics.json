@@ -1,0 +1,2010 @@
+{
+ "survey": {
+  "q1_entry_points": {
+   "G1": "Simulation_G1/g1_simulation_core.py G1SourceSimulator.generate_sample(G1SimulationConfig) -> dict of named arrays: source_foreground/background/total [20484,T] float32, sensor/clean_sensor/foreground_sensor/background_sensor/sensor_noise [64,T] float32, baseline_sensor [64,T_baseline] float32, noise_covariance [64,64] float64, manifest (JSON-safe). Relative amplitude units by default (amplitude_mode='relative'). Production replay: Simulation_G1/training_recipes.py RecipeDataset[i] (recipes are JSONL shards + .npy offset index; samples generated when read). Saved samples: Simulation_G1/sample_io.save_sample_directory (npz + manifest.json, transactional).",
+   "G2": "Simulation_G2/g2_simulation_core.py G2SourceSimulator.generate_sensor(G2SimulationConfig) -> (sensor, clean, noise, source [20484,T], meta), float32; legacy library 994 regions x 500 Hz x 1 s clips (Dataset/nmm_spikes/*.zip, a<k>/nmm_<j>.mat). Unified API nmm_simulation.NMMSourceSimulator.generate_sample(NMMSimulationConfig) for banks.",
+   "G3": "Simulation_G3/g3_tvb_core.py TVBSourceGenerator.generate(TVBSignalConfig) -> (regions x time, time in ms, metadata); native 500 Hz, float32 regional state (TVB JR), atlases legacy998/full998/aal78. Banks: Simulation_G3/generate_nmm_bank.py; nmm_sources.resolve_trajectory (bank/cache/online).",
+   "G4": "Simulation_G4/simulator.py simulate(parameters, connectivity, duration_s, sampling_rate_hz=256) -> (PSP regions x time in mV float64, time s, metadata); bank writer Simulation_G4/bank.generate_bank -> sample_XXXXXX.npz (source float32, parameters, seeds, metadata_json). AAL78 cortical atlas."
+  },
+  "q2_source_space": "fsaverage5 (ico5): Brainstorm Cortex_FS_20k, 10,242 vertices per hemisphere (LH 0-10241, RH 10242-20483). Faces are identical to the Nilearn fsaverage5 GIFTI faces (checked), so FreeSurfer vertex order. Coordinates in metres in the file (x1000 to mm; coordinate_unit_scale_to_mm), Brainstorm SCS-like axes; the pial GIFTI matches after an axis permutation and translation (median 0.96 mm). Medial wall: embedded Desikan-Killiany scouts minus unknown/corpus callosum (Simulation_G1/cortical.py load_cortex_mask): 18,426 cortex, 2,058 excluded (LH 1,038, RH 1,020). G1-G4 keep the full 20,484 vertex axis and zero or skip excluded vertices.",
+  "q3_leadfield": "Dataset/Anatomy/Gain_20k_FS.mat (Brainstorm LeadField_fs_20k, Gain [61452,64] free orientation reduced with GridOrient to fixed normal orientation by Simulation_G2/g2_simulation_core.py load_brainstorm_leadfield) -> [64, 20484] float64. 64-channel BioSemi 10-10 EEG (Chanlocs.mat). Stored unreferenced; average reference is applied at sensor generation (average_reference=True default). No MEG forward model exists for this surface (the nullspace study's MEG forward is the MNE sample subject, oct-4, different anatomy, and its outputs are not on this machine). No fixed noise covariance asset: each sample estimates one from its own 2 s baseline (OAS in production).",
+  "q4_timecourses": "Yes for all three. G2: one region row of a legacy 1 s clip at 500 Hz (the active region of a<k>/nmm_<j>.mat). G3: any region row of a TVB regional trajectory. G4: any region row of a bank draw (256 Hz, 10 s). Repository rate for training data: 128 Hz, 2 s window (256 samples) + 2 s baseline; G2/G3 are integrated/stored at 500 Hz and G4 at 256 Hz natively and resampled once (resample_poly) before cropping. Amplitude scales: G2 clips normalized to max |x| = 1 in G2 (raw clips mV-like), G3 TVB JR state units, G4 PSP in mV; G-Compose normalizes each slot to unit power, so the native scale does not matter.",
+  "q5_noise_snr": "Simulation_G1/noise_covariance.py sensor_noise_with_baseline: production noise is iid_white, referenced, scaled by one gain shared by event and baseline. The SNR is computed at the sensor: reference power of the clean (G1: foreground) sensor signal / noise power, with sensor_snr_mode active_rms (mean power where GFP >= its 95th percentile; G1 patch/ERP and NMM), global_rms (G1 rest) or robust_global_rms (G2 legacy). Source-level contrast (source_snr_db, summed_active for G1 patches) is a separate background calibration. Ranges: G1 patch tiers 15-30 / 5-20 / -5-10 / -10-5 dB; G1 network recipes -5..30 dB; NMM default 10 dB.",
+  "q6_tests_rng": "python -B -m unittest discover -s tests -q (unittest; tests that need external assets skip). Randomness: numpy default_rng everywhere; seeds derived with np.random.SeedSequence([root, *keys]).generate_state(1) (training_recipes._seed, nmm_simulation._seed) and per-component seeds (component_seeds); TVB uses its own RandomState seeded from the config.",
+  "q7_existing_geometry": "LBO: Simulation_G1/geometry.py compute_basis (cotangent FEM, lumped mass, all vertices including the medial wall, constant modes omitted, modes counted across both hemispheres) and scripts/prepare_g1_lbo.py (256-mode cache). Reused here: _fem_matrices (same cotangent/mass discretization), but recomputed per hemisphere on the cortex-mask submesh with K=500 per hemisphere and the constant mode kept, as the spec requires (the existing cache differs on all three points). Geodesics: Simulation_G1/geodesic.py mesh_edge_graph (reused; masked edge-length graph) + scipy Dijkstra. sulc/curv: Dataset/fsaverage_mesh_hierarchy raw GIFTIs (fs3-fs5, Nilearn) and Dataset/fsaverage_multires/derived_gifti (fs2, derived as the first 162 fs3 vertices). Hierarchy maps P/D_area/D_select exist for fs5-fs4-fs3 in fsaverage_mesh_hierarchy; parents here are recomputed by nearest sphere direction as specified (fs2 is not in that bundle)."
+ },
+ "unit_tests": {
+  "lbo_orthogonality": {
+   "passed": true,
+   "value": 8.659739592076221e-15,
+   "threshold": 1e-06
+  },
+  "lbo_eigenvalues": {
+   "passed": true,
+   "value": 3.1337108771044403e-16,
+   "threshold": 1e-08
+  },
+  "hierarchy": {
+   "passed": true,
+   "value": 16.322581685704286,
+   "threshold": null
+  },
+  "background_spatial_spectrum": {
+   "passed": true,
+   "value": 0.0018730647683622426,
+   "threshold": 0.1
+  },
+  "background_temporal_spectrum": {
+   "passed": true,
+   "value": 0.03568030717561621,
+   "threshold": 0.15
+  },
+  "footprint_width": {
+   "passed": true,
+   "value": [
+    0.9175225286624998,
+    0.9220469920071633,
+    0.9169986333113493
+   ],
+   "threshold": [
+    0.85,
+    1.15
+   ]
+  },
+  "reproducibility": {
+   "passed": true,
+   "value": 0,
+   "threshold": 0
+  },
+  "reconstruction": {
+   "passed": true,
+   "value": 0.0,
+   "threshold": 1e-06
+  },
+  "forward_consistency": {
+   "passed": true,
+   "value": 2.5725571859527134e-08,
+   "threshold": 1e-05
+  },
+  "g1_g4_regression": {
+   "passed": true,
+   "value": 0,
+   "threshold": 0
+  },
+  "reconstruction_dense_validation_set": {
+   "passed": true,
+   "value": 2.6231998025597702e-08,
+   "threshold": 1e-06
+  }
+ },
+ "family_stats": {
+  "G1": {
+   "n_samples": 500,
+   "slot_count_distribution": null,
+   "sigma_mm": null,
+   "depth_stratum_counts": null,
+   "R_bl_db": null,
+   "R_bl_db_source": null,
+   "erd_fraction": 0.0,
+   "pac_fraction": 0.0,
+   "scale_frequency_fraction": 0.0,
+   "sensor_snr_requested_db": {
+    "p10": -2.9659627767267476,
+    "p50": 8.651268001590406,
+    "p90": 22.631643995179175
+   },
+   "sensor_snr_realized_db": {
+    "p10": -9.063850878108179,
+    "p50": 2.29046265178814,
+    "p90": 15.623575693703284
+   },
+   "local_effective_snr_db": null,
+   "slot_sources": {}
+  },
+  "background_only": {
+   "n_samples": 500,
+   "slot_count_distribution": [
+    500,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sigma_mm": null,
+   "depth_stratum_counts": null,
+   "R_bl_db": null,
+   "R_bl_db_source": null,
+   "erd_fraction": 0.0,
+   "pac_fraction": 0.0,
+   "scale_frequency_fraction": 0.0,
+   "sensor_snr_requested_db": {
+    "p10": -2.166370889943633,
+    "p50": 13.34392583938992,
+    "p90": 26.866848246921087
+   },
+   "sensor_snr_realized_db": {
+    "p10": -6.487744805552827,
+    "p50": 9.020659709924601,
+    "p90": 22.69827437892988
+   },
+   "local_effective_snr_db": null,
+   "slot_sources": {}
+  },
+  "compose_full": {
+   "n_samples": 500,
+   "slot_count_distribution": [
+    120,
+    117,
+    123,
+    75,
+    38,
+    19,
+    8
+   ],
+   "sigma_mm": {
+    "p10": 4.43793748750029,
+    "p25": 7.303820351629145,
+    "p50": 13.952976034040132,
+    "p75": 25.91488880890924,
+    "p90": 39.8979086262201
+   },
+   "depth_stratum_counts": [
+    311,
+    280,
+    292
+   ],
+   "R_bl_db": {
+    "p10": -7.92458187372974,
+    "p50": 0.6543345103793703,
+    "p90": 8.087129837200788
+   },
+   "R_bl_db_source": {
+    "p10": -5.3669168000280285,
+    "p50": 4.17151898906885,
+    "p90": 12.818870881862956
+   },
+   "erd_fraction": 0.238,
+   "pac_fraction": 0.204,
+   "scale_frequency_fraction": 0.492,
+   "sensor_snr_requested_db": {
+    "p10": -2.2361177000868975,
+    "p50": 10.03740774651767,
+    "p90": 26.3007779076738
+   },
+   "sensor_snr_realized_db": {
+    "p10": -8.285853920593471,
+    "p50": 4.304505224463552,
+    "p90": 20.728797530070135
+   },
+   "local_effective_snr_db": {
+    "p10": -13.632449171861111,
+    "p50": -6.082214285163424,
+    "p90": 2.907364143383881
+   },
+   "slot_sources": {
+    "G2": 270,
+    "G3": 292,
+    "G4": 321
+   }
+  },
+  "compose_indep": {
+   "n_samples": 500,
+   "slot_count_distribution": [
+    124,
+    130,
+    115,
+    69,
+    34,
+    18,
+    10
+   ],
+   "sigma_mm": {
+    "p10": 4.31938088738228,
+    "p25": 7.251677600190616,
+    "p50": 14.354375512243726,
+    "p75": 27.260565398553585,
+    "p90": 39.94949614125468
+   },
+   "depth_stratum_counts": [
+    319,
+    280,
+    254
+   ],
+   "R_bl_db": {
+    "p10": -8.210767403066903,
+    "p50": 0.6710019851807427,
+    "p90": 8.128479524033878
+   },
+   "R_bl_db_source": {
+    "p10": -5.670167401329358,
+    "p50": 4.501889000942343,
+    "p90": 13.043286576569889
+   },
+   "erd_fraction": 0.0,
+   "pac_fraction": 0.0,
+   "scale_frequency_fraction": 0.49,
+   "sensor_snr_requested_db": {
+    "p10": -2.0592013888669296,
+    "p50": 11.367978023993665,
+    "p90": 26.26699274416234
+   },
+   "sensor_snr_realized_db": {
+    "p10": -7.831912152637026,
+    "p50": 5.410776498300141,
+    "p90": 20.01303072833248
+   },
+   "local_effective_snr_db": {
+    "p10": -12.918954885035319,
+    "p50": -5.645129270373908,
+    "p90": 3.3417696130853782
+   },
+   "slot_sources": {
+    "G2": 297,
+    "G3": 269,
+    "G4": 287
+   }
+  },
+  "inverted_scale": {
+   "n_samples": 500,
+   "slot_count_distribution": [
+    120,
+    143,
+    105,
+    82,
+    29,
+    17,
+    4
+   ],
+   "sigma_mm": {
+    "p10": 3.0,
+    "p25": 3.2559693523397777,
+    "p50": 6.734174323234478,
+    "p75": 15.26443899906079,
+    "p90": 24.757494599944977
+   },
+   "depth_stratum_counts": [
+    267,
+    265,
+    292
+   ],
+   "R_bl_db": {
+    "p10": -7.708981133733134,
+    "p50": -0.9146813298784737,
+    "p90": 7.671851494589155
+   },
+   "R_bl_db_source": {
+    "p10": -9.318743125818683,
+    "p50": 0.44439658055637954,
+    "p90": 11.024706681017985
+   },
+   "erd_fraction": 0.228,
+   "pac_fraction": 0.252,
+   "scale_frequency_fraction": 1.0,
+   "sensor_snr_requested_db": {
+    "p10": -1.2706067259244436,
+    "p50": 12.551612370273885,
+    "p90": 26.140466461283623
+   },
+   "sensor_snr_realized_db": {
+    "p10": -7.729047496996839,
+    "p50": 6.60226897532181,
+    "p90": 20.59059083778046
+   },
+   "local_effective_snr_db": {
+    "p10": -12.024118681085826,
+    "p50": -5.0010709572869105,
+    "p90": 4.421879184890517
+   },
+   "slot_sources": {
+    "G2": 279,
+    "G3": 268,
+    "G4": 277
+   }
+  },
+  "irregular_local": {
+   "n_samples": 500,
+   "slot_count_distribution": [
+    110,
+    133,
+    106,
+    79,
+    42,
+    23,
+    7
+   ],
+   "sigma_mm": {
+    "p10": 4.377661449019496,
+    "p25": 7.1400741757657915,
+    "p50": 12.752958550926998,
+    "p75": 25.985521813849154,
+    "p90": 39.925266093395194
+   },
+   "depth_stratum_counts": [
+    291,
+    317,
+    299
+   ],
+   "R_bl_db": {
+    "p10": -8.305964959728385,
+    "p50": -0.5810852427476698,
+    "p90": 8.206248516995691
+   },
+   "R_bl_db_source": {
+    "p10": -4.720062263557594,
+    "p50": 4.152124952137555,
+    "p90": 13.739466828808625
+   },
+   "erd_fraction": 0.216,
+   "pac_fraction": 0.276,
+   "scale_frequency_fraction": 0.522,
+   "sensor_snr_requested_db": {
+    "p10": -0.9848616885863212,
+    "p50": 12.888844287975639,
+    "p90": 26.626865653828226
+   },
+   "sensor_snr_realized_db": {
+    "p10": -7.654465621917882,
+    "p50": 6.936162659206815,
+    "p90": 20.694285447795185
+   },
+   "local_effective_snr_db": {
+    "p10": -12.447063356569311,
+    "p50": -5.22415427449841,
+    "p90": 4.257542071578743
+   },
+   "slot_sources": {
+    "G2": 286,
+    "G3": 307,
+    "G4": 314
+   }
+  },
+  "local_only": {
+   "n_samples": 500,
+   "slot_count_distribution": [
+    0,
+    257,
+    112,
+    74,
+    38,
+    12,
+    7
+   ],
+   "sigma_mm": {
+    "p10": 4.183557158281667,
+    "p25": 6.660351792505357,
+    "p50": 13.594947509380013,
+    "p75": 26.09453219599889,
+    "p90": 39.99311932415848
+   },
+   "depth_stratum_counts": [
+    332,
+    320,
+    305
+   ],
+   "R_bl_db": null,
+   "R_bl_db_source": null,
+   "erd_fraction": 0.0,
+   "pac_fraction": 0.0,
+   "scale_frequency_fraction": 0.474,
+   "sensor_snr_requested_db": {
+    "p10": -0.7490943866749987,
+    "p50": 14.143031105058624,
+    "p90": 27.601006135554176
+   },
+   "sensor_snr_realized_db": {
+    "p10": -9.378999658673562,
+    "p50": 5.260798286708484,
+    "p90": 18.259633457537696
+   },
+   "local_effective_snr_db": {
+    "p10": -9.373792298887587,
+    "p50": 5.25854298550893,
+    "p90": 18.163140373444463
+   },
+   "slot_sources": {
+    "G2": 321,
+    "G3": 326,
+    "G4": 310
+   }
+  },
+  "sharp_background": {
+   "n_samples": 500,
+   "slot_count_distribution": [
+    93,
+    153,
+    120,
+    73,
+    37,
+    18,
+    6
+   ],
+   "sigma_mm": {
+    "p10": 4.033183639691047,
+    "p25": 6.663234889890578,
+    "p50": 13.383012385509783,
+    "p75": 25.322642028759613,
+    "p90": 39.36077095520201
+   },
+   "depth_stratum_counts": [
+    289,
+    295,
+    302
+   ],
+   "R_bl_db": {
+    "p10": -7.487124636124849,
+    "p50": -0.3214432364021462,
+    "p90": 7.761178838880334
+   },
+   "R_bl_db_source": {
+    "p10": -11.09612684475188,
+    "p50": -2.7695618380446647,
+    "p90": 7.04476170092189
+   },
+   "erd_fraction": 0.0,
+   "pac_fraction": 0.0,
+   "scale_frequency_fraction": 0.474,
+   "sensor_snr_requested_db": {
+    "p10": -1.3613470871339168,
+    "p50": 11.594134323757261,
+    "p90": 25.143603635633614
+   },
+   "sensor_snr_realized_db": {
+    "p10": -7.89212493961998,
+    "p50": 5.255594256167036,
+    "p90": 19.107242288119217
+   },
+   "local_effective_snr_db": {
+    "p10": -12.838859548546575,
+    "p50": -4.874383575683247,
+    "p90": 4.585543389758969
+   },
+   "slot_sources": {
+    "G2": 291,
+    "G3": 287,
+    "G4": 308
+   }
+  }
+ },
+ "observability": {
+  "eeg": {
+   "whitening": "average reference (IID white sensor noise; no separate noise covariance asset)",
+   "rank": 63,
+   "lbo_modes": {
+    "1-10": {
+     "n_modes": 20,
+     "rowspace_fraction_mean": 0.1482909144170328,
+     "sensor_gain_median": 299.50085079201733
+    },
+    "10-30": {
+     "n_modes": 40,
+     "rowspace_fraction_mean": 0.16929265169409505,
+     "sensor_gain_median": 102.31687306177949
+    },
+    "30-60": {
+     "n_modes": 60,
+     "rowspace_fraction_mean": 0.12645495957145886,
+     "sensor_gain_median": 95.36246963998875
+    },
+    "60-120": {
+     "n_modes": 120,
+     "rowspace_fraction_mean": 0.0730851270336333,
+     "sensor_gain_median": 89.56060750406297
+    },
+    "120-250": {
+     "n_modes": 260,
+     "rowspace_fraction_mean": 0.04181680178270607,
+     "sensor_gain_median": 67.69715839839927
+    },
+    "250-500": {
+     "n_modes": 500,
+     "rowspace_fraction_mean": 0.018004274776324724,
+     "sensor_gain_median": 48.904179030350065
+    }
+   },
+   "local_in_background_span": {
+    "sigma_3mm": {
+     "m3": {
+      "p10": 0.6008680512672638,
+      "p50": 0.7984447672062462,
+      "p90": 0.912114111203813
+     },
+     "m6": {
+      "p10": 0.8123963215705049,
+      "p50": 0.9223460048526311,
+      "p90": 0.9752190931245421
+     },
+     "m10": {
+      "p10": 0.8914913734755108,
+      "p50": 0.9582182701687645,
+      "p90": 0.9881353697101974
+     },
+     "m20": {
+      "p10": 0.9631856253386648,
+      "p50": 0.9906424474387068,
+      "p90": 0.9989760869674101
+     },
+     "m50": {
+      "p10": 0.9983756307442474,
+      "p50": 0.9998620178808506,
+      "p90": 0.9999933098121159
+     }
+    },
+    "sigma_10mm": {
+     "m3": {
+      "p10": 0.601696468945663,
+      "p50": 0.7702316743759026,
+      "p90": 0.8976951897543457
+     },
+     "m6": {
+      "p10": 0.8292636838054458,
+      "p50": 0.9074585243733961,
+      "p90": 0.9761947458211935
+     },
+     "m10": {
+      "p10": 0.8974378912495383,
+      "p50": 0.9495444802260107,
+      "p90": 0.9860855691030463
+     },
+     "m20": {
+      "p10": 0.9650845812165385,
+      "p50": 0.9896105301505903,
+      "p90": 0.997787435734571
+     },
+     "m50": {
+      "p10": 0.9987590395976559,
+      "p50": 0.9997836400046517,
+      "p90": 0.9999925719285583
+     }
+    },
+    "sigma_20mm": {
+     "m3": {
+      "p10": 0.6429282794615517,
+      "p50": 0.7907846620645407,
+      "p90": 0.8999184340950129
+     },
+     "m6": {
+      "p10": 0.8585965123837883,
+      "p50": 0.9248694148350969,
+      "p90": 0.9782577691949542
+     },
+     "m10": {
+      "p10": 0.9294844627898995,
+      "p50": 0.9615767758040878,
+      "p90": 0.988936087124564
+     },
+     "m20": {
+      "p10": 0.9832959018934273,
+      "p50": 0.993088848673413,
+      "p90": 0.9986984618454555
+     },
+     "m50": {
+      "p10": 0.9997943948581223,
+      "p50": 0.9999430679015064,
+      "p90": 0.9999936024414203
+     }
+    },
+    "sigma_40mm": {
+     "m3": {
+      "p10": 0.7141419769219337,
+      "p50": 0.8413952648284293,
+      "p90": 0.9281868964292329
+     },
+     "m6": {
+      "p10": 0.9349632972511634,
+      "p50": 0.961995730050694,
+      "p90": 0.9798298241473778
+     },
+     "m10": {
+      "p10": 0.9706825162503365,
+      "p50": 0.9831902134597964,
+      "p90": 0.9926127033058884
+     },
+     "m20": {
+      "p10": 0.9970267520182514,
+      "p50": 0.9990188629824206,
+      "p90": 0.9995634262050399
+     },
+     "m50": {
+      "p10": 0.9999969022243319,
+      "p50": 0.9999990105641079,
+      "p90": 0.999999699160524
+     }
+    }
+   },
+   "depth_extent_ambiguity": {
+    "deep_sigma_3mm": {
+     "p10": 0.896589087650046,
+     "p50": 0.9454593575863308,
+     "p90": 0.9799061637296413,
+     "max": 0.9931350257683486,
+     "fraction_above_0p95": 0.45,
+     "fraction_above_0p99": 0.02
+    },
+    "deep_sigma_5mm": {
+     "p10": 0.8883800048198189,
+     "p50": 0.9502040521740387,
+     "p90": 0.9815443365914205,
+     "max": 0.9949091954390322,
+     "fraction_above_0p95": 0.505,
+     "fraction_above_0p99": 0.03
+    }
+   },
+   "by_family": {
+    "G1": {
+     "background": {
+      "p10": 0.13719246346454406,
+      "p50": 0.142116729318631,
+      "p90": 0.14622765242214747
+     },
+     "local": {
+      "p10": 0.014389425498222528,
+      "p50": 0.0448541431317588,
+      "p90": 0.11289235422401378
+     },
+     "total": {
+      "p10": 0.015345970750893844,
+      "p50": 0.04543012457446115,
+      "p90": 0.11476088118183621
+     }
+    },
+    "background_only": {
+     "background": {
+      "p10": 0.06249586535570432,
+      "p50": 0.08789567092970031,
+      "p90": 0.12867122037770168
+     },
+     "local": null,
+     "total": {
+      "p10": 0.06194340242251556,
+      "p50": 0.08704729649967816,
+      "p90": 0.12745724303064745
+     }
+    },
+    "compose_full": {
+     "background": {
+      "p10": 0.0619371918800819,
+      "p50": 0.09058985538106151,
+      "p90": 0.12695321540672955
+     },
+     "local": {
+      "p10": 0.04307868346803568,
+      "p50": 0.12290429652616731,
+      "p90": 0.2130218640856023
+     },
+     "total": {
+      "p10": 0.0578577632258209,
+      "p50": 0.09255045222062877,
+      "p90": 0.13811701147138547
+     }
+    },
+    "compose_indep": {
+     "background": {
+      "p10": 0.0622745676547467,
+      "p50": 0.08802331665773244,
+      "p90": 0.1322821462897849
+     },
+     "local": {
+      "p10": 0.031571306501307184,
+      "p50": 0.12521888178996932,
+      "p90": 0.2208130717942425
+     },
+     "total": {
+      "p10": 0.05776585327570696,
+      "p50": 0.08996883058060084,
+      "p90": 0.1383668360674611
+     }
+    },
+    "inverted_scale": {
+     "background": {
+      "p10": 0.06216824157963274,
+      "p50": 0.08561402437298682,
+      "p90": 0.12724699947111046
+     },
+     "local": {
+      "p10": 0.011739097817902519,
+      "p50": 0.09214824842056982,
+      "p90": 0.24023970232820221
+     },
+     "total": {
+      "p10": 0.036827977833377476,
+      "p50": 0.08204853762293302,
+      "p90": 0.13796258171360012
+     }
+    },
+    "irregular_local": {
+     "background": {
+      "p10": 0.06297022135395842,
+      "p50": 0.09067881658661872,
+      "p90": 0.12911056523131673
+     },
+     "local": {
+      "p10": 0.05896956751791908,
+      "p50": 0.12178980493431679,
+      "p90": 0.21345014275546198
+     },
+     "total": {
+      "p10": 0.06386852747186572,
+      "p50": 0.09628217070552483,
+      "p90": 0.14003370527450856
+     }
+    },
+    "local_only": {
+     "background": null,
+     "local": {
+      "p10": 0.02682574046902393,
+      "p50": 0.11667134286008365,
+      "p90": 0.22477019741980572
+     },
+     "total": {
+      "p10": 0.026599367446313773,
+      "p50": 0.11555103392888011,
+      "p90": 0.2226177423637879
+     }
+    },
+    "sharp_background": {
+     "background": {
+      "p10": 0.05845842082237938,
+      "p50": 0.09870414588589771,
+      "p90": 0.1271360350999597
+     },
+     "local": {
+      "p10": 0.034348273049056376,
+      "p50": 0.12658485964405639,
+      "p90": 0.21736855195528806
+     },
+     "total": {
+      "p10": 0.04730645067518015,
+      "p50": 0.10468776796865523,
+      "p90": 0.16129029298895978
+     }
+    }
+   }
+  },
+  "meg": {
+   "status": "not available: no MEG forward model exists for Cortex_FS_20k"
+  }
+ },
+ "prior_predictive": {
+  "status": "not rerun: real-EEG comparisons are limited by the acceptance split policy (GigaDB calibration/validation/test); the table is from the 2026-11-20 run with the previous time-course libraries",
+  "previous_run": {
+   "status": "run",
+   "real_data": "GigaDB (Cho et al. 2017) eyes-open rest, 64 EEG channels",
+   "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "n_real_windows": 1716,
+   "preprocessing": "resample_poly to 128 Hz on the whole recording (real only); per 2 s window: linear detrend, average reference; identical window measures for real and simulated",
+   "simulated": "noisy EEG sensors of the 5.2 samples",
+   "angle_bins_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    180
+   ],
+   "table": {
+    "compose_full": {
+     "eigen_1": {
+      "sim": {
+       "p10": 0.08354711562588314,
+       "p50": 0.34386500278233434,
+       "p90": 0.6180889174326868
+      },
+      "real_median": 0.6025925718698151,
+      "real_percentile_in_sim": 88.8
+     },
+     "eigen_2": {
+      "sim": {
+       "p10": 0.03649295260086909,
+       "p50": 0.1275748297897888,
+       "p90": 0.2570904061530098
+      },
+      "real_median": 0.11548822251412766,
+      "real_percentile_in_sim": 45.4
+     },
+     "eigen_3": {
+      "sim": {
+       "p10": 0.02975432979586134,
+       "p50": 0.06545873120123932,
+       "p90": 0.15969755161715513
+      },
+      "real_median": 0.06196385735290171,
+      "real_percentile_in_sim": 47.8
+     },
+     "eigen_5": {
+      "sim": {
+       "p10": 0.014169886828355271,
+       "p50": 0.026290430042869954,
+       "p90": 0.03362918046705325
+      },
+      "real_median": 0.027809718341001564,
+      "real_percentile_in_sim": 61.8
+     },
+     "eigen_10": {
+      "sim": {
+       "p10": 0.003275433079190657,
+       "p50": 0.010491611873491673,
+       "p90": 0.023527807702025786
+      },
+      "real_median": 0.008540944283775248,
+      "real_percentile_in_sim": 43.2
+     },
+     "eigen_20": {
+      "sim": {
+       "p10": 0.000694781452712133,
+       "p50": 0.006799016378915526,
+       "p90": 0.01810658209908311
+      },
+      "real_median": 0.002446752663394386,
+      "real_percentile_in_sim": 33.800000000000004
+     },
+     "aperiodic_exponent": {
+      "sim": {
+       "p10": 0.19325565658263197,
+       "p50": 0.7235329192063138,
+       "p90": 1.4923739198938046
+      },
+      "real_median": 1.27329960029386,
+      "real_percentile_in_sim": 79.0
+     },
+     "alpha_peak_db": {
+      "sim": {
+       "p10": -0.4413340466903728,
+       "p50": 1.9360589877688117,
+       "p90": 7.9298927031350965
+      },
+      "real_median": 1.310081755654089,
+      "real_percentile_in_sim": 41.6
+     },
+     "corr_angle_bin0": {
+      "sim": {
+       "p10": 0.08823091705989632,
+       "p50": 0.5148226518428509,
+       "p90": 0.7913770780000855
+      },
+      "real_median": 0.6411941714921865,
+      "real_percentile_in_sim": 61.0
+     },
+     "corr_angle_bin1": {
+      "sim": {
+       "p10": 0.041772687075411014,
+       "p50": 0.28917686517094887,
+       "p90": 0.4550775238614186
+      },
+      "real_median": 0.3846440745684552,
+      "real_percentile_in_sim": 67.2
+     },
+     "corr_angle_bin2": {
+      "sim": {
+       "p10": -0.02331501007930037,
+       "p50": -0.007454987748374912,
+       "p90": 0.030422303949524634
+      },
+      "real_median": 0.04604517049171362,
+      "real_percentile_in_sim": 94.8
+     },
+     "corr_angle_bin3": {
+      "sim": {
+       "p10": -0.3673784825360777,
+       "p50": -0.2448221354367775,
+       "p90": -0.0588710010357868
+      },
+      "real_median": -0.21169579301751834,
+      "real_percentile_in_sim": 55.60000000000001
+     },
+     "corr_angle_bin4": {
+      "sim": {
+       "p10": -0.45769711802838536,
+       "p50": -0.27956755425318003,
+       "p90": -0.06687098546478622
+      },
+      "real_median": -0.37353335903673746,
+      "real_percentile_in_sim": 31.6
+     }
+    },
+    "compose_indep": {
+     "eigen_1": {
+      "sim": {
+       "p10": 0.08259444036706762,
+       "p50": 0.36017236084038917,
+       "p90": 0.6438726199012897
+      },
+      "real_median": 0.6025925718698151,
+      "real_percentile_in_sim": 86.6
+     },
+     "eigen_2": {
+      "sim": {
+       "p10": 0.03727937216400679,
+       "p50": 0.13482279362949967,
+       "p90": 0.254070099246784
+      },
+      "real_median": 0.11548822251412766,
+      "real_percentile_in_sim": 44.6
+     },
+     "eigen_3": {
+      "sim": {
+       "p10": 0.02970850893757081,
+       "p50": 0.07525711061832235,
+       "p90": 0.15899066886472707
+      },
+      "real_median": 0.06196385735290171,
+      "real_percentile_in_sim": 41.6
+     },
+     "eigen_5": {
+      "sim": {
+       "p10": 0.013132372608391408,
+       "p50": 0.026355882232174263,
+       "p90": 0.03440548424685822
+      },
+      "real_median": 0.027809718341001564,
+      "real_percentile_in_sim": 60.4
+     },
+     "eigen_10": {
+      "sim": {
+       "p10": 0.003185081712973796,
+       "p50": 0.00938676175296339,
+       "p90": 0.023646101667555895
+      },
+      "real_median": 0.008540944283775248,
+      "real_percentile_in_sim": 46.6
+     },
+     "eigen_20": {
+      "sim": {
+       "p10": 0.0006540894707067601,
+       "p50": 0.005595903038830714,
+       "p90": 0.018036947189589512
+      },
+      "real_median": 0.002446752663394386,
+      "real_percentile_in_sim": 36.199999999999996
+     },
+     "aperiodic_exponent": {
+      "sim": {
+       "p10": 0.18900009288595224,
+       "p50": 0.7695228801393168,
+       "p90": 1.5204762142792627
+      },
+      "real_median": 1.27329960029386,
+      "real_percentile_in_sim": 77.2
+     },
+     "alpha_peak_db": {
+      "sim": {
+       "p10": -0.6321004414736978,
+       "p50": 1.8882009230960684,
+       "p90": 7.518483133533651
+      },
+      "real_median": 1.310081755654089,
+      "real_percentile_in_sim": 42.8
+     },
+     "corr_angle_bin0": {
+      "sim": {
+       "p10": 0.0869605613698679,
+       "p50": 0.561096146833074,
+       "p90": 0.7903561160161839
+      },
+      "real_median": 0.6411941714921865,
+      "real_percentile_in_sim": 57.99999999999999
+     },
+     "corr_angle_bin1": {
+      "sim": {
+       "p10": 0.041516174371840665,
+       "p50": 0.30812765714791224,
+       "p90": 0.45115083316533544
+      },
+      "real_median": 0.3846440745684552,
+      "real_percentile_in_sim": 65.2
+     },
+     "corr_angle_bin2": {
+      "sim": {
+       "p10": -0.022900921180297247,
+       "p50": -0.008827132013230984,
+       "p90": 0.026636620163561348
+      },
+      "real_median": 0.04604517049171362,
+      "real_percentile_in_sim": 95.0
+     },
+     "corr_angle_bin3": {
+      "sim": {
+       "p10": -0.36883089121549495,
+       "p50": -0.2629797725837667,
+       "p90": -0.05795605926991126
+      },
+      "real_median": -0.21169579301751834,
+      "real_percentile_in_sim": 58.599999999999994
+     },
+     "corr_angle_bin4": {
+      "sim": {
+       "p10": -0.45456159619510617,
+       "p50": -0.28961760055476704,
+       "p90": -0.06963787821584148
+      },
+      "real_median": -0.37353335903673746,
+      "real_percentile_in_sim": 32.0
+     }
+    },
+    "background_only": {
+     "eigen_1": {
+      "sim": {
+       "p10": 0.08857250858256714,
+       "p50": 0.3306129730882701,
+       "p90": 0.4956333090260968
+      },
+      "real_median": 0.6025925718698151,
+      "real_percentile_in_sim": 97.0
+     },
+     "eigen_2": {
+      "sim": {
+       "p10": 0.058336323265175384,
+       "p50": 0.1968565902553482,
+       "p90": 0.2722367925878728
+      },
+      "real_median": 0.11548822251412766,
+      "real_percentile_in_sim": 25.2
+     },
+     "eigen_3": {
+      "sim": {
+       "p10": 0.041959812488567276,
+       "p50": 0.12012334404369607,
+       "p90": 0.18385630860445096
+      },
+      "real_median": 0.06196385735290171,
+      "real_percentile_in_sim": 22.2
+     },
+     "eigen_5": {
+      "sim": {
+       "p10": 0.02155794379803392,
+       "p50": 0.028553647518513074,
+       "p90": 0.03799953428514376
+      },
+      "real_median": 0.027809718341001564,
+      "real_percentile_in_sim": 40.2
+     },
+     "eigen_10": {
+      "sim": {
+       "p10": 0.00459340207946177,
+       "p50": 0.009003270125762526,
+       "p90": 0.02314303929944816
+      },
+      "real_median": 0.008540944283775248,
+      "real_percentile_in_sim": 44.0
+     },
+     "eigen_20": {
+      "sim": {
+       "p10": 0.0007728066810134873,
+       "p50": 0.00343305826194422,
+       "p90": 0.01759347596565518
+      },
+      "real_median": 0.002446752663394386,
+      "real_percentile_in_sim": 41.6
+     },
+     "aperiodic_exponent": {
+      "sim": {
+       "p10": 0.23030631988067374,
+       "p50": 0.7540139348112291,
+       "p90": 1.5336548039208722
+      },
+      "real_median": 1.27329960029386,
+      "real_percentile_in_sim": 80.2
+     },
+     "alpha_peak_db": {
+      "sim": {
+       "p10": -0.3571040326946306,
+       "p50": 1.4768345167492392,
+       "p90": 6.074600089722223
+      },
+      "real_median": 1.310081755654089,
+      "real_percentile_in_sim": 47.599999999999994
+     },
+     "corr_angle_bin0": {
+      "sim": {
+       "p10": 0.11717346823319237,
+       "p50": 0.6787286120546003,
+       "p90": 0.7933856419910634
+      },
+      "real_median": 0.6411941714921865,
+      "real_percentile_in_sim": 45.0
+     },
+     "corr_angle_bin1": {
+      "sim": {
+       "p10": 0.05827856981459589,
+       "p50": 0.3621580357607669,
+       "p90": 0.44623259100084117
+      },
+      "real_median": 0.3846440745684552,
+      "real_percentile_in_sim": 57.199999999999996
+     },
+     "corr_angle_bin2": {
+      "sim": {
+       "p10": -0.028252006988709714,
+       "p50": -0.0111260059358024,
+       "p90": 0.01054579263054764
+      },
+      "real_median": 0.04604517049171362,
+      "real_percentile_in_sim": 98.2
+     },
+     "corr_angle_bin3": {
+      "sim": {
+       "p10": -0.3716748545416466,
+       "p50": -0.31484011396978845,
+       "p90": -0.07464127076766591
+      },
+      "real_median": -0.21169579301751834,
+      "real_percentile_in_sim": 68.8
+     },
+     "corr_angle_bin4": {
+      "sim": {
+       "p10": -0.4429003066818009,
+       "p50": -0.34301533948066776,
+       "p90": -0.0849035355750985
+      },
+      "real_median": -0.37353335903673746,
+      "real_percentile_in_sim": 40.0
+     }
+    },
+    "local_only": {
+     "eigen_1": {
+      "sim": {
+       "p10": 0.10932080666970811,
+       "p50": 0.673659837701165,
+       "p90": 0.974955394665943
+      },
+      "real_median": 0.6025925718698151,
+      "real_percentile_in_sim": 44.4
+     },
+     "eigen_2": {
+      "sim": {
+       "p10": 0.000993579522885409,
+       "p50": 0.025408521710107095,
+       "p90": 0.15682258236392074
+      },
+      "real_median": 0.11548822251412766,
+      "real_percentile_in_sim": 86.4
+     },
+     "eigen_3": {
+      "sim": {
+       "p10": 0.000668296435056378,
+       "p50": 0.010874554160507616,
+       "p90": 0.030518904196256354
+      },
+      "real_median": 0.06196385735290171,
+      "real_percentile_in_sim": 98.4
+     },
+     "eigen_5": {
+      "sim": {
+       "p10": 0.000500001043168085,
+       "p50": 0.007364152238869881,
+       "p90": 0.027251674042792964
+      },
+      "real_median": 0.027809718341001564,
+      "real_percentile_in_sim": 91.8
+     },
+     "eigen_10": {
+      "sim": {
+       "p10": 0.0003974612046432824,
+       "p50": 0.006168989451252126,
+       "p90": 0.023463387801691913
+      },
+      "real_median": 0.008540944283775248,
+      "real_percentile_in_sim": 57.199999999999996
+     },
+     "eigen_20": {
+      "sim": {
+       "p10": 0.0003100807384271864,
+       "p50": 0.004770484890908949,
+       "p90": 0.01801642273269048
+      },
+      "real_median": 0.002446752663394386,
+      "real_percentile_in_sim": 39.6
+     },
+     "aperiodic_exponent": {
+      "sim": {
+       "p10": 0.0769743941035858,
+       "p50": 0.9612200842455965,
+       "p90": 1.8698298258085948
+      },
+      "real_median": 1.27329960029386,
+      "real_percentile_in_sim": 67.0
+     },
+     "alpha_peak_db": {
+      "sim": {
+       "p10": -0.4907467643136609,
+       "p50": 3.3817389464296577,
+       "p90": 13.581057706069755
+      },
+      "real_median": 1.310081755654089,
+      "real_percentile_in_sim": 35.4
+     },
+     "corr_angle_bin0": {
+      "sim": {
+       "p10": 0.05138424214239037,
+       "p50": 0.4442900100724314,
+       "p90": 0.7220327249189549
+      },
+      "real_median": 0.6411941714921865,
+      "real_percentile_in_sim": 76.0
+     },
+     "corr_angle_bin1": {
+      "sim": {
+       "p10": 0.02341118834712938,
+       "p50": 0.2588819383796953,
+       "p90": 0.47048615761275775
+      },
+      "real_median": 0.3846440745684552,
+      "real_percentile_in_sim": 75.4
+     },
+     "corr_angle_bin2": {
+      "sim": {
+       "p10": -0.024099009737195174,
+       "p50": 0.015599933607619212,
+       "p90": 0.10993572622346387
+      },
+      "real_median": 0.04604517049171362,
+      "real_percentile_in_sim": 66.4
+     },
+     "corr_angle_bin3": {
+      "sim": {
+       "p10": -0.32033968011334896,
+       "p50": -0.17835439956509455,
+       "p90": -0.046944837097989356
+      },
+      "real_median": -0.21169579301751834,
+      "real_percentile_in_sim": 39.800000000000004
+     },
+     "corr_angle_bin4": {
+      "sim": {
+       "p10": -0.48875345560563727,
+       "p50": -0.21958476969425367,
+       "p90": -0.03258126603521571
+      },
+      "real_median": -0.37353335903673746,
+      "real_percentile_in_sim": 23.799999999999997
+     }
+    },
+    "sharp_background": {
+     "eigen_1": {
+      "sim": {
+       "p10": 0.10078847872029147,
+       "p50": 0.4352308447261949,
+       "p90": 0.7188902109411389
+      },
+      "real_median": 0.6025925718698151,
+      "real_percentile_in_sim": 76.8
+     },
+     "eigen_2": {
+      "sim": {
+       "p10": 0.03728625771825803,
+       "p50": 0.12742764133004214,
+       "p90": 0.27056416645852954
+      },
+      "real_median": 0.11548822251412766,
+      "real_percentile_in_sim": 46.400000000000006
+     },
+     "eigen_3": {
+      "sim": {
+       "p10": 0.027519829489571507,
+       "p50": 0.05182907084993399,
+       "p90": 0.13060142801805064
+      },
+      "real_median": 0.06196385735290171,
+      "real_percentile_in_sim": 57.99999999999999
+     },
+     "eigen_5": {
+      "sim": {
+       "p10": 0.006037213292447328,
+       "p50": 0.019065448392971467,
+       "p90": 0.02887099001199986
+      },
+      "real_median": 0.027809718341001564,
+      "real_percentile_in_sim": 86.2
+     },
+     "eigen_10": {
+      "sim": {
+       "p10": 0.0006668568117887353,
+       "p50": 0.006995703609138685,
+       "p90": 0.02315860426451961
+      },
+      "real_median": 0.008540944283775248,
+      "real_percentile_in_sim": 54.0
+     },
+     "eigen_20": {
+      "sim": {
+       "p10": 0.0002947436175480571,
+       "p50": 0.005155578466386947,
+       "p90": 0.01770862253216431
+      },
+      "real_median": 0.002446752663394386,
+      "real_percentile_in_sim": 36.6
+     },
+     "aperiodic_exponent": {
+      "sim": {
+       "p10": 0.1787300974540771,
+       "p50": 0.7878568231616263,
+       "p90": 1.5394559730014814
+      },
+      "real_median": 1.27329960029386,
+      "real_percentile_in_sim": 78.0
+     },
+     "alpha_peak_db": {
+      "sim": {
+       "p10": -0.3371784981950156,
+       "p50": 2.82055969452077,
+       "p90": 8.911799516533465
+      },
+      "real_median": 1.310081755654089,
+      "real_percentile_in_sim": 34.8
+     },
+     "corr_angle_bin0": {
+      "sim": {
+       "p10": 0.08226804785402457,
+       "p50": 0.5619591636769556,
+       "p90": 0.8110524347485141
+      },
+      "real_median": 0.6411941714921865,
+      "real_percentile_in_sim": 58.199999999999996
+     },
+     "corr_angle_bin1": {
+      "sim": {
+       "p10": 0.042357876451142695,
+       "p50": 0.3272248594129574,
+       "p90": 0.48744440596588945
+      },
+      "real_median": 0.3846440745684552,
+      "real_percentile_in_sim": 60.6
+     },
+     "corr_angle_bin2": {
+      "sim": {
+       "p10": -0.017612324241233553,
+       "p50": 0.004655414934576418,
+       "p90": 0.054827367905662255
+      },
+      "real_median": 0.04604517049171362,
+      "real_percentile_in_sim": 86.2
+     },
+     "corr_angle_bin3": {
+      "sim": {
+       "p10": -0.38699350878522965,
+       "p50": -0.26415752001566584,
+       "p90": -0.06094716734376068
+      },
+      "real_median": -0.21169579301751834,
+      "real_percentile_in_sim": 61.4
+     },
+     "corr_angle_bin4": {
+      "sim": {
+       "p10": -0.5017041871549546,
+       "p50": -0.3116254886688895,
+       "p90": -0.07152113171681414
+      },
+      "real_median": -0.37353335903673746,
+      "real_percentile_in_sim": 38.0
+     }
+    },
+    "irregular_local": {
+     "eigen_1": {
+      "sim": {
+       "p10": 0.09613056028388874,
+       "p50": 0.3704383339479327,
+       "p90": 0.72942726959777
+      },
+      "real_median": 0.6025925718698151,
+      "real_percentile_in_sim": 79.4
+     },
+     "eigen_2": {
+      "sim": {
+       "p10": 0.03768102361012973,
+       "p50": 0.1294619307755785,
+       "p90": 0.2590542903871393
+      },
+      "real_median": 0.11548822251412766,
+      "real_percentile_in_sim": 45.0
+     },
+     "eigen_3": {
+      "sim": {
+       "p10": 0.02888464514929115,
+       "p50": 0.06880666722903145,
+       "p90": 0.1542988943230194
+      },
+      "real_median": 0.06196385735290171,
+      "real_percentile_in_sim": 45.800000000000004
+     },
+     "eigen_5": {
+      "sim": {
+       "p10": 0.011029008212551516,
+       "p50": 0.02537195214837301,
+       "p90": 0.03224301796356576
+      },
+      "real_median": 0.027809718341001564,
+      "real_percentile_in_sim": 68.4
+     },
+     "eigen_10": {
+      "sim": {
+       "p10": 0.0024806020450866017,
+       "p50": 0.008354533394132585,
+       "p90": 0.02338307524508714
+      },
+      "real_median": 0.008540944283775248,
+      "real_percentile_in_sim": 51.6
+     },
+     "eigen_20": {
+      "sim": {
+       "p10": 0.0006267633768932132,
+       "p50": 0.0043951164926989104,
+       "p90": 0.01785483165678345
+      },
+      "real_median": 0.002446752663394386,
+      "real_percentile_in_sim": 40.400000000000006
+     },
+     "aperiodic_exponent": {
+      "sim": {
+       "p10": 0.2055390266335593,
+       "p50": 0.8651326814096312,
+       "p90": 1.5907283558912626
+      },
+      "real_median": 1.27329960029386,
+      "real_percentile_in_sim": 73.8
+     },
+     "alpha_peak_db": {
+      "sim": {
+       "p10": -0.33261957904737466,
+       "p50": 2.524124566699135,
+       "p90": 8.388800357694874
+      },
+      "real_median": 1.310081755654089,
+      "real_percentile_in_sim": 34.0
+     },
+     "corr_angle_bin0": {
+      "sim": {
+       "p10": 0.09441767069977491,
+       "p50": 0.6299641393463018,
+       "p90": 0.7953567810208071
+      },
+      "real_median": 0.6411941714921865,
+      "real_percentile_in_sim": 51.4
+     },
+     "corr_angle_bin1": {
+      "sim": {
+       "p10": 0.04479186255430574,
+       "p50": 0.3457246622766509,
+       "p90": 0.464892880283462
+      },
+      "real_median": 0.3846440745684552,
+      "real_percentile_in_sim": 61.199999999999996
+     },
+     "corr_angle_bin2": {
+      "sim": {
+       "p10": -0.023646127689884965,
+       "p50": -0.0056266762762478715,
+       "p90": 0.03902652760076193
+      },
+      "real_median": 0.04604517049171362,
+      "real_percentile_in_sim": 92.80000000000001
+     },
+     "corr_angle_bin3": {
+      "sim": {
+       "p10": -0.3735308215576496,
+       "p50": -0.287162773680969,
+       "p90": -0.06013815154373121
+      },
+      "real_median": -0.21169579301751834,
+      "real_percentile_in_sim": 63.4
+     },
+     "corr_angle_bin4": {
+      "sim": {
+       "p10": -0.4759087370294232,
+       "p50": -0.30882708183413765,
+       "p90": -0.07048586022239413
+      },
+      "real_median": -0.37353335903673746,
+      "real_percentile_in_sim": 36.199999999999996
+     }
+    },
+    "inverted_scale": {
+     "eigen_1": {
+      "sim": {
+       "p10": 0.10445075795426836,
+       "p50": 0.36302008601949526,
+       "p90": 0.6964343904520262
+      },
+      "real_median": 0.6025925718698151,
+      "real_percentile_in_sim": 81.6
+     },
+     "eigen_2": {
+      "sim": {
+       "p10": 0.03702548606052493,
+       "p50": 0.12775868923221606,
+       "p90": 0.25320821122790416
+      },
+      "real_median": 0.11548822251412766,
+      "real_percentile_in_sim": 45.2
+     },
+     "eigen_3": {
+      "sim": {
+       "p10": 0.029753794817812627,
+       "p50": 0.06704686075585396,
+       "p90": 0.1618399603445288
+      },
+      "real_median": 0.06196385735290171,
+      "real_percentile_in_sim": 46.6
+     },
+     "eigen_5": {
+      "sim": {
+       "p10": 0.011708972148663439,
+       "p50": 0.025445078985989196,
+       "p90": 0.03314583852430638
+      },
+      "real_median": 0.027809718341001564,
+      "real_percentile_in_sim": 68.60000000000001
+     },
+     "eigen_10": {
+      "sim": {
+       "p10": 0.0025696832329650705,
+       "p50": 0.008712534396553277,
+       "p90": 0.02317619954853834
+      },
+      "real_median": 0.008540944283775248,
+      "real_percentile_in_sim": 49.2
+     },
+     "eigen_20": {
+      "sim": {
+       "p10": 0.0006189634422235866,
+       "p50": 0.0047962460686365276,
+       "p90": 0.01768377496665701
+      },
+      "real_median": 0.002446752663394386,
+      "real_percentile_in_sim": 40.400000000000006
+     },
+     "aperiodic_exponent": {
+      "sim": {
+       "p10": 0.1866143188801169,
+       "p50": 0.8226523792626914,
+       "p90": 1.5398520511126963
+      },
+      "real_median": 1.27329960029386,
+      "real_percentile_in_sim": 77.2
+     },
+     "alpha_peak_db": {
+      "sim": {
+       "p10": -0.3090418886595438,
+       "p50": 2.362786815295501,
+       "p90": 10.16306791507913
+      },
+      "real_median": 1.310081755654089,
+      "real_percentile_in_sim": 37.2
+     },
+     "corr_angle_bin0": {
+      "sim": {
+       "p10": 0.09419690081906071,
+       "p50": 0.6061921701698845,
+       "p90": 0.7944622528539022
+      },
+      "real_median": 0.6411941714921865,
+      "real_percentile_in_sim": 54.2
+     },
+     "corr_angle_bin1": {
+      "sim": {
+       "p10": 0.047154709837587634,
+       "p50": 0.32024544954603357,
+       "p90": 0.4646377420246641
+      },
+      "real_median": 0.3846440745684552,
+      "real_percentile_in_sim": 63.0
+     },
+     "corr_angle_bin2": {
+      "sim": {
+       "p10": -0.023814587014540547,
+       "p50": -0.007807458462055072,
+       "p90": 0.03523391683230548
+      },
+      "real_median": 0.04604517049171362,
+      "real_percentile_in_sim": 93.60000000000001
+     },
+     "corr_angle_bin3": {
+      "sim": {
+       "p10": -0.3690692615407705,
+       "p50": -0.2769433723688726,
+       "p90": -0.06343457883247798
+      },
+      "real_median": -0.21169579301751834,
+      "real_percentile_in_sim": 61.0
+     },
+     "corr_angle_bin4": {
+      "sim": {
+       "p10": -0.47551942681584913,
+       "p50": -0.30003944812368677,
+       "p90": -0.06820089268534926
+      },
+      "real_median": -0.37353335903673746,
+      "real_percentile_in_sim": 35.8
+     }
+    },
+    "G1": {
+     "eigen_1": {
+      "sim": {
+       "p10": 0.08452160762602914,
+       "p50": 0.47205420882832744,
+       "p90": 0.9399969173310547
+      },
+      "real_median": 0.6025925718698151,
+      "real_percentile_in_sim": 58.4
+     },
+     "eigen_2": {
+      "sim": {
+       "p10": 0.004394326075883226,
+       "p50": 0.04292948160797251,
+       "p90": 0.16274163192396568
+      },
+      "real_median": 0.11548822251412766,
+      "real_percentile_in_sim": 79.60000000000001
+     },
+     "eigen_3": {
+      "sim": {
+       "p10": 0.0014309462617603662,
+       "p50": 0.026014014157462927,
+       "p90": 0.05115764408504155
+      },
+      "real_median": 0.06196385735290171,
+      "real_percentile_in_sim": 93.60000000000001
+     },
+     "eigen_5": {
+      "sim": {
+       "p10": 0.0009754516937346819,
+       "p50": 0.014264065507938862,
+       "p90": 0.0279742373092232
+      },
+      "real_median": 0.027809718341001564,
+      "real_percentile_in_sim": 88.8
+     },
+     "eigen_10": {
+      "sim": {
+       "p10": 0.0007956764889323954,
+       "p50": 0.010378783227731312,
+       "p90": 0.023597799541754432
+      },
+      "real_median": 0.008540944283775248,
+      "real_percentile_in_sim": 44.4
+     },
+     "eigen_20": {
+      "sim": {
+       "p10": 0.0006100732199025576,
+       "p50": 0.007887537771625808,
+       "p90": 0.01825768083509842
+      },
+      "real_median": 0.002446752663394386,
+      "real_percentile_in_sim": 27.400000000000002
+     },
+     "aperiodic_exponent": {
+      "sim": {
+       "p10": 0.020140043088365676,
+       "p50": 0.40911718498459454,
+       "p90": 1.156876358820248
+      },
+      "real_median": 1.27329960029386,
+      "real_percentile_in_sim": 93.2
+     },
+     "alpha_peak_db": {
+      "sim": {
+       "p10": -0.033630292074325586,
+       "p50": 2.991439948988377,
+       "p90": 17.76515493903322
+      },
+      "real_median": 1.310081755654089,
+      "real_percentile_in_sim": 32.0
+     },
+     "corr_angle_bin0": {
+      "sim": {
+       "p10": 0.05934275305868146,
+       "p50": 0.3915132696295056,
+       "p90": 0.7096145940382812
+      },
+      "real_median": 0.6411941714921865,
+      "real_percentile_in_sim": 81.8
+     },
+     "corr_angle_bin1": {
+      "sim": {
+       "p10": 0.019802646069346043,
+       "p50": 0.2126675949571888,
+       "p90": 0.4455162142159593
+      },
+      "real_median": 0.3846440745684552,
+      "real_percentile_in_sim": 79.60000000000001
+     },
+     "corr_angle_bin2": {
+      "sim": {
+       "p10": -0.030101608336261437,
+       "p50": -0.00043993861149054956,
+       "p90": 0.09994172781036036
+      },
+      "real_median": 0.04604517049171362,
+      "real_percentile_in_sim": 76.0
+     },
+     "corr_angle_bin3": {
+      "sim": {
+       "p10": -0.3249267036961757,
+       "p50": -0.16864452325376156,
+       "p90": -0.048309937026963595
+      },
+      "real_median": -0.21169579301751834,
+      "real_percentile_in_sim": 40.6
+     },
+     "corr_angle_bin4": {
+      "sim": {
+       "p10": -0.4958977839368819,
+       "p50": -0.19492959948084373,
+       "p90": -0.03959609480997061
+      },
+      "real_median": -0.37353335903673746,
+      "real_percentile_in_sim": 24.4
+     }
+    },
+    "all": {
+     "eigen_1": {
+      "sim": {
+       "p10": 0.0913039948775441,
+       "p50": 0.3789560460454774,
+       "p90": 0.8117945671943857
+      },
+      "real_median": 0.6025925718698151,
+      "real_percentile_in_sim": 76.625
+     },
+     "eigen_2": {
+      "sim": {
+       "p10": 0.027905033001836523,
+       "p50": 0.10729517718426049,
+       "p90": 0.2543971180268217
+      },
+      "real_median": 0.11548822251412766,
+      "real_percentile_in_sim": 52.225
+     },
+     "eigen_3": {
+      "sim": {
+       "p10": 0.010585091788051889,
+       "p50": 0.05022923355911058,
+       "p90": 0.155166270145246
+      },
+      "real_median": 0.06196385735290171,
+      "real_percentile_in_sim": 56.75
+     },
+     "eigen_5": {
+      "sim": {
+       "p10": 0.004633966849622318,
+       "p50": 0.023997360945089002,
+       "p90": 0.031966723428223334
+      },
+      "real_median": 0.027809718341001564,
+      "real_percentile_in_sim": 70.775
+     },
+     "eigen_10": {
+      "sim": {
+       "p10": 0.0015454284542051435,
+       "p50": 0.008779439463450727,
+       "p90": 0.023387044693199417
+      },
+      "real_median": 0.008540944283775248,
+      "real_percentile_in_sim": 48.775
+     },
+     "eigen_20": {
+      "sim": {
+       "p10": 0.0005416693625688487,
+       "p50": 0.005223075899858536,
+       "p90": 0.017921817840984684
+      },
+      "real_median": 0.002446752663394386,
+      "real_percentile_in_sim": 37.0
+     },
+     "aperiodic_exponent": {
+      "sim": {
+       "p10": 0.14455202712913734,
+       "p50": 0.7460725141463265,
+       "p90": 1.5500069936697498
+      },
+      "real_median": 1.27329960029386,
+      "real_percentile_in_sim": 78.2
+     },
+     "alpha_peak_db": {
+      "sim": {
+       "p10": -0.3820168399146143,
+       "p50": 2.3078945081876956,
+       "p90": 9.188654111223316
+      },
+      "real_median": 1.310081755654089,
+      "real_percentile_in_sim": 38.175
+     },
+     "corr_angle_bin0": {
+      "sim": {
+       "p10": 0.0843417554512964,
+       "p50": 0.5391656396625302,
+       "p90": 0.7897804309521627
+      },
+      "real_median": 0.6411941714921865,
+      "real_percentile_in_sim": 60.699999999999996
+     },
+     "corr_angle_bin1": {
+      "sim": {
+       "p10": 0.04088350317903288,
+       "p50": 0.3039977028038934,
+       "p90": 0.4632763599305557
+      },
+      "real_median": 0.3846440745684552,
+      "real_percentile_in_sim": 66.175
+     },
+     "corr_angle_bin2": {
+      "sim": {
+       "p10": -0.024167941011607234,
+       "p50": -0.00536187729868246,
+       "p90": 0.05588096869717722
+      },
+      "real_median": 0.04604517049171362,
+      "real_percentile_in_sim": 87.875
+     },
+     "corr_angle_bin3": {
+      "sim": {
+       "p10": -0.3691186965667684,
+       "p50": -0.24574104954804693,
+       "p90": -0.05795425576663241
+      },
+      "real_median": -0.21169579301751834,
+      "real_percentile_in_sim": 56.15
+     },
+     "corr_angle_bin4": {
+      "sim": {
+       "p10": -0.4752246333860571,
+       "p50": -0.2809899116148185,
+       "p90": -0.06218122753778154
+      },
+      "real_median": -0.37353335903673746,
+      "real_percentile_in_sim": 32.725
+     }
+    }
+   },
+   "stage_seconds": 102.20748789981008
+  }
+ },
+ "performance": {
+  "sec_per_sample": 2.3915328054497804,
+  "bytes_per_sample": 10883539,
+  "geometry_sec": 13.337007299996912,
+  "geometry_cache_bytes": 168667822,
+  "details": {
+   "sec_per_sample_worker_mean": 2.3915328054497804,
+   "sec_per_sample_by_family": {
+    "compose_full": 2.077767332199379,
+    "compose_indep": 2.8530159295998745,
+    "background_only": 3.3396685385999736,
+    "local_only": 0.69210486100032,
+    "sharp_background": 1.5541299119998584,
+    "irregular_local": 2.9073103493997476,
+    "inverted_scale": 2.8537806057997512,
+    "G1": 2.8544849149993388
+   },
+   "bytes_per_sample_mean": 10883538.583,
+   "bytes_per_sample_max": 13431424,
+   "bytes_by_family": {
+    "compose_full": 11733473.624,
+    "compose_indep": 11409784.568,
+    "background_only": 11418370.784,
+    "local_only": 9682681.008,
+    "sharp_background": 9694905.36,
+    "irregular_local": 11755314.84,
+    "inverted_scale": 11715938.584,
+    "G1": 9657839.896
+   },
+   "wall_seconds": 807.9694312000065,
+   "workers": 12,
+   "n_samples": 4000
+  },
+  "dense_validation": {
+   "n_samples": 200,
+   "family_counts": {
+    "compose_full": 67,
+    "compose_indep": 27,
+    "background_only": 13,
+    "local_only": 9,
+    "sharp_background": 16,
+    "irregular_local": 14,
+    "inverted_scale": 26,
+    "G1": 28
+   },
+   "max_relative_error_vs_stored_float32_dense": 2.6231998025597702e-08,
+   "median_relative_error": 2.532520011339346e-08,
+   "threshold": 1e-06,
+   "passed": true,
+   "max_forward_error": 2.8601484766768146e-08,
+   "dense_bytes_on_disk": 4195148800,
+   "factored_bytes_on_disk": 1655939696,
+   "factored_bytes_per_sample_on_disk": 8279698.48,
+   "generation_wall_seconds": 144.11378679983318,
+   "note": "stored dense is float32, so the error floor is float32 rounding",
+   "stage_seconds": 287.8146464000456
+  }
+ },
+ "deviations": [
+  "No git: ESI is not a git repository. G1-G4 integrity is shown by a SHA256 manifest taken before any change (reports/compose/regression/pre_change_manifest.json; since 2026-11-28 compared against reference_manifest_20261128.json) plus fixed-seed reference outputs; 'git diff --stat' is replaced by the manifest comparison.",
+  "Window: repository default 128 Hz x 2 s = 256 samples (the spec's T=500 was an example). A dense fs5 sample is 20,484 x 256 float32 = 21 MB.",
+  "MEG: no MEG forward model exists for Cortex_FS_20k, so all observability is EEG only (64 channels, average reference). MEG fields are reported as not available.",
+  "Whitening: there is no noise-covariance asset; the repository noise model is IID white + average reference, so the whitened gain is the average-referenced gain (rank 63).",
+  "Existing LBO cache (Simulation_G1/geometry.py, 256 modes) not reused: it includes the medial wall, drops constant modes and counts modes across hemispheres. A new per-hemisphere K=500 cache with the medial wall removed uses the same cotangent/lumped-mass discretization (_fem_matrices reused).",
+  "Hierarchy nesting: fs4/fs3 sphere coordinates equal the first fs5 vertices to 0.01 on a radius-100 sphere (GIFTI rounding), not bitwise; index nesting holds exactly. fs2 comes from Dataset/fsaverage_multires (derived as the first 162 fs3 vertices; FreeSurfer does not ship fsaverage2).",
+  "Geodesics: mesh-edge Dijkstra (Simulation_G1/geodesic.py graph). Queries default to 60 mm, but footprints are computed to 3 sigma (up to 120 mm) and ERD weights to 3 r (up to 180 mm). Mesh-edge paths overestimate surface distance, so measured half-maximum width / (2.355 sigma) is about 0.92.",
+  "M: Poisson draws above 6 are clipped to 6. local_only has a floor of 1 slot (M=0 would give an all-zero sample); YAML slots.min_slots.",
+  "Scale-frequency coupling: sigma is clipped to [3, 40] mm (YAML sigma_clip_mm). The dominant frequency is the Welch peak in 1-60 Hz at 1 Hz resolution.",
+  "Alpha component: an independent LBO field with the same beta and ell0 gives the per-vertex amplitude A(v) = |Phi a| / rms. The background is therefore not Phi*coeff alone: it is stored as coeff (aperiodic), alpha_coeff and alpha_topography_coeff, and reconstructed exactly. With ERD, per-slot ERD weights and envelopes are stored, so the loader rebuilds the modulated fs5 background exactly; the modulated fs3 label is stored too.",
+  "ERD acts for every slot of the sample (product of factors) and only on the alpha component; PAC uses the 2-8 Hz phase of the background (after ERD) at each slot centre. Coupling needs M >= 1 and an LBO background; it is drawn in compose_full, irregular_local and inverted_scale, and is off in compose_indep by definition.",
+  "Slow amplitude modulation: sinusoid with period 5-20 s and depth <= 0.3 on the whole background; a 2 s window holds at most 40% of a cycle, so it appears as a trend.",
+  "Sensor SNR: repository noise model (iid_white via sensor_noise_with_baseline, active_rms), drawn U[-5, 30] dB (the G1 network recipe range). The reference is the total clean sensor signal because background and local are both targets. Baseline and noise covariance are not stored (seed and gain are).",
+  "R_bl is defined on average-referenced sensor power (realized value equals the request to 1e-6 dB); the source-side ratio is recorded as R_bl_db_source.",
+  "Exactness: factors are cast to their storage dtype (float32) before the dense field is built, so the stored factors define the sample and reconstruction is exact; the float32 dense validation set shows only float32 rounding.",
+  "Bitwise reproducibility across processes required pinning BLAS to 1 thread during generation and for the leadfield SVD (threadpoolctl): with 24 vs 2 threads, observability fractions differed in the last bit. Generation is single-threaded per sample (2.2 s per sample per worker); parallelism comes from processes.",
+  "Dependencies: pyyaml and threadpoolctl added to requirements.txt; both were already installed in the venv (pyyaml via zarr -> donfig, threadpoolctl via nilearn -> scikit-learn). Nothing was installed.",
+  "Labels: unweighted mean over cortex children only (medial-wall vertices excluded); parents without cortex children are 0 (fs4 473, fs3 94, fs2 14 parents).",
+  "5.4 real data: GigaDB (Cho et al. 2017) eyes-open rest, 52 subjects, 1,716 windows; channel order verified equal to the leadfield order. Simulated: noisy EEG of the 5.2 samples. Identical per-window preprocessing (linear detrend + average reference); real data resampled once to 128 Hz before cutting.",
+  "2026-11-27 time-course libraries (seed 20261127): G2 256 legacy 1 s clips (embedded with a 10% Tukey taper); G3 12 TVB AAL78 recordings of 10 s (spike_jr 2, alpha_jr 1, resting_jr 1, wilson_cowan 4, oscillator 4; the last two with TVB defaults); G4 32 draws of 10 s (16 unchanged bank draws, plus 8 with all time constants at their lower bounds and 8 that also set C3=C4=0.375, all inside the G4 prior bounds, through simulate()). Slots pick a generator uniformly, then a dominant-frequency band uniformly among the bands [1,4,8,13,30) Hz that the library covers, then a row (YAML slots.library_frequency_balancing). The ceiling is about 25 Hz: G4's prior bounds cap it, and G3 does not expose the JR rate constants. The 2026-11-20 libraries are archived in compose_cache/timecourses_v20261120.",
+  "G1 family: G1 is called unchanged through RecipeDataset over a small production-config recipe set (40 supports, 1,152 recipes, cached). Recipes failing G1's own quality gate are skipped deterministically (params.g1_rejected_recipes). On 2026-11-20, 41/1,152 (3.6%) were skipped; after the G1 tie fix, none are.",
+  "5.4 was not rerun on 2026-11-27: the acceptance policy splits GigaDB into calibration / validation (11 subjects) / test, with the test split unread until P4. The 2026-11-20 run read all 52 subjects (before that policy), so it touched current validation and test subjects; log it in the acceptance change log. metrics.json keeps that table under prior_predictive.previous_run.",
+  "G1-G4 regression: on 2026-11-27 G2, G3 and G4 matched the 2026-11-20 reference but G1 did not, because other work changed G1 on 2026-11-22 (g1_simulation_core.py, spatial.py, spectral.py, network_erp.py, quality.py); G-Compose did not modify G1. On 2026-11-28 the G1 references (G1_plain, G1_recipe) were retaken with the current G1 at the user's request; G2-G4 references unchanged. The code state is recorded in reports/compose/regression/reference_manifest_20261128.json (now the default --manifest); the 2026-11-20 references and pre-change manifest are archived in reports/compose/regression/v20261120/."
+ ],
+ "open_questions": [
+  "Projection weights: kept the unweighted child mean. Per fs4/fs3/fs2 parent (cortex children only), children median 4/15/59 (max 7/29/126); summed child area p10-p90 11-51 / 46-197 / 214-711 mm^2, CV 0.54/0.51/0.46, max/min 97/323/134.",
+  "Depth proxy: average-referenced EEG column norm. Correlation with sulc over cortex vertices r = -0.17, so the proxy mostly reflects distance and orientation, not sulcal depth.",
+  "Hemisphere correlation: independent (no new information).",
+  "Final beta, ell0, R_bl and alpha ranges: with all families pooled, the real medians lie inside the simulated 10-90% band for every 5.4 measure (percentile ranks 33-88). Every family puts the real aperiodic exponent (1.27) above its own median (0.41-0.96): simulated sensor spectra are flatter than the measured ones. background_only puts the real first eigenvalue at the 97th percentile. Not tuned, as instructed.",
+  "Window: 2 s cannot hold the > 5 s slow modulation (at most 40% of a cycle); the aperiodic floor is 0.5 Hz, so sub-1 Hz bursts are not resolved.",
+  "Time-course fallback: not needed. Limits: G2 legacy clips are 1 s (embedded); G3 TVB costs about 11 s per 10 s recording; the libraries are small (256 / 6 / 16) and should be enlarged for production (timecourse_library in the YAML).",
+  "New: storage is about 10.9 MB per sample in memory (8.3 MB on disk, compressed) vs 21 MB dense. fs4 labels (5.2 MB float32) dominate, then the background and alpha coefficients (1 MB each). Options: float16 labels, or derive fs4 labels on read.",
+  "New: with R_bl drawn on total sensor power, the local effective SNR (local vs background + residual + noise at the sensors) has median -6 to -5 dB in the mixed families. Decide whether R_bl or a local-target SNR should be the controlled quantity.",
+  "New: about 30% of samples have no alpha component (probability 0.7), so an ERD draw there has no effect (recorded as erd_acts_on_alpha = false).",
+  "Scale-frequency coupling still saturates after retargeting: 19% of coupled slots hit the 40 mm clip (was 26%) and 22% of inverted_scale slots hit 3 mm (was 27%); the median slot dominant frequency is 4 Hz vs the 10 Hz reference. Options: lower the reference, use the spectral centroid, resample instead of clip, or expose G3 JR rates for >25 Hz (G3 change)."
+ ]
+}

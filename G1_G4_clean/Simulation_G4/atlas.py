@@ -22,7 +22,8 @@ from scripts.project_network_priors_to_fsaverage5 import load_brainstorm_cortex
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DIRECTORY = ROOT / "Anatomy/G4_AAL_cortical"
-PROJECTION_MODES = ('area_unit_sum', 'membership')
+PROJECTION_MODES = ('area_unit_sum', 'membership', 'smooth')
+DERIVED_ONLY_MODES = ('smooth',)          # need the cortex mesh: derive_projection_view only (T2.07)
 EXCLUDED_PREFIXES = ("Hippocampus_", "Amygdala_", "Caudate_", "Putamen_", "Pallidum_", "Thalamus_")
 
 
@@ -66,6 +67,8 @@ def parcel_projection(labels, region_ids, vertex_areas, mode='area_unit_sum'):
     """
     if mode not in PROJECTION_MODES:
         raise ValueError(f'Unknown projection mode {mode!r}; choose from {PROJECTION_MODES}')
+    if mode in DERIVED_ONLY_MODES:
+        raise ValueError(f'{mode!r} needs the cortex mesh; use derive_projection_view(..., smoothing=...)')
     labels, region_ids, vertex_areas = map(np.asarray, (labels, region_ids, vertex_areas))
     if labels.shape != vertex_areas.shape or np.any(vertex_areas <= 0) or not np.isfinite(vertex_areas).all():
         raise ValueError("Vertex areas must be finite, positive and match labels")
@@ -237,12 +240,20 @@ def projection_mode_for_bundle(atlas, manifest):
 
 
 def projection_description(mode):
+    if mode == 'smooth':
+        return ('binary membership diffused over the cortex mesh (heat diffusion, geodesic width smoothing_mm); rows '
+                'sum to 1 inside the atlas and fall off over unlabelled cortex, so parcel fields blend across parcel '
+                'boundaries (T2.07)')
     return ('vertex area / parcel total area; each column sums to 1' if mode == 'area_unit_sum'
             else 'binary membership; equal per-vertex amplitude within each parcel; no column normalization')
 
 
-def derive_projection_view(existing_atlas, new_directory, vertex_leadfield, *, projection_mode='membership'):
+def derive_projection_view(existing_atlas, new_directory, vertex_leadfield, *, projection_mode='membership',
+                           smoothing=None):
     """Create a separate offline projection view without rebuilding atlas geometry.
+
+    projection_mode='smooth' (T2.07 ESI view) needs ``smoothing = dict(vertices, faces, mask, sigma_mm[, steps])``:
+    the membership projection is diffused over that cortex mesh, which must have the atlas' vertex count.
 
     vertex_leadfield is the original full-mesh matrix or its Brainstorm MAT path.
     It must reproduce the existing regional leadfield before a new view is saved.
@@ -265,8 +276,19 @@ def derive_projection_view(existing_atlas, new_directory, vertex_leadfield, *, p
         raise ValueError('Vertex leadfield dimensions/values do not match the existing atlas')
     if not np.allclose(gain @ atlas['projection'], atlas['leadfield'], rtol=1e-10, atol=1e-12):
         raise ValueError('Vertex leadfield does not reproduce the existing regional leadfield')
-    projection, indices = parcel_projection(atlas['labels_vertex'], atlas['region_ids'],
-                                           atlas['vertex_area_mm2'], mode=projection_mode)
+    if projection_mode == 'smooth':
+        if not smoothing or len(smoothing['vertices']) != n_vertices:
+            raise ValueError("projection_mode='smooth' needs smoothing=dict(vertices, faces, mask, sigma_mm) on this mesh")
+        from Simulation_Compose.geodesic import diffuse
+        membership, indices = parcel_projection(atlas['labels_vertex'], atlas['region_ids'],
+                                                atlas['vertex_area_mm2'], mode='membership')
+        dense = diffuse(membership, smoothing['vertices'], smoothing['faces'], smoothing['mask'],
+                        float(smoothing['sigma_mm']), int(smoothing.get('steps', 4)))
+        dense[np.abs(dense) < 1e-6] = 0.0
+        projection = sparse.csc_matrix(dense)
+    else:
+        projection, indices = parcel_projection(atlas['labels_vertex'], atlas['region_ids'],
+                                               atlas['vertex_area_mm2'], mode=projection_mode)
     arrays = {key: value for key, value in atlas.items() if key not in ('manifest', 'projection')}
     arrays.update(leadfield=np.asarray(gain @ projection), vertex_to_region=indices,
                   projection_mode=np.array(projection_mode))
@@ -275,10 +297,11 @@ def derive_projection_view(existing_atlas, new_directory, vertex_leadfield, *, p
     sparse.save_npz(new_directory / 'projection.npz', projection)
     shutil.copyfile(existing_atlas / 'parcels.csv', new_directory / 'parcels.csv')
     manifest = dict(atlas['manifest'])
-    base_id = manifest['atlas_id'].removesuffix('_membership')
-    manifest.update(atlas_id=base_id + ('_membership' if projection_mode == 'membership' else ''),
+    base_id = manifest['atlas_id'].removesuffix('_membership').removesuffix('_smooth')
+    manifest.update(atlas_id=base_id + {'membership': '_membership', 'smooth': '_smooth'}.get(projection_mode, ''),
                     projection_mode=projection_mode,
                     projection_normalization=projection_description(projection_mode),
+                    smoothing_mm=(float(smoothing['sigma_mm']) if projection_mode == 'smooth' else None),
                     derived_from_projection_mode=projection_mode_for_bundle(atlas, atlas['manifest']),
                     derivation='projection-only offline view; labels, geometry, parcel ordering and NMM parameters unchanged',
                     source_bundle_files_sha256={str((existing_atlas / name).resolve()):

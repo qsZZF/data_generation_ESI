@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 
 from Simulation_G1.training_recipes import (RecipeDataset, build_recipe_dataset, generator_identity,
-                                           _counts, LEVELS, PROFILES)
+                                           _counts, LEVELS, PROFILES, TEMPORAL_JITTER)
 from test_spatial_patches import grid_simulator
 
 
@@ -97,17 +97,44 @@ class TrainingRecipeTests(unittest.TestCase):
             with self.assertRaises(IndexError):
                 dataset.recipe(invalid)
 
-    def test_shared_temporal_group_keeps_component_seeds_and_gains(self):
+    def test_temporal_group_shares_design_but_not_realization(self):
         self.build()
         dataset = RecipeDataset(self.root/'set', self.sim, split=None)
-        configs = [dataset.recipe(i)[0] for i in range(5)]
-        self.assertEqual([c.spatial['mode'] for c in configs], ['static','static','diffuse','contract','pulse'])
-        self.assertEqual(configs[0].decay_mm, [0.]*configs[0].n_patch)
-        for config in configs[1:]:
-            self.assertEqual(config.waveform_params, configs[0].waveform_params)
-            self.assertEqual(config.patch_gains, configs[0].patch_gains)
-            for stream in ('waveform','gain','background'):
-                self.assertEqual(config.component_seeds[stream],configs[0].component_seeds[stream])
+        duration = 1.
+        for start in range(0, len(dataset), 5):
+            rows = [dataset.recipe(i) for i in range(start, start+5)]
+            if len({row['temporal_group'] for _, row in rows}) != 1 or len({row['support_index'] for _, row in rows}) != 1:
+                continue
+            configs = [config for config, _ in rows]
+            first = configs[0]
+            if start == 0:
+                self.assertEqual([c.spatial['mode'] for c in configs], ['static','static','diffuse','contract','pulse'])
+                self.assertEqual(first.decay_mm, [0.]*first.n_patch)
+            for config in configs[1:]:
+                # Shared design: families, connectivity, coupling, background difficulty and geometry seed.
+                self.assertEqual([kind for kind, _ in config.waveform_params], [kind for kind, _ in first.waveform_params])
+                for name in ('connectivity_mode', 'coupling', 'source_snr_db', 'source_background_type'):
+                    self.assertEqual(getattr(config, name), getattr(first, name))
+                self.assertEqual(config.component_seeds['spatial'], first.component_seeds['spatial'])
+                # Separate realization: stochastic streams differ and parameters are jittered within bounds.
+                for stream in ('waveform', 'gain', 'background', 'sensor'):
+                    self.assertNotEqual(config.component_seeds[stream], first.component_seeds[stream])
+                for (kind, params), (_, reference) in zip(config.waveform_params, first.waveform_params):
+                    self.assertNotEqual(params['amplitude'], reference['amplitude'])
+                    self.assertLessEqual(abs(np.log(params['amplitude']/reference['amplitude'])), 2*TEMPORAL_JITTER['log_amplitude']+1e-12)
+                    if kind == 'spike':
+                        self.assertLessEqual(abs(params['latency_s']-reference['latency_s']),
+                                             2*TEMPORAL_JITTER['latency_fraction']*duration+1e-12)
+                    if kind == 'ersp':
+                        self.assertNotEqual(params['base_phase_rad'], reference['base_phase_rad'])
+                if first.n_patch > 1 and first.connectivity_mode != 'synchronous':
+                    self.assertNotEqual(config.patch_gains, first.patch_gains)
+        # Event times stay inside the window after jitter.
+        for index in range(len(dataset)):
+            for kind, params in dataset.recipe(index)[0].waveform_params:
+                times = ([c['latency_s'] for c in params['components']] if kind == 'erp'
+                         else [params['latency_s']] if kind == 'spike' else [])
+                self.assertTrue(all(.2*duration-1e-12 <= t <= .7*duration+1e-12 for t in times))
 
     def test_changed_assets_code_and_corrupt_shard_are_rejected(self):
         self.build()

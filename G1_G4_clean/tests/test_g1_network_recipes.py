@@ -73,10 +73,44 @@ class NetworkRecipeTests(unittest.TestCase):
         self.assertIn('network_erp.py',one['generator']['files'])
         self.assertTrue((self.path/'one/generator_snapshot/Simulation_G1/presets.py').exists())
 
+    def test_preset_overrides_and_sampling_rate(self):
+        overrides={**self.overrides,'srate':128.,'time_window':(0.,2.),'baseline_duration_s':2.}
+        manifest=self.build(config_overrides=overrides,
+                            preset_overrides={'rest_calibrated':{'sensor_snr_mode':'global_rms'}})
+        self.assertEqual(manifest['preset_overrides'],{'rest_calibrated':{'sensor_snr_mode':'global_rms'}})
+        dataset=RecipeDataset(self.path/'recipes',self.sim,split=None)
+        modes={dataset.recipe(i)[1]['preset']:dataset.recipe(i)[0].sensor_snr_mode for i in range(len(dataset))}
+        self.assertEqual(modes,{'rest_calibrated':'global_rms','erp_network':'active_rms'})
+        rest=next(i for i in range(len(dataset)) if dataset.recipe(i)[1]['preset']=='rest_calibrated')
+        sample=dataset[rest]
+        self.assertEqual(sample['sensor'].shape,(4,256))
+        self.assertEqual(sample['baseline_sensor'].shape,(4,256))
+        manifest=sample['manifest']
+        metadata=manifest.get('metadata',manifest)
+        # whole field is the target: the global label equals the realized whole-window SNR
+        self.assertAlmostEqual(metadata['realized_sensor_snr_db'],dataset.recipe(rest)[0].sensor_snr_db,places=6)
+
+    def test_cli_config_reaches_the_builder(self):
+        from Simulation_G1 import network_recipes
+        config=self.path/'net.json'
+        config.write_text(json.dumps(dict(path_root='.',output='cli',n_groups=3,variants_per_group=2,srate=128,
+            duration_s=1,baseline_duration_s=2,basis_path='basis.npz',
+            preset_overrides={'rest_calibrated':{'sensor_snr_mode':'global_rms'}})))
+        args=network_recipes._parse_args(['--config',str(config),'--n-groups','4'])
+        self.assertEqual((args.output,args.n_groups,args.srate),(self.path/'cli',4,128))
+        self.assertEqual(network_recipes._overrides(args),dict(srate=128.,time_window=(0.,1.),baseline_duration_s=2.,
+                                                               spectral=dict(basis_path=str(self.path/'basis.npz'))))
+        self.assertEqual(network_recipes._overrides(network_recipes._parse_args(['--output','x'])),None)
+        config.write_text(json.dumps(dict(unknown=1)))
+        with self.assertRaises(SystemExit):
+            network_recipes._parse_args(['--config',str(config)])
+
     def test_invalid_inputs_do_not_create_output(self):
         for kwargs in ({'n_groups':0},{'variants_per_group':True},{'sensor_snrs':[]},
                        {'split_fractions':(.4,.4,.4)},{'presets':['rest_lbo','rest_lbo']},
-                       {'config_overrides':{'random_seed':1}}):
+                       {'config_overrides':{'random_seed':1}},
+                       {'preset_overrides':{'rest_lbo':{'sensor_snr_mode':'global_rms'}}},
+                       {'preset_overrides':{'erp_network':{'sensor_snr_db':5.}}}):
             with self.subTest(kwargs=kwargs),self.assertRaises(ValueError):
                 self.build(**kwargs)
         self.assertFalse((self.path/'recipes').exists())

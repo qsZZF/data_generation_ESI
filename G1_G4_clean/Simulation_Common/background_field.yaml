@@ -1,0 +1,22 @@
+# Ongoing-path background field and local contrast (T1.08 calibration rounds 1-2, 2026-11-25).
+# Applied as overrides of the G-Compose config for ongoing samples only; compose.default.yaml is unchanged.
+# Fit: GigaDB + LEMON calibration subjects, 40 samples per family per candidate, objective = Σ position + width
+# penalty over the four v2 core statistics (reports/wp1/t108_calibration.json, winner s4_6 of 31 candidates in 5 stages).
+schema: esi-background-field-v1
+ongoing:
+  background:
+    temporal_alpha: [0.36, 1.66]      # per-mode aperiodic exponent of the LBO field. T1.08: [0.5, 2.0] -> [0.3, 1.6].
+                                      # P2 merge (2026-11-30): -> [0.35, 1.65], refit on calibration with the merged
+                                      # G-Compose libraries, which flatten every view by ~0.07 (round 2 of
+                                      # wp1.p2_background_refit2; reports/wp1/p2_gcompose_merge.md)
+                                      # #16 prerequisite (2026-12-03, owner "Refit exponent first"): -> [0.36, 1.66]
+                                      # with alpha height [0, 19], round 4 of the calibration refit
+                                      # (wp1.p2_background_refit4; confirmation reports/wp1/p2_gcompose_merge_refit4.json)
+    alpha_peak:                       # round 2 (t108_round2.json): was {0.7, [0, 10]}; simulated alpha spread too narrow
+      probability: 0.7
+      height_db: [0.0, 19.0]          # #16 prerequisite (2026-12-03): 16 -> 19, refit round 4 (alpha_peak_db vs look 4)
+    # unchanged after calibration (no candidate improved them): beta [1, 4], ell0_mm [20, 80]
+  composition:
+    background_to_local_db: [3.0, 15.0]   # was [-10, 10]; R_bl = background / local sensor power
+                                          # (local contrast −15…−3 dB; local-dominated samples inflated λ1)
+  slot_generators: [G3, G4]           # ongoing content only (G2 spikes are event content; T0.13)

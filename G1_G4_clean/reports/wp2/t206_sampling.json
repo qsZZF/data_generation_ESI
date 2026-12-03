@@ -1,0 +1,389 @@
+{
+ "declared_rules": "T2.06 check: explicit bounded sampling in G-Compose and the applied effect of coupling. CALIBRATION ONLY; not a look.\n\nAcceptance (sheet): no pile-up at the bounds; the applied effect of coupling is reported.\nRules, declared before the runs:\n  draws     N_DRAWS slot draws (dominant frequency from the library as G-Compose draws it, sigma score, rho, PIT jitter):\n            sigma by the T2.06 Gaussian copula against the old rule on the same frequencies (sigma0\u00b7(f/10)^-kappa\u00b7\n            exp(N(0, 0.2)) clipped to [3, 40], kappa ~ U(0.3, 1)). Bound mass = share within 1 % of a bound\n            (|log sigma - log bound| <= ln 1.01); a log-uniform sigma puts ln(1.01)/ln(40/3) = 0.38 % on each side.\n            Also sigma quantiles per frequency band, Spearman rho(f, sigma), and M under the old and new rules.\n            No redraws exist, so the acceptance rate per band and scale is 1 by construction.\n  coupling  N_COUPLED samples per coupled family (compose_full, inverted_scale, irregular_local), default config:\n            ERD requested / applied per band with reasons, applied alpha suppression against eta; PAC requested depth\n            against realized depth, its no-modulation null, and phase reliability.\n  merge     the merge check as wp1.p2_gcompose_merge (7 compose families x N_MERGE, calibration views, same seed),\n            GATED against the pinned P1 look-4 run (the anchor of the P2 no-worsening rule; v5 tolerance 0.1 S), and\n            REPORTED against the current merged version (p2_gcompose_merge_candidate_refit2); per-dataset spatial\n            diagnostics against both (report-only, acceptance-v5 calibration_diagnostics).\n\n    python -m wp2.t206_sampling --part draws|coupling|merge [--jobs 20]\n",
+ "draws": {
+  "event_default": {
+   "n": 40000,
+   "frequency_reference_n": 4000,
+   "coupled_new": {
+    "bound": {
+     "low": 0.00355,
+     "high": 0.003825
+    },
+    "spearman_f_sigma": -0.5882034537668535,
+    "ks_log_uniform": 0.0032975372133124126
+   },
+   "coupled_old": {
+    "bound": {
+     "low": 0.031275,
+     "high": 0.2071
+    },
+    "spearman_f_sigma": -0.5377622797386783
+   },
+   "uncoupled": {
+    "bound": {
+     "low": 0.00315,
+     "high": 0.00355
+    }
+   },
+   "expected_bound_each_side_log_uniform": 0.003841430330394309,
+   "per_band": {
+    "1-4 Hz": {
+     "n": 15564,
+     "new_q10_50_90": [
+      6.773006450700532,
+      19.720009301950608,
+      35.51813056044011
+     ],
+     "old_q10_50_90": [
+      9.392910795833883,
+      30.131008020104762,
+      40.0
+     ],
+     "new_bound": {
+      "low": 0.00032125417630429195,
+      "high": 0.00912361860704189
+     },
+     "old_bound": {
+      "low": 6.425083526085839e-05,
+      "high": 0.3963634027242354
+     }
+    },
+    "4-8 Hz": {
+     "n": 9380,
+     "new_q10_50_90": [
+      4.4971995808540575,
+      10.871412919861513,
+      26.478626428838133
+     ],
+     "old_q10_50_90": [
+      5.919578086286375,
+      17.406421607970067,
+      40.0
+     ],
+     "new_bound": {
+      "low": 0.0008528784648187633,
+      "high": 0.0010660980810234541
+     },
+     "old_bound": {
+      "low": 0.0017057569296375266,
+      "high": 0.18699360341151386
+     }
+    },
+    "8-13 Hz": {
+     "n": 8063,
+     "new_q10_50_90": [
+      3.766940075795537,
+      7.369425484581471,
+      20.444541119870568
+     ],
+     "old_q10_50_90": [
+      3.858416711044706,
+      11.047791228945043,
+      31.860804152182947
+     ],
+     "new_bound": {
+      "low": 0.0017363264293687214,
+      "high": 0.00012402331638348009
+     },
+     "old_bound": {
+      "low": 0.03199801562693787,
+      "high": 0.041547810988465834
+     }
+    },
+    "13-30 Hz": {
+     "n": 6968,
+     "new_q10_50_90": [
+      3.194876890703333,
+      4.801887675310118,
+      13.827692811408536
+     ],
+     "old_q10_50_90": [
+      3.0,
+      7.698875551442189,
+      22.920780898184866
+     ],
+     "new_bound": {
+      "low": 0.015499425947187142,
+      "high": 0.0
+     },
+     "old_bound": {
+      "low": 0.13935132032146957,
+      "high": 0.0037313432835820895
+     }
+    },
+    "30-61 Hz": {
+     "n": 25,
+     "new_q10_50_90": [
+      3.0052233501953216,
+      3.45868040902554,
+      6.848726195363778
+     ],
+     "old_q10_50_90": [
+      3.0,
+      8.670541631245065,
+      15.418112885084888
+     ],
+     "new_bound": {
+      "low": 0.28,
+      "high": 0.0
+     },
+     "old_bound": {
+      "low": 0.2,
+      "high": 0.0
+     }
+    }
+   },
+   "acceptance_rate": "1 (no redraw; sigma is a deterministic function of the draws)"
+  },
+  "ongoing": {
+   "n": 40000,
+   "frequency_reference_n": 4000,
+   "coupled_new": {
+    "bound": {
+     "low": 0.004025,
+     "high": 0.004025
+    },
+    "spearman_f_sigma": -0.5899518435871202,
+    "ks_log_uniform": 0.005855752141496473
+   },
+   "coupled_old": {
+    "bound": {
+     "low": 0.048175,
+     "high": 0.139675
+    },
+    "spearman_f_sigma": -0.5152169974455373
+   },
+   "uncoupled": {
+    "bound": {
+     "low": 0.004225,
+     "high": 0.004275
+    }
+   },
+   "expected_bound_each_side_log_uniform": 0.003841430330394309,
+   "per_band": {
+    "1-4 Hz": {
+     "n": 7719,
+     "new_q10_50_90": [
+      8.309697375379587,
+      24.20504068450284,
+      37.26870211457613
+     ],
+     "old_q10_50_90": [
+      10.475069444233828,
+      35.750448970371906,
+      40.0
+     ],
+     "new_bound": {
+      "low": 0.0,
+      "high": 0.017100660707345512
+     },
+     "old_bound": {
+      "low": 0.0002591009198082653,
+      "high": 0.4567949216219718
+     }
+    },
+    "4-8 Hz": {
+     "n": 9479,
+     "new_q10_50_90": [
+      5.58606421511942,
+      15.06243514813894,
+      31.09814406346477
+     ],
+     "old_q10_50_90": [
+      5.596504743804144,
+      16.3072431809453,
+      40.0
+     ],
+     "new_bound": {
+      "low": 0.00021099272075113408,
+      "high": 0.0021099272075113407
+     },
+     "old_bound": {
+      "low": 0.0032703871716425782,
+      "high": 0.1600379786897352
+     }
+    },
+    "8-13 Hz": {
+     "n": 12294,
+     "new_q10_50_90": [
+      4.188097346835236,
+      9.511152122764749,
+      24.307734761037675
+     ],
+     "old_q10_50_90": [
+      3.942033171085072,
+      11.245840995194406,
+      32.05825247437052
+     ],
+     "new_bound": {
+      "low": 0.001545469334634781,
+      "high": 0.00040670245648283715
+     },
+     "old_bound": {
+      "low": 0.030502684236212788,
+      "high": 0.04091426712217342
+     }
+    },
+    "13-30 Hz": {
+     "n": 10477,
+     "new_q10_50_90": [
+      3.2548184166000174,
+      5.2999717970666405,
+      15.488571272849448
+     ],
+     "old_q10_50_90": [
+      3.0,
+      7.811858454182785,
+      22.743466803358118
+     ],
+     "new_bound": {
+      "low": 0.012599026438866087,
+      "high": 0.000381788679965639
+     },
+     "old_bound": {
+      "low": 0.14355254366708028,
+      "high": 0.0039133339696478
+     }
+    },
+    "30-61 Hz": {
+     "n": 31,
+     "new_q10_50_90": [
+      3.002626574929643,
+      3.085268539859351,
+      3.7481198051857
+     ],
+     "old_q10_50_90": [
+      3.0,
+      3.369192935605711,
+      10.493661694339547
+     ],
+     "new_bound": {
+      "low": 0.25806451612903225,
+      "high": 0.0
+     },
+     "old_bound": {
+      "low": 0.4838709677419355,
+      "high": 0.0
+     }
+    }
+   },
+   "acceptance_rate": "1 (no redraw; sigma is a deterministic function of the draws)"
+  },
+  "n_slots": {
+   "configured": [
+    0.2243,
+    0.2862,
+    0.2265,
+    0.1414,
+    0.0743,
+    0.0338,
+    0.0135
+   ],
+   "old_any": [
+    0.223025,
+    0.2869,
+    0.220325,
+    0.14225,
+    0.07175,
+    0.03345,
+    0.0223
+   ],
+   "new_any": [
+    0.2239,
+    0.2836,
+    0.226575,
+    0.142325,
+    0.0755,
+    0.03475,
+    0.01335
+   ],
+   "old_local_only": [
+    0.0,
+    0.509925,
+    0.220325,
+    0.14225,
+    0.07175,
+    0.03345,
+    0.0223
+   ],
+   "new_local_only": [
+    0.0,
+    0.368175,
+    0.288675,
+    0.1835,
+    0.098025,
+    0.0449,
+    0.016725
+   ],
+   "poisson_mixture_tail_ge7": 0.00755
+  }
+ },
+ "draws_seconds": 41.30158042907715,
+ "coupling": {
+  "n": 600,
+  "errors": [],
+  "n_errors": 0,
+  "n_eligible": 468,
+  "erd": {
+   "alpha": {
+    "requested": 0.34615384615384615,
+    "applied": 0.16025641025641027,
+    "applied_given_requested": 0.46296296296296297,
+    "not_applied_reasons": {
+     "no alpha rhythm in the background": 51,
+     "alpha peak below threshold": 36
+    }
+   },
+   "beta": {
+    "requested": 0.26282051282051283,
+    "applied": 0.0,
+    "applied_given_requested": 0.0,
+    "not_applied_reasons": {
+     "no beta rhythm in the background": 123
+    }
+   },
+   "alpha_applied_effect": {
+    "n": 75,
+    "eta_q": [
+     0.2537315294983108,
+     0.5102135292758269,
+     0.7420432805906425
+    ],
+    "suppression_q": [
+     0.0344391476815713,
+     0.11579908205749234,
+     0.20817602496136733
+    ],
+    "suppression_over_eta_median": 0.24464251689706254,
+    "spearman_eta_suppression": 0.6576080986026888
+   }
+  },
+  "pac": {
+   "requested": 0.23717948717948717,
+   "n": 111,
+   "mu_q": [
+    0.08777501417046558,
+    0.3901251585841542,
+    0.6942149744018922
+   ],
+   "depth_realized_q": [
+    0.19644704195368248,
+    0.389905772560196,
+    0.6042920861213374
+   ],
+   "depth_null_q": [
+    0.05045240400029119,
+    0.18608707616291864,
+    0.46699121861013493
+   ],
+   "phase_band_power_fraction_q": [
+    0.14234380736686583,
+    0.24443486421209865,
+    0.3241810686786505
+   ],
+   "slope_realized_on_mu": 0.47595122870610973,
+   "share_realized_above_null": 0.8288288288288288
+  }
+ },
+ "coupling_seconds": 94.33333659172058
+}

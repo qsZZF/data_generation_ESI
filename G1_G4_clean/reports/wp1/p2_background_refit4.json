@@ -1,0 +1,416 @@
+{
+ "declared_rules": "P2 next-step 16 prerequisite, background refit round 4 (owner 2026-12-02: \"Refit exponent first\"). CALIBRATION\nONLY; not a look. Same rules and code as round 3 (wp1.p2_background_refit3; rules 1 and 3-6 unchanged), new\ncandidate grid (rule 2), declared before any round-4 run.\n\nRound 3 outcome (reports/wp1/p2_background_refit3.json, 5 of 9 screened, none feasible): the exponent responds\nabout 1.05 x d (d = 0.05 -> 1.166-1.178; alpha height adds ~0.004 per 1.5 dB), and the binding check is\ngigadb/aperiodic_exponent against the #13 reference (GigaDB there at 0.03 S, so +0.11 S already at d = 0.05);\nagainst look 4 the binding check is alpha_peak_db (LEMON, EEGMMIDB), relieved by a higher alpha height\n(H = 19: +0.05 S). Window from those numbers: LEMON needs the exponent >= ~1.134 (look 4, margin 0.03), GigaDB\n<= ~1.14 (#13, margin 0.03), i.e. d about 0.01-0.03 with H about 19-22.\n\nRule 2 (round 4): temporal_alpha = [0.35, 1.65] + d, d in SHIFTS = (0.01, 0.02, 0.03), crossed with\nalpha_peak.height_db = [0, H], H in HEIGHTS = (19, 20.5, 22) (probability 0.7 unchanged). Rules 3-6 as round 3:\nN_SCREEN 300 per family; feasible if every change against pinned look 4 and against the #13 reference is\n<= 0.1 - 0.03 S; smallest worst change against look 4 wins (ties within 0.02 to the smallest move); confirmation\nN_CONFIRM 1000 per family by wp1.p2_gcompose_merge; applied only if the merge gate passes and every change against\nlook 4 is <= 0.1 S; event fits re-checked after applying.\n\n    python -m wp1.p2_background_refit4 [--jobs 20]\n\n--- round 3 rules (unchanged except rule 2) ---\nP2 next-step 16 prerequisite, background refit round 3 (owner 2026-12-02: \"Refit exponent first\"). CALIBRATION\nONLY; not a look.\n\nWhy: the single v5 P2 look scores the ongoing core statistics against p1_reference (P1 look-4 positions; no position\nmore than 0.1 S worse). After #11, #13 and #15 the calibration positions against the pinned look-4 run are +0.12 S\nfor the LEMON and EEGMMIDB aperiodic exponent (simulated exponent 1.114 in every view; real 1.111 / 1.348 / 1.228)\nand +0.10 S for EEGMMIDB alpha_peak_db (sim 6.35 dB, real 7.71). The production version would very likely fail the\nP2 look on those. Round 3 moves the ongoing background (Simulation_Common/background_field.yaml) back inside the\nmargin, the same way round 2 did at the P2 merge.\n\nRules, declared before any round-3 run (written to the output first):\n  1. G-Compose: production (#15 merge: G4 ESI-mode library). Only the ongoing background override changes.\n  2. Candidates: temporal_alpha = current [0.35, 1.65] + d, d in SHIFTS (both ends), crossed with\n     alpha_peak.height_db = [0, H], H in HEIGHTS (probability 0.7 unchanged). From the calibration numbers the\n     exponent window that keeps every dataset within 0.1 - MARGIN S of pinned is about [1.134, 1.187] (sim now\n     1.114); round 2 moved the exponent by ~0.7 x d.\n  3. Screen: N_SCREEN per compose family (7 families, calibration views of gigadb, lemon, eegmmidb). Checks as\n     wp1.p2_gcompose_merge (per dataset for the non-heterogeneous core statistics, pooled for corr_0_40mm).\n     Feasible if every change against the pinned look-4 run is <= 0.1 - MARGIN AND every change against the #13\n     reference run (the production merge gate since 2026-12-02) is <= 0.1 - MARGIN.\n  4. Among feasible candidates, the smallest worst change against pinned look 4 wins (the quantity the P2 look's\n     no-worsening rule uses); ties within TIE go to the smallest move from the current setting (|d| / 0.1 +\n     |H - 16| / 3). If none is feasible, stop and report (no confirmation run).\n  5. Confirmation: N_CONFIRM per family, scored by wp1.p2_gcompose_merge against the #13 reference (the merge\n     gate) with the change against look 4 reported. The refit is applied to background_field.yaml only if the\n     confirmation passes the merge gate AND every change against look 4 is <= 0.1 S.\n  6. Event pools use the same background (wp2.t214_event_gate). After applying, the #14 calibration fits are\n     re-checked in-sample on a fresh calibration pool (wp2.t216_event_recheck); that is reported, not part of this\n     rule.\n\n    python -m wp1.p2_background_refit3 [--jobs 20]\n",
+ "declared_utc": "2026-12-02T14:14:59+00:00",
+ "g_compose": {
+  "timecourse_cache_dir": "generated_simulation_dataset/compose_cache/timecourses",
+  "libraries": {
+   "G2.npz": "dc279f3214a6cd1c23e83cf8b262239bee55ccc5b574c9e07b7e5bc1eaa77da6",
+   "G3.npz": "1ba244cbd10888e6485f455b46356e8c2e93b655534e85d129766a1acee8a56d",
+   "G4.npz": "daddce26df16c6a565ff7611f5f935af5d1fd1d54c7446610af67f86c0a18371"
+  },
+  "library_frequency_balancing": true,
+  "code_and_config_sha256": "0b329822b923c920d9d52b0d585fb9f3c8cb5b359d6cdabfb876bb07fbdda825",
+  "git_head": "b44fbb2476d0096bb4e724d33f8103669b83d9d6",
+  "git_note": "G-Compose and WP0/WP1 code are uncommitted; the digest identifies the version",
+  "p1_pinned": false,
+  "p2_merged": false,
+  "p2_t215": true
+ },
+ "start": {
+  "temporal_alpha": [
+   0.35,
+   1.65
+  ],
+  "alpha_peak": {
+   "probability": 0.7,
+   "height_db": [
+    0.0,
+    16.0
+   ]
+  },
+  "_background_to_local_db": [
+   3.0,
+   15.0
+  ]
+ },
+ "shifts": [
+  0.01,
+  0.02,
+  0.03
+ ],
+ "heights": [
+  19.0,
+  20.5,
+  22.0
+ ],
+ "n_screen": 300,
+ "margin": 0.03,
+ "results": [
+  {
+   "tag": "p2_refit4/c0",
+   "shift": 0.01,
+   "height": 19.0,
+   "feasible": true,
+   "worst_vs_look4": 0.05490277834389068,
+   "changes_vs_look4": {
+    "gigadb/aperiodic_exponent": -0.031987970746055874,
+    "gigadb/alpha_peak_db": -0.02224745556425231,
+    "gigadb/eig_2to5_share": -0.021167771468977914,
+    "lemon/aperiodic_exponent": 0.015623692501874176,
+    "lemon/alpha_peak_db": 0.042745126767004454,
+    "lemon/eig_2to5_share": -0.011022671763274317,
+    "eegmmidb/aperiodic_exponent": 0.003086877130494464,
+    "eegmmidb/alpha_peak_db": 0.05490277834389068,
+    "eegmmidb/eig_2to5_share": 0.012448684941977317,
+    "pooled/corr_0_40mm": -0.008669959415922968
+   },
+   "changes_vs_reference": {
+    "gigadb/aperiodic_exponent": 0.06545613687482327,
+    "gigadb/alpha_peak_db": 0.02109829423862139,
+    "gigadb/eig_2to5_share": -0.0233873246321597,
+    "lemon/aperiodic_exponent": -0.08138174954105404,
+    "lemon/alpha_peak_db": -0.016064623487268226,
+    "lemon/eig_2to5_share": 0.018598845239480466,
+    "eegmmidb/aperiodic_exponent": -0.09519350401008161,
+    "eegmmidb/alpha_peak_db": -0.008824134316627874,
+    "eegmmidb/eig_2to5_share": 0.0027007707147483906,
+    "pooled/corr_0_40mm": -0.005620962202269042
+   },
+   "exponent": {
+    "gigadb": 1.146955751003995,
+    "lemon": 1.1545848892011144,
+    "eegmmidb": 1.1575712774237183
+   },
+   "alpha_peak_db": {
+    "gigadb": 6.796207592288171,
+    "lemon": 6.7720012179748235,
+    "eegmmidb": 6.683358969792969
+   },
+   "errors": 8
+  },
+  {
+   "tag": "p2_refit4/c1",
+   "shift": 0.01,
+   "height": 20.5,
+   "feasible": false,
+   "worst_vs_look4": 0.031305706762546376,
+   "changes_vs_look4": {
+    "gigadb/aperiodic_exponent": -0.011096588178080083,
+    "gigadb/alpha_peak_db": 0.0036357359946077583,
+    "gigadb/eig_2to5_share": -0.01674476357542748,
+    "lemon/aperiodic_exponent": 0.004779928067916828,
+    "lemon/alpha_peak_db": 0.015007821135003319,
+    "lemon/eig_2to5_share": -0.0038581986880174557,
+    "eegmmidb/aperiodic_exponent": -0.026202797528781074,
+    "eegmmidb/alpha_peak_db": 0.031305706762546376,
+    "eegmmidb/eig_2to5_share": 0.00574178906454581,
+    "pooled/corr_0_40mm": -0.002796405831908322
+   },
+   "changes_vs_reference": {
+    "gigadb/aperiodic_exponent": 0.08634751944279906,
+    "gigadb/alpha_peak_db": 0.04698148579748146,
+    "gigadb/eig_2to5_share": -0.018964316738609266,
+    "lemon/aperiodic_exponent": -0.09222551397501139,
+    "lemon/alpha_peak_db": -0.04380192911926936,
+    "lemon/eig_2to5_share": 0.025763318314737327,
+    "eegmmidb/aperiodic_exponent": -0.12448317866935715,
+    "eegmmidb/alpha_peak_db": -0.03242120589797218,
+    "eegmmidb/eig_2to5_share": -0.004006125162683116,
+    "pooled/corr_0_40mm": 0.0002525913817456038
+   },
+   "exponent": {
+    "gigadb": 1.1551308522304962,
+    "lemon": 1.1588282116157747,
+    "eegmmidb": 1.169032752242427
+   },
+   "alpha_peak_db": {
+    "gigadb": 6.986243171540772,
+    "lemon": 6.97564978776951,
+    "eegmmidb": 6.856609751344706
+   },
+   "errors": 0
+  },
+  {
+   "tag": "p2_refit4/c2",
+   "shift": 0.01,
+   "height": 22.0,
+   "feasible": false,
+   "worst_vs_look4": 0.02882375137057913,
+   "changes_vs_look4": {
+    "gigadb/aperiodic_exponent": 0.006431732704931359,
+    "gigadb/alpha_peak_db": 0.02882375137057913,
+    "gigadb/eig_2to5_share": -0.031208686318751733,
+    "lemon/aperiodic_exponent": -0.024165036008520158,
+    "lemon/alpha_peak_db": -0.034077764735219035,
+    "lemon/eig_2to5_share": 0.0035279471024795284,
+    "eegmmidb/aperiodic_exponent": -0.036682814182431134,
+    "eegmmidb/alpha_peak_db": -0.0032529958088868827,
+    "eegmmidb/eig_2to5_share": 0.00654593102868728,
+    "pooled/corr_0_40mm": -0.0021823377614006434
+   },
+   "changes_vs_reference": {
+    "gigadb/aperiodic_exponent": 0.1038758403258105,
+    "gigadb/alpha_peak_db": 0.07216950117345283,
+    "gigadb/eig_2to5_share": -0.03342823948193352,
+    "lemon/aperiodic_exponent": -0.12117047805144837,
+    "lemon/alpha_peak_db": -0.09288751498949172,
+    "lemon/eig_2to5_share": 0.03314946410523431,
+    "eegmmidb/aperiodic_exponent": -0.1349631953230072,
+    "eegmmidb/alpha_peak_db": -0.06697990846940544,
+    "eegmmidb/eig_2to5_share": -0.003201983198541647,
+    "pooled/corr_0_40mm": 0.0008666594522532822
+   },
+   "exponent": {
+    "gigadb": 1.1619899386065635,
+    "lemon": 1.1701547961801222,
+    "eegmmidb": 1.1731337348710416
+   },
+   "alpha_peak_db": {
+    "gigadb": 7.171174735382543,
+    "lemon": 7.33603840996042,
+    "eegmmidb": 7.110341330251658
+   },
+   "errors": 0
+  },
+  {
+   "tag": "p2_refit4/c3",
+   "shift": 0.02,
+   "height": 19.0,
+   "feasible": false,
+   "worst_vs_look4": 0.0583539617605395,
+   "changes_vs_look4": {
+    "gigadb/aperiodic_exponent": -0.014698449958238421,
+    "gigadb/alpha_peak_db": -0.03218444782577945,
+    "gigadb/eig_2to5_share": -0.012551013617253803,
+    "lemon/aperiodic_exponent": 0.005687543326915234,
+    "lemon/alpha_peak_db": 0.04683790646638622,
+    "lemon/eig_2to5_share": -0.01648634213858849,
+    "eegmmidb/aperiodic_exponent": -0.013314057978867755,
+    "eegmmidb/alpha_peak_db": 0.0583539617605395,
+    "eegmmidb/eig_2to5_share": 0.012377862353537883,
+    "pooled/corr_0_40mm": -0.00653564515695082
+   },
+   "changes_vs_reference": {
+    "gigadb/aperiodic_exponent": 0.08274565766264072,
+    "gigadb/alpha_peak_db": 0.011161301977094251,
+    "gigadb/eig_2to5_share": -0.01477056678043559,
+    "lemon/aperiodic_exponent": -0.09131789871601298,
+    "lemon/alpha_peak_db": -0.01197184378788646,
+    "lemon/eig_2to5_share": 0.013135174864166294,
+    "eegmmidb/aperiodic_exponent": -0.11159443911944383,
+    "eegmmidb/alpha_peak_db": -0.005372950899979051,
+    "eegmmidb/eig_2to5_share": 0.0026299481263089564,
+    "pooled/corr_0_40mm": -0.0034866479432968944
+   },
+   "exponent": {
+    "gigadb": 1.1537213914367526,
+    "lemon": 1.1584730485913608,
+    "eegmmidb": 1.1639892013831332
+   },
+   "alpha_peak_db": {
+    "gigadb": 6.723249739461034,
+    "lemon": 6.7419518417548705,
+    "eegmmidb": 6.658020222900091
+   },
+   "errors": 0
+  },
+  {
+   "tag": "p2_refit4/c4",
+   "shift": 0.02,
+   "height": 20.5,
+   "feasible": false,
+   "worst_vs_look4": 0.03175431203539064,
+   "changes_vs_look4": {
+    "gigadb/aperiodic_exponent": 0.006111950785795711,
+    "gigadb/alpha_peak_db": 0.003970530633425534,
+    "gigadb/eig_2to5_share": -0.011219610795388524,
+    "lemon/aperiodic_exponent": -0.014691209423644103,
+    "lemon/alpha_peak_db": 0.013024981728928242,
+    "lemon/eig_2to5_share": -0.005777087871053799,
+    "eegmmidb/aperiodic_exponent": -0.04792304697198052,
+    "eegmmidb/alpha_peak_db": 0.03175431203539064,
+    "eegmmidb/eig_2to5_share": 0.005020450543059329,
+    "pooled/corr_0_40mm": -0.004142512116365182
+   },
+   "changes_vs_reference": {
+    "gigadb/aperiodic_exponent": 0.10355605840667485,
+    "gigadb/alpha_peak_db": 0.047316280436299235,
+    "gigadb/eig_2to5_share": -0.01343916395857031,
+    "lemon/aperiodic_exponent": -0.11169665146657232,
+    "lemon/alpha_peak_db": -0.04578476852534444,
+    "lemon/eig_2to5_share": 0.023844429131700984,
+    "eegmmidb/aperiodic_exponent": -0.1462034281125566,
+    "eegmmidb/alpha_peak_db": -0.03197260062512791,
+    "eegmmidb/eig_2to5_share": -0.004727463684169597,
+    "pooled/corr_0_40mm": -0.0010935149027112567
+   },
+   "exponent": {
+    "gigadb": 1.161864803300136,
+    "lemon": 1.1664475503297493,
+    "eegmmidb": 1.177532201107779
+   },
+   "alpha_peak_db": {
+    "gigadb": 6.988701249130381,
+    "lemon": 6.990207885608467,
+    "eegmmidb": 6.853316070861491
+   },
+   "errors": 0
+  },
+  {
+   "tag": "p2_refit4/c5",
+   "shift": 0.02,
+   "height": 22.0,
+   "feasible": false,
+   "worst_vs_look4": 0.03146244583610344,
+   "changes_vs_look4": {
+    "gigadb/aperiodic_exponent": 0.022583842487369582,
+    "gigadb/alpha_peak_db": 0.03146244583610344,
+    "gigadb/eig_2to5_share": -0.025812714941216397,
+    "lemon/aperiodic_exponent": -0.047200754521060206,
+    "lemon/alpha_peak_db": -0.035013919473213195,
+    "lemon/eig_2to5_share": 0.0021741134044914456,
+    "eegmmidb/aperiodic_exponent": -0.056673996018212006,
+    "eegmmidb/alpha_peak_db": -0.0025586586403699985,
+    "eegmmidb/eig_2to5_share": 0.0107940004249652,
+    "pooled/corr_0_40mm": -0.002840502783635679
+   },
+   "changes_vs_reference": {
+    "gigadb/aperiodic_exponent": 0.12002795010824872,
+    "gigadb/alpha_peak_db": 0.07480819563897714,
+    "gigadb/eig_2to5_share": -0.028032268104398184,
+    "lemon/aperiodic_exponent": -0.14420619656398842,
+    "lemon/alpha_peak_db": -0.09382366972748588,
+    "lemon/eig_2to5_share": 0.03179563040724623,
+    "eegmmidb/aperiodic_exponent": -0.15495437715878807,
+    "eegmmidb/alpha_peak_db": -0.06628557130088855,
+    "eegmmidb/eig_2to5_share": 0.0010460861977362734,
+    "pooled/corr_0_40mm": 0.00020849443001824675
+   },
+   "exponent": {
+    "gigadb": 1.1683104936039816,
+    "lemon": 1.1791690071856626,
+    "eegmmidb": 1.1809565744850852
+   },
+   "alpha_peak_db": {
+    "gigadb": 7.190548151141037,
+    "lemon": 7.342911700972474,
+    "eegmmidb": 7.105243474922818
+   },
+   "errors": 0
+  },
+  {
+   "tag": "p2_refit4/c6",
+   "shift": 0.03,
+   "height": 19.0,
+   "feasible": false,
+   "worst_vs_look4": 0.05785835190111982,
+   "changes_vs_look4": {
+    "gigadb/aperiodic_exponent": 0.006056205986672336,
+    "gigadb/alpha_peak_db": -0.029278276260738895,
+    "gigadb/eig_2to5_share": -0.013637942834862693,
+    "lemon/aperiodic_exponent": -0.011070276384067379,
+    "lemon/alpha_peak_db": 0.045044887810546136,
+    "lemon/eig_2to5_share": -0.018995412828300695,
+    "eegmmidb/aperiodic_exponent": -0.03290012732708855,
+    "eegmmidb/alpha_peak_db": 0.05785835190111982,
+    "eegmmidb/eig_2to5_share": 0.013351166663307601,
+    "pooled/corr_0_40mm": -0.008499963157397428
+   },
+   "changes_vs_reference": {
+    "gigadb/aperiodic_exponent": 0.10350031360755148,
+    "gigadb/alpha_peak_db": 0.014067473542134806,
+    "gigadb/eig_2to5_share": -0.01585749599804448,
+    "lemon/aperiodic_exponent": -0.10807571842699559,
+    "lemon/alpha_peak_db": -0.013764862443726544,
+    "lemon/eig_2to5_share": 0.010626104174454087,
+    "eegmmidb/aperiodic_exponent": -0.13118050846766463,
+    "eegmmidb/alpha_peak_db": -0.005868560759398733,
+    "eegmmidb/eig_2to5_share": 0.0036032524360786744,
+    "pooled/corr_0_40mm": -0.005450965943743502
+   },
+   "exponent": {
+    "gigadb": 1.161842989551132,
+    "lemon": 1.1650306266753858,
+    "eegmmidb": 1.1716535146007956
+   },
+   "alpha_peak_db": {
+    "gigadb": 6.74458698434886,
+    "lemon": 6.7551162669417115,
+    "eegmmidb": 6.661659013213254
+   },
+   "errors": 0
+  },
+  {
+   "tag": "p2_refit4/c7",
+   "shift": 0.03,
+   "height": 20.5,
+   "feasible": false,
+   "worst_vs_look4": 0.03282884510128363,
+   "changes_vs_look4": {
+    "gigadb/aperiodic_exponent": 0.02350309951638438,
+    "gigadb/alpha_peak_db": 0.004849308624944676,
+    "gigadb/eig_2to5_share": -0.007915993287832712,
+    "lemon/aperiodic_exponent": -0.032657870060550875,
+    "lemon/alpha_peak_db": 0.011085118086575668,
+    "lemon/eig_2to5_share": -0.00776631059292654,
+    "eegmmidb/aperiodic_exponent": -0.0635316319454738,
+    "eegmmidb/alpha_peak_db": 0.03282884510128363,
+    "eegmmidb/eig_2to5_share": 0.005233081997695288,
+    "pooled/corr_0_40mm": -0.007439736266557362
+   },
+   "changes_vs_reference": {
+    "gigadb/aperiodic_exponent": 0.12094720713726352,
+    "gigadb/alpha_peak_db": 0.04819505842781838,
+    "gigadb/eig_2to5_share": -0.010135546451014499,
+    "lemon/aperiodic_exponent": -0.1296633121034791,
+    "lemon/alpha_peak_db": -0.04772463216769701,
+    "lemon/eig_2to5_share": 0.021855206409828243,
+    "eegmmidb/aperiodic_exponent": -0.16181201308604987,
+    "eegmmidb/alpha_peak_db": -0.030898067559234924,
+    "eegmmidb/eig_2to5_share": -0.0045148322295336385,
+    "pooled/corr_0_40mm": -0.004390739052903436
+   },
+   "exponent": {
+    "gigadb": 1.1686702122219772,
+    "lemon": 1.1734781654137916,
+    "eegmmidb": 1.1836400669584743
+   },
+   "alpha_peak_db": {
+    "gigadb": 6.995153277438908,
+    "lemon": 7.004450453419597,
+    "eegmmidb": 6.845426799820913
+   },
+   "errors": 0
+  }
+ ],
+ "stopped": "2026-12-02: the screening process ran on after the session that launched it ended (its harness record says stopped) and wrote 8 of 9 candidates (last at 23:36), then ended before the 9th (d 0.03 / H 22) and before the winner step. The 9th is infeasible by dominance: the binding check gigadb/aperiodic_exponent against the #13 reference rose with d and with H in every screened pair, and d 0.03 / H 20.5 is already infeasible. The rule-4 selection was applied to the 8 screened candidates by hand: the only feasible one wins. Candidates 6-8 were screened while the confirmation parts ran (memory shared; their errors are recorded).",
+ "winner": {
+  "shift": 0.01,
+  "height": 19.0,
+  "tag": "p2_refit4/c0",
+  "temporal_alpha": [
+   0.36,
+   1.66
+  ],
+  "alpha_peak": {
+   "probability": 0.7,
+   "height_db": [
+    0.0,
+    19.0
+   ]
+  },
+  "selected": "by hand (rule 4 on the 8 screened candidates; only feasible one)"
+ },
+ "confirmation_run": {
+  "name": "p2_refit4_confirm",
+  "errors": 0,
+  "jobs": 16,
+  "resumable_parts": true
+ },
+ "confirmation": {
+  "merge_gate_passed": true,
+  "worst_vs_look4": 0.05327894591053478,
+  "worst_vs_reference": 0.048831489772244,
+  "apply": true
+ }
+}

@@ -7,6 +7,18 @@ amplitudes or an arbitrary absolute tolerance. Full covariance audit is opt-in.
 from collections.abc import Mapping, MutableMapping
 import numpy as np
 
+# GFP values this close below the active-window quantile (relative to max GFP) count as ties.
+# Exact ties (spikes on a flat baseline, phase-locked oscillations) would otherwise be decided by
+# float64 BLAS summation order at generation and by float32 export rounding in QC.
+ACTIVE_WINDOW_TIE_RTOL = 1e-6
+
+
+def active_window_mask(gfp, clip_quantile):
+    """GFP >= quantile(clip_quantile), ties included, robust to float32 export rounding."""
+    gfp = np.asarray(gfp, dtype=float)
+    threshold = float(np.quantile(gfp, np.clip(clip_quantile, .5, .999)))
+    return gfp >= threshold - ACTIVE_WINDOW_TIE_RTOL*float(gfp.max(initial=0.))
+
 
 def _row_error(total, first, second=None):
     """Peak relative closure error per row, bounded working memory."""
@@ -186,6 +198,9 @@ def assess_sample(sample, *, cortex_mask=None, supports=None, full_covariance=Fa
         for name in ('sensor','clean_sensor','sensor_noise','baseline_sensor'):
             value=np.asarray(arrays[name],dtype=float)
             denominator=np.sum(np.abs(value),axis=0)
+            # An uncentered evoked signal decays to subnormal values far from its peak; judge those
+            # samples against a floor of 1e-6 of the largest sample instead of their own tiny sum.
+            denominator=np.maximum(denominator,1e-6*denominator.max(initial=0))
             ratio=np.divide(np.abs(np.sum(value,axis=0)),denominator,out=np.zeros_like(denominator),where=denominator>0)
             error=float(ratio.max(initial=0))
             metrics[name+'_car_relative_error']=error
@@ -268,8 +283,10 @@ def assess_sample(sample, *, cortex_mask=None, supports=None, full_covariance=Fa
                   and abs(source_requested-recorded)<=.002),'Recorded source SNR and requested source SNR disagree')
     elif source_requested is None:
         skip('selected_source_snr','No source-domain SNR requested')
-    elif source_metric=='area_weighted':
+    elif source_metric in ('area_weighted','local_active','summed_active'):
         skip('selected_source_snr','Area-weighted source SNR requires vertex-area resources; not available in the sample contract')
+    elif meta.get('source_global_background_metadata'):
+        skip('selected_source_snr','Exported background includes the smooth global field; SNR is recorded against the calibrated part')
     elif source_metric!='vertex_mean':
         check('selected_source_snr',False,f'Unknown source SNR metric {source_metric!r}')
     else:
@@ -298,12 +315,14 @@ def assess_sample(sample, *, cortex_mask=None, supports=None, full_covariance=Fa
         skip('selected_sensor_snr','Mixed sensor units have no raw pooled-power SNR')
     else:
         clean=arrays['clean_sensor'].astype(float); noise=arrays['sensor_noise'].astype(float)
+        if meta.get('sensor_snr_reference')=='foreground' and 'background_sensor' in arrays:
+            clean=clean-arrays['background_sensor'].astype(float)  # true activity only
         clip=float(config.get('sensor_snr_clip_quantile',.95))
         if mode=='global_rms': signal_power=float(np.mean(clean**2))
         elif mode=='robust_global_rms':
             limit=np.quantile(np.abs(clean),np.clip(clip,.5,.999)); signal_power=float(np.mean(np.clip(clean,-limit,limit)**2))
         elif mode=='active_rms':
-            gfp=np.sqrt(np.mean(clean**2,axis=0)); active=gfp>=np.quantile(gfp,np.clip(clip,.5,.999))
+            active=active_window_mask(np.sqrt(np.mean(clean**2,axis=0)),clip)
             signal_power=float(np.mean(clean[:,active]**2))
         else:
             signal_power=None; check('selected_sensor_snr',False,f'Unknown selected sensor SNR mode {mode!r}')

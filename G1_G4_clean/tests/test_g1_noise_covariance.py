@@ -50,15 +50,15 @@ class G1NoiseCovarianceTests(unittest.TestCase):
         def capture(source, *args, **kwargs):
             captured['foreground'] = source.copy()
             result = make_background(source, *args, **kwargs)
-            mixed = source + result[:, kwargs.get('baseline_samples', 0):].astype(np.float32)
-            mixed -= mixed.mean(axis=1, keepdims=True)
+            event = result[:, kwargs.get('baseline_samples', 0):]
+            # The foreground is not demeaned; the background event segment is.
+            mixed = source + (event - event.mean(axis=1, keepdims=True)).astype(np.float32)
             captured['source_scale'] = max(float(np.max(np.abs(mixed))), 1e-12)
             return result
 
         with patch.object(self.sim, '_make_source_background', side_effect=capture):
             _, _, noise, source, metadata = self.sim.generate_sensor(config, compute_diagnostics=False)
         foreground = captured['foreground']
-        foreground -= foreground.mean(axis=1, keepdims=True)
         foreground /= captured['source_scale']
         background_sensor = self.sim.leadfield @ (source.astype(float) - foreground.astype(float))
         background_sensor -= background_sensor.mean(axis=1, keepdims=True)
@@ -133,9 +133,9 @@ class G1NoiseCovarianceTests(unittest.TestCase):
         def capture(source, *args, **kwargs):
             result = make_background(source, *args, **kwargs)
             count = kwargs['baseline_samples']
-            mixed = source + result[:, count:].astype(np.float32)
-            mixed -= mixed.mean(axis=1, keepdims=True)
-            captured['baseline'] = result[:, :count].astype(np.float32)
+            centered = lambda part: part - part.mean(axis=1, keepdims=True)
+            mixed = source + centered(result[:, count:]).astype(np.float32)
+            captured['baseline'] = centered(result[:, :count]).astype(np.float32)
             captured['baseline'] /= max(float(np.max(np.abs(mixed))), 1e-12)
             return result
 

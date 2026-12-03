@@ -1,0 +1,2190 @@
+{
+ "schema": "split-manifest-v1",
+ "created_utc": "2026-11-24T10:14:46+00:00",
+ "seed": 20261124,
+ "fractions": {
+  "calibration": 0.5,
+  "validation": 0.25,
+  "test": 0.25
+ },
+ "rule": "ancestors are split first; windows, trials, donors and combinations inherit the ancestor split",
+ "real": {
+  "gigadb": {
+   "subjects": {
+    "sub-01": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-02": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-03": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-04": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-05": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-06": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-07": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-08": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-09": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-10": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-11": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-12": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-13": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-14": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-15": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-16": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-17": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-18": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-19": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-20": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-21": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-22": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-23": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-24": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-25": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-26": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-27": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-28": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-29": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-30": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-31": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-32": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-33": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-34": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-35": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-36": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-37": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-38": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-39": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-40": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-41": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-42": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-43": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-44": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-45": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-46": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-47": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-48": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-49": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-50": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-51": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-52": {
+     "split": "test",
+     "status": "selected"
+    }
+   },
+   "counts": {
+    "calibration": {
+     "all": 26,
+     "selected": 22
+    },
+    "validation": {
+     "all": 13,
+     "selected": 11
+    },
+    "test": {
+     "all": 13,
+     "selected": 11
+    }
+   },
+   "test_list_sha256": "d72e6dc01652f548d9fcacec226e9fe9b05290bb6ff9d73bcee70fffadfff5f4",
+   "selection_json_sha256": "9265f15c92ecc7ada266eea584a6cd0311bbdd289c78bdf0aa238ceb5c25bcac",
+   "touched_in_preprocessing": {}
+  },
+  "lemon": {
+   "subjects": {
+    "sub-032301": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032302": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032303": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032304": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032305": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032306": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032307": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032308": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032309": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032310": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032311": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032312": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032313": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032314": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032315": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032316": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032317": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032318": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032319": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032320": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032321": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032322": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032323": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032324": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032325": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032326": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032327": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032328": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032329": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032330": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032331": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032332": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032333": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032334": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032336": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032337": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032338": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032339": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032340": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032341": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032342": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032343": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032344": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032345": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032346": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032347": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032348": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032349": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032350": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032351": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032352": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032353": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032354": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032355": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032356": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032357": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032358": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032359": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032360": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032361": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032362": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032363": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032364": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032365": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032366": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032367": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032368": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032369": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032370": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032371": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032372": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032373": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032374": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032375": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032376": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032377": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032378": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032379": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032380": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032381": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032382": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032383": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032385": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032386": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032387": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032388": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032389": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032390": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032391": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032392": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032393": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032394": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032395": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032396": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032397": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032398": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032399": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032400": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032401": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032402": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032403": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032405": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032406": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032407": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032408": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032409": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032410": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032411": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032412": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032413": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032414": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032415": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032416": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032417": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032418": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032419": {
+     "split": "validation",
+     "status": "unusable"
+    },
+    "sub-032420": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032421": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032422": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032423": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032424": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032425": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032426": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032427": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032428": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032429": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032430": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032431": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032432": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032434": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032435": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032436": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032438": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032439": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032440": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032441": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032442": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032444": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032446": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032447": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032448": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032449": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032450": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032451": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032452": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032453": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032454": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032455": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032456": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032457": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032458": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032459": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032460": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032462": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032463": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032464": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032465": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032466": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032467": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032468": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032469": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032470": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032471": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032472": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032473": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032474": {
+     "split": "calibration",
+     "status": "unusable"
+    },
+    "sub-032475": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032476": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032477": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032478": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032479": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032480": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032481": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032482": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032483": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032484": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032485": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032486": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032487": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032489": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032490": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-032491": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032492": {
+     "split": "calibration",
+     "status": "unusable"
+    },
+    "sub-032493": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032494": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032495": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032496": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032497": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032498": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032499": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032501": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032502": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032503": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032504": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032505": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032506": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032507": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-032508": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032509": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032510": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032511": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032512": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032513": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032514": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032515": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032516": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032517": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032518": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032521": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032522": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-032523": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032524": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032525": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-032526": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-032528": {
+     "split": "calibration",
+     "status": "selected"
+    }
+   },
+   "counts": {
+    "calibration": {
+     "all": 108,
+     "selected": 80
+    },
+    "validation": {
+     "all": 54,
+     "selected": 40
+    },
+    "test": {
+     "all": 53,
+     "selected": 40
+    }
+   },
+   "test_list_sha256": "19699d8fe686a2eeb18a673acbb41a9ae708253000c4e999b881d93dd6c10d7f",
+   "selection_json_sha256": "945d0555b98b1eeb235fb4db5297fbbe50d8d54be09e32082def16392da99723",
+   "touched_in_preprocessing": {
+    "sub-032301": "calibration",
+    "sub-032385": "validation",
+    "sub-032419": "validation",
+    "sub-032492": "calibration",
+    "sub-032474": "calibration",
+    "sub-032371": "validation",
+    "sub-032427": "test",
+    "sub-032449": "calibration"
+   }
+  },
+  "eegmmidb": {
+   "subjects": {
+    "sub-001": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-002": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-003": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-004": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-005": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-006": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-007": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-008": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-009": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-010": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-011": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-012": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-013": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-014": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-015": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-016": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-017": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-018": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-019": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-020": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-021": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-022": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-023": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-024": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-025": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-026": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-027": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-028": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-029": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-030": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-031": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-032": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-033": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-034": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-035": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-036": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-037": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-038": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-039": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-040": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-041": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-042": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-043": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-044": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-045": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-046": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-047": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-048": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-049": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-050": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-051": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-052": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-053": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-054": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-055": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-056": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-057": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-058": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-059": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-060": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-061": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-062": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-063": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-064": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-065": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-066": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-067": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-068": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-069": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-070": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-071": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-072": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-073": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-074": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-075": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-076": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-077": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-078": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-079": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-080": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-081": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-082": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-083": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-084": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-085": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-086": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-087": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-088": {
+     "split": "test",
+     "status": "excluded_a_priori"
+    },
+    "sub-089": {
+     "split": "validation",
+     "status": "excluded_a_priori"
+    },
+    "sub-090": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-091": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-092": {
+     "split": "calibration",
+     "status": "excluded_a_priori"
+    },
+    "sub-093": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-094": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-095": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-096": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-097": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-098": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-099": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-100": {
+     "split": "calibration",
+     "status": "excluded_a_priori"
+    },
+    "sub-101": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-102": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-103": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-104": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-105": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-106": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-107": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-108": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-109": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    }
+   },
+   "counts": {
+    "calibration": {
+     "all": 55,
+     "selected": 35
+    },
+    "validation": {
+     "all": 27,
+     "selected": 18
+    },
+    "test": {
+     "all": 27,
+     "selected": 17
+    }
+   },
+   "test_list_sha256": "2d0c60cdb9dbf7b18b7f0dd287fc713ec073724816d78274bae1b3e03c1bae2b",
+   "selection_json_sha256": "5ed1b7c77e1d0cc22d2d627491746b490125d5087e47d8041cbbda55ee545f94",
+   "touched_in_preprocessing": {
+    "sub-001": "test",
+    "sub-002": "calibration",
+    "sub-022": "test",
+    "sub-077": "calibration"
+   }
+  },
+  "ssvep": {
+   "subjects": {
+    "sub-01": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-02": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-03": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-04": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-05": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-06": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-07": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-08": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-09": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-10": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-11": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-12": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-13": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-14": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-15": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-16": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-17": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-18": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-19": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-20": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-21": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-22": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-23": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-24": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-25": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-26": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-27": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-28": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-29": {
+     "split": "validation",
+     "status": "excluded_qc"
+    },
+    "sub-30": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-31": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-32": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-33": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-34": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-35": {
+     "split": "calibration",
+     "status": "selected"
+    }
+   },
+   "counts": {
+    "calibration": {
+     "all": 18,
+     "selected": 14
+    },
+    "validation": {
+     "all": 9,
+     "selected": 7
+    },
+    "test": {
+     "all": 8,
+     "selected": 6
+    }
+   },
+   "test_list_sha256": "02167d8a32bda09149ecebc61a589afd5736dd67026ecb59807989e721eb6803",
+   "selection_json_sha256": "fadeb4f5fb15bdd58f7896f6b4754f046ab84a40ebe5e166b49d1aa96a56da41",
+   "touched_in_preprocessing": {
+    "sub-01": "calibration",
+    "sub-06": "test",
+    "sub-09": "validation",
+    "sub-11": "calibration",
+    "sub-17": "calibration",
+    "sub-19": "validation",
+    "sub-25": "test"
+   }
+  },
+  "ds000117": {
+   "subjects": {
+    "sub-01": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-02": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-03": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-04": {
+     "split": "calibration",
+     "status": "excluded_qc"
+    },
+    "sub-05": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-06": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-07": {
+     "split": "test",
+     "status": "excluded_qc"
+    },
+    "sub-08": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-09": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-10": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-11": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-12": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-13": {
+     "split": "test",
+     "status": "selected"
+    },
+    "sub-14": {
+     "split": "calibration",
+     "status": "selected"
+    },
+    "sub-15": {
+     "split": "validation",
+     "status": "selected"
+    },
+    "sub-16": {
+     "split": "validation",
+     "status": "selected"
+    }
+   },
+   "counts": {
+    "calibration": {
+     "all": 8,
+     "selected": 7
+    },
+    "validation": {
+     "all": 4,
+     "selected": 4
+    },
+    "test": {
+     "all": 4,
+     "selected": 3
+    }
+   },
+   "test_list_sha256": "1057eda3ddbd9657a7909798e7b81864d4cb1aea1acb55427a92ee480f72ea7d",
+   "selection_json_sha256": "d42849cab04a974814195bf98eb2fa98024097ec19559d8a7642c1a0a2cfad5c",
+   "touched_in_preprocessing": {
+    "sub-01": "calibration",
+    "sub-02": "calibration",
+    "sub-07": "test",
+    "sub-16": "validation"
+   }
+  }
+ },
+ "localize_mi": {
+  "split": "test",
+  "note": "P4 benchmark only"
+ },
+ "synthetic": {
+  "compose_timecourses/G2": {
+   "kind": "spike_segment",
+   "n": 256,
+   "counts": {
+    "calibration": 128,
+    "validation": 67,
+    "test": 60
+   },
+   "ancestors": {
+    "G2:nmm_700.zip:a741/nmm_49.mat": "calibration",
+    "G2:nmm_400.zip:a459/nmm_14.mat": "test",
+    "G2:nmm_400.zip:a412/nmm_41.mat": "validation",
+    "G2:nmm_0.zip:a78/nmm_37.mat": "calibration",
+    "G2:nmm_700.zip:a743/nmm_45.mat": "calibration",
+    "G2:nmm_400.zip:a461/nmm_14.mat": "validation",
+    "G2:nmm_100.zip:a146/nmm_90.mat": "calibration",
+    "G2:nmm_500.zip:a518/nmm_16.mat": "calibration",
+    "G2:nmm_300.zip:a330/nmm_111.mat": "calibration",
+    "G2:nmm_600.zip:a682/nmm_4.mat": "validation",
+    "G2:NMM_900.zip:a938/nmm_1.mat": "validation",
+    "G2:nmm_100.zip:a188/nmm_20.mat": "validation",
+    "G2:nmm_700.zip:a746/nmm_66.mat": "validation",
+    "G2:nmm_700.zip:a751/nmm_25.mat": "validation",
+    "G2:nmm_700.zip:a766/nmm_49.mat": "calibration",
+    "G2:nmm_100.zip:a153/nmm_17.mat": "test",
+    "G2:nmm_300.zip:a313/nmm_77.mat": "test",
+    "G2:NMM_900.zip:a951/nmm_61.mat": "calibration",
+    "G2:NMM_900.zip:a918/nmm_3.mat": "calibration",
+    "G2:nmm_300.zip:a399/nmm_1.mat": "calibration",
+    "G2:nmm_800.zip:a814/nmm_61.mat": "validation",
+    "G2:nmm_200.zip:a255/nmm_93.mat": "calibration",
+    "G2:nmm_100.zip:a180/nmm_66.mat": "validation",
+    "G2:nmm_0.zip:a92/nmm_74.mat": "calibration",
+    "G2:nmm_400.zip:a421/nmm_6.mat": "test",
+    "G2:nmm_0.zip:a69/nmm_3.mat": "validation",
+    "G2:nmm_500.zip:a569/nmm_6.mat": "validation",
+    "G2:nmm_200.zip:a207/nmm_63.mat": "calibration",
+    "G2:nmm_200.zip:a212/nmm_25.mat": "test",
+    "G2:nmm_0.zip:a1/nmm_50.mat": "calibration",
+    "G2:nmm_0.zip:a29/nmm_60.mat": "calibration",
+    "G2:nmm_100.zip:a117/nmm_16.mat": "validation",
+    "G2:nmm_200.zip:a296/nmm_55.mat": "test",
+    "G2:nmm_700.zip:a787/nmm_35.mat": "calibration",
+    "G2:nmm_200.zip:a235/nmm_8.mat": "calibration",
+    "G2:nmm_400.zip:a474/nmm_133.mat": "validation",
+    "G2:nmm_400.zip:a465/nmm_13.mat": "validation",
+    "G2:nmm_500.zip:a539/nmm_33.mat": "calibration",
+    "G2:nmm_800.zip:a851/nmm_5.mat": "validation",
+    "G2:nmm_800.zip:a813/nmm_19.mat": "calibration",
+    "G2:nmm_300.zip:a366/nmm_55.mat": "calibration",
+    "G2:nmm_100.zip:a119/nmm_93.mat": "calibration",
+    "G2:nmm_100.zip:a150/nmm_90.mat": "calibration",
+    "G2:nmm_100.zip:a125/nmm_17.mat": "test",
+    "G2:nmm_300.zip:a319/nmm_124.mat": "test",
+    "G2:nmm_100.zip:a107/nmm_13.mat": "test",
+    "G2:nmm_400.zip:a400/nmm_10.mat": "validation",
+    "G2:nmm_100.zip:a106/nmm_24.mat": "test",
+    "G2:nmm_800.zip:a813/nmm_76.mat": "validation",
+    "G2:nmm_400.zip:a432/nmm_28.mat": "test",
+    "G2:nmm_100.zip:a146/nmm_58.mat": "calibration",
+    "G2:nmm_400.zip:a410/nmm_9.mat": "validation",
+    "G2:nmm_600.zip:a646/nmm_6.mat": "validation",
+    "G2:nmm_600.zip:a650/nmm_76.mat": "calibration",
+    "G2:nmm_500.zip:a558/nmm_2.mat": "test",
+    "G2:nmm_700.zip:a744/nmm_92.mat": "validation",
+    "G2:nmm_0.zip:a2/nmm_16.mat": "calibration",
+    "G2:nmm_500.zip:a510/nmm_21.mat": "test",
+    "G2:NMM_900.zip:a907/nmm_1.mat": "validation",
+    "G2:nmm_400.zip:a498/nmm_17.mat": "test",
+    "G2:nmm_500.zip:a516/nmm_19.mat": "validation",
+    "G2:nmm_800.zip:a829/nmm_7.mat": "calibration",
+    "G2:nmm_200.zip:a205/nmm_35.mat": "validation",
+    "G2:nmm_100.zip:a159/nmm_57.mat": "calibration",
+    "G2:nmm_200.zip:a246/nmm_34.mat": "test",
+    "G2:nmm_500.zip:a557/nmm_2.mat": "test",
+    "G2:nmm_500.zip:a538/nmm_51.mat": "validation",
+    "G2:nmm_400.zip:a429/nmm_25.mat": "test",
+    "G2:nmm_500.zip:a558/nmm_16.mat": "test",
+    "G2:nmm_400.zip:a456/nmm_55.mat": "test",
+    "G2:NMM_900.zip:a951/nmm_26.mat": "calibration",
+    "G2:nmm_100.zip:a144/nmm_20.mat": "calibration",
+    "G2:nmm_800.zip:a888/nmm_4.mat": "calibration",
+    "G2:nmm_800.zip:a882/nmm_12.mat": "calibration",
+    "G2:nmm_800.zip:a897/nmm_9.mat": "calibration",
+    "G2:nmm_600.zip:a601/nmm_26.mat": "calibration",
+    "G2:nmm_700.zip:a750/nmm_19.mat": "test",
+    "G2:nmm_800.zip:a810/nmm_39.mat": "calibration",
+    "G2:nmm_400.zip:a490/nmm_95.mat": "calibration",
+    "G2:nmm_400.zip:a470/nmm_33.mat": "test",
+    "G2:nmm_0.zip:a22/nmm_15.mat": "calibration",
+    "G2:nmm_500.zip:a525/nmm_5.mat": "calibration",
+    "G2:nmm_600.zip:a663/nmm_39.mat": "validation",
+    "G2:NMM_900.zip:a915/nmm_4.mat": "calibration",
+    "G2:nmm_200.zip:a217/nmm_1.mat": "validation",
+    "G2:nmm_300.zip:a347/nmm_101.mat": "calibration",
+    "G2:nmm_0.zip:a41/nmm_33.mat": "validation",
+    "G2:nmm_300.zip:a311/nmm_28.mat": "calibration",
+    "G2:NMM_900.zip:a923/nmm_1.mat": "calibration",
+    "G2:nmm_700.zip:a752/nmm_21.mat": "test",
+    "G2:nmm_200.zip:a286/nmm_36.mat": "calibration",
+    "G2:nmm_400.zip:a493/nmm_37.mat": "validation",
+    "G2:nmm_200.zip:a260/nmm_6.mat": "test",
+    "G2:nmm_600.zip:a677/nmm_38.mat": "calibration",
+    "G2:nmm_100.zip:a110/nmm_84.mat": "calibration",
+    "G2:nmm_500.zip:a574/nmm_12.mat": "test",
+    "G2:nmm_700.zip:a710/nmm_25.mat": "validation",
+    "G2:nmm_700.zip:a765/nmm_77.mat": "calibration",
+    "G2:nmm_700.zip:a761/nmm_24.mat": "calibration",
+    "G2:nmm_600.zip:a666/nmm_43.mat": "calibration",
+    "G2:NMM_900.zip:a940/nmm_4.mat": "validation",
+    "G2:nmm_400.zip:a476/nmm_63.mat": "validation",
+    "G2:nmm_700.zip:a736/nmm_6.mat": "calibration",
+    "G2:nmm_500.zip:a567/nmm_17.mat": "validation",
+    "G2:nmm_600.zip:a693/nmm_190.mat": "calibration",
+    "G2:nmm_0.zip:a52/nmm_7.mat": "test",
+    "G2:nmm_100.zip:a108/nmm_72.mat": "calibration",
+    "G2:nmm_500.zip:a597/nmm_10.mat": "calibration",
+    "G2:nmm_200.zip:a250/nmm_80.mat": "calibration",
+    "G2:nmm_300.zip:a368/nmm_6.mat": "validation",
+    "G2:nmm_500.zip:a561/nmm_30.mat": "calibration",
+    "G2:nmm_100.zip:a104/nmm_21.mat": "calibration",
+    "G2:nmm_500.zip:a533/nmm_6.mat": "validation",
+    "G2:nmm_600.zip:a675/nmm_42.mat": "test",
+    "G2:nmm_200.zip:a248/nmm_1.mat": "test",
+    "G2:nmm_200.zip:a220/nmm_30.mat": "validation",
+    "G2:nmm_300.zip:a396/nmm_53.mat": "validation",
+    "G2:nmm_500.zip:a513/nmm_20.mat": "calibration",
+    "G2:nmm_300.zip:a396/nmm_23.mat": "validation",
+    "G2:nmm_300.zip:a399/nmm_9.mat": "calibration",
+    "G2:NMM_900.zip:a961/nmm_44.mat": "test",
+    "G2:nmm_500.zip:a582/nmm_22.mat": "calibration",
+    "G2:nmm_600.zip:a692/nmm_149.mat": "test",
+    "G2:nmm_200.zip:a217/nmm_21.mat": "calibration",
+    "G2:nmm_100.zip:a172/nmm_59.mat": "calibration",
+    "G2:nmm_500.zip:a523/nmm_8.mat": "validation",
+    "G2:nmm_100.zip:a107/nmm_60.mat": "calibration",
+    "G2:nmm_400.zip:a417/nmm_1.mat": "validation",
+    "G2:nmm_0.zip:a55/nmm_42.mat": "calibration",
+    "G2:nmm_0.zip:a33/nmm_22.mat": "test",
+    "G2:nmm_100.zip:a144/nmm_36.mat": "calibration",
+    "G2:nmm_300.zip:a388/nmm_41.mat": "validation",
+    "G2:NMM_900.zip:a918/nmm_2.mat": "calibration",
+    "G2:nmm_0.zip:a13/nmm_17.mat": "test",
+    "G2:nmm_0.zip:a52/nmm_53.mat": "test",
+    "G2:nmm_200.zip:a286/nmm_49.mat": "calibration",
+    "G2:nmm_400.zip:a475/nmm_128.mat": "calibration",
+    "G2:nmm_300.zip:a336/nmm_83.mat": "calibration",
+    "G2:nmm_700.zip:a710/nmm_47.mat": "calibration",
+    "G2:NMM_900.zip:a903/nmm_5.mat": "validation",
+    "G2:nmm_200.zip:a255/nmm_23.mat": "validation",
+    "G2:nmm_600.zip:a689/nmm_37.mat": "calibration",
+    "G2:nmm_500.zip:a596/nmm_47.mat": "test",
+    "G2:nmm_500.zip:a529/nmm_16.mat": "calibration",
+    "G2:nmm_400.zip:a467/nmm_87.mat": "test",
+    "G2:nmm_400.zip:a400/nmm_26.mat": "calibration",
+    "G2:nmm_400.zip:a405/nmm_19.mat": "test",
+    "G2:nmm_400.zip:a423/nmm_61.mat": "calibration",
+    "G2:nmm_0.zip:a40/nmm_46.mat": "calibration",
+    "G2:nmm_300.zip:a384/nmm_6.mat": "validation",
+    "G2:nmm_0.zip:a70/nmm_4.mat": "test",
+    "G2:nmm_500.zip:a574/nmm_80.mat": "calibration",
+    "G2:NMM_900.zip:a981/nmm_21.mat": "calibration",
+    "G2:nmm_100.zip:a154/nmm_40.mat": "calibration",
+    "G2:nmm_300.zip:a378/nmm_15.mat": "validation",
+    "G2:nmm_600.zip:a625/nmm_4.mat": "calibration",
+    "G2:nmm_700.zip:a749/nmm_28.mat": "calibration",
+    "G2:nmm_0.zip:a23/nmm_5.mat": "validation",
+    "G2:nmm_500.zip:a513/nmm_24.mat": "validation",
+    "G2:nmm_0.zip:a42/nmm_54.mat": "calibration",
+    "G2:nmm_300.zip:a371/nmm_64.mat": "validation",
+    "G2:nmm_200.zip:a203/nmm_85.mat": "calibration",
+    "G2:nmm_800.zip:a846/nmm_80.mat": "calibration",
+    "G2:nmm_500.zip:a535/nmm_44.mat": "calibration",
+    "G2:nmm_100.zip:a198/nmm_16.mat": "calibration",
+    "G2:nmm_600.zip:a619/nmm_8.mat": "calibration",
+    "G2:nmm_500.zip:a583/nmm_10.mat": "validation",
+    "G2:nmm_600.zip:a656/nmm_62.mat": "calibration",
+    "G2:nmm_200.zip:a267/nmm_10.mat": "calibration",
+    "G2:nmm_200.zip:a278/nmm_124.mat": "validation",
+    "G2:nmm_300.zip:a375/nmm_91.mat": "test",
+    "G2:nmm_200.zip:a291/nmm_33.mat": "calibration",
+    "G2:nmm_800.zip:a837/nmm_28.mat": "calibration",
+    "G2:nmm_600.zip:a697/nmm_138.mat": "validation",
+    "G2:nmm_200.zip:a217/nmm_4.mat": "calibration",
+    "G2:nmm_100.zip:a100/nmm_85.mat": "calibration",
+    "G2:nmm_200.zip:a273/nmm_59.mat": "validation",
+    "G2:nmm_600.zip:a622/nmm_2.mat": "test",
+    "G2:nmm_600.zip:a648/nmm_15.mat": "test",
+    "G2:nmm_600.zip:a613/nmm_17.mat": "calibration",
+    "G2:nmm_100.zip:a160/nmm_22.mat": "test",
+    "G2:NMM_900.zip:a919/nmm_2.mat": "calibration",
+    "G2:nmm_700.zip:a797/nmm_14.mat": "calibration",
+    "G2:nmm_0.zip:a64/nmm_55.mat": "calibration",
+    "G2:NMM_900.zip:a930/nmm_25.mat": "test",
+    "G2:nmm_300.zip:a373/nmm_7.mat": "test",
+    "G2:nmm_0.zip:a22/nmm_3.mat": "test",
+    "G2:nmm_100.zip:a184/nmm_24.mat": "calibration",
+    "G2:nmm_500.zip:a523/nmm_3.mat": "calibration",
+    "G2:nmm_800.zip:a861/nmm_13.mat": "validation",
+    "G2:nmm_400.zip:a425/nmm_81.mat": "test",
+    "G2:nmm_100.zip:a113/nmm_134.mat": "test",
+    "G2:nmm_500.zip:a524/nmm_9.mat": "calibration",
+    "G2:nmm_600.zip:a639/nmm_58.mat": "calibration",
+    "G2:nmm_700.zip:a706/nmm_10.mat": "validation",
+    "G2:nmm_200.zip:a233/nmm_76.mat": "validation",
+    "G2:nmm_700.zip:a761/nmm_2.mat": "validation",
+    "G2:nmm_800.zip:a876/nmm_37.mat": "calibration",
+    "G2:nmm_0.zip:a97/nmm_90.mat": "calibration",
+    "G2:nmm_200.zip:a267/nmm_32.mat": "validation",
+    "G2:NMM_900.zip:a934/nmm_1.mat": "calibration",
+    "G2:nmm_500.zip:a530/nmm_15.mat": "test",
+    "G2:nmm_300.zip:a366/nmm_9.mat": "calibration",
+    "G2:nmm_0.zip:a78/nmm_22.mat": "validation",
+    "G2:nmm_100.zip:a169/nmm_7.mat": "calibration",
+    "G2:nmm_400.zip:a418/nmm_5.mat": "test",
+    "G2:NMM_900.zip:a904/nmm_5.mat": "calibration",
+    "G2:nmm_0.zip:a68/nmm_1.mat": "test",
+    "G2:nmm_600.zip:a676/nmm_35.mat": "calibration",
+    "G2:nmm_0.zip:a40/nmm_73.mat": "validation",
+    "G2:nmm_400.zip:a453/nmm_3.mat": "test",
+    "G2:nmm_800.zip:a830/nmm_65.mat": "test",
+    "G2:nmm_700.zip:a776/nmm_28.mat": "calibration",
+    "G2:nmm_800.zip:a871/nmm_32.mat": "test",
+    "G2:nmm_700.zip:a714/nmm_11.mat": "calibration",
+    "G2:nmm_200.zip:a285/nmm_11.mat": "calibration",
+    "G2:nmm_600.zip:a677/nmm_42.mat": "calibration",
+    "G2:nmm_700.zip:a796/nmm_3.mat": "calibration",
+    "G2:nmm_200.zip:a218/nmm_15.mat": "calibration",
+    "G2:nmm_800.zip:a809/nmm_34.mat": "calibration",
+    "G2:nmm_300.zip:a337/nmm_162.mat": "test",
+    "G2:nmm_700.zip:a778/nmm_48.mat": "calibration",
+    "G2:nmm_100.zip:a168/nmm_62.mat": "test",
+    "G2:nmm_700.zip:a760/nmm_63.mat": "calibration",
+    "G2:nmm_700.zip:a734/nmm_17.mat": "calibration",
+    "G2:nmm_200.zip:a209/nmm_1.mat": "test",
+    "G2:nmm_500.zip:a573/nmm_7.mat": "calibration",
+    "G2:nmm_0.zip:a90/nmm_36.mat": "calibration",
+    "G2:NMM_900.zip:a970/nmm_70.mat": "validation",
+    "G2:nmm_600.zip:a678/nmm_38.mat": "calibration",
+    "G2:nmm_700.zip:a756/nmm_68.mat": "calibration",
+    "G2:nmm_200.zip:a250/nmm_9.mat": "calibration",
+    "G2:nmm_700.zip:a755/nmm_39.mat": "calibration",
+    "G2:nmm_600.zip:a696/nmm_3.mat": "calibration",
+    "G2:nmm_800.zip:a812/nmm_53.mat": "validation",
+    "G2:NMM_900.zip:a952/nmm_57.mat": "calibration",
+    "G2:nmm_0.zip:a12/nmm_21.mat": "test",
+    "G2:nmm_100.zip:a148/nmm_3.mat": "calibration",
+    "G2:nmm_800.zip:a852/nmm_19.mat": "validation",
+    "G2:nmm_500.zip:a549/nmm_7.mat": "validation",
+    "G2:nmm_300.zip:a308/nmm_40.mat": "test",
+    "G2:nmm_100.zip:a117/nmm_42.mat": "test",
+    "G2:nmm_400.zip:a426/nmm_40.mat": "test",
+    "G2:NMM_900.zip:a923/nmm_4.mat": "calibration",
+    "G2:nmm_300.zip:a376/nmm_15.mat": "validation",
+    "G2:nmm_400.zip:a400/nmm_29.mat": "calibration",
+    "G2:nmm_700.zip:a785/nmm_20.mat": "validation",
+    "G2:NMM_900.zip:a990/nmm_3.mat": "calibration",
+    "G2:nmm_100.zip:a155/nmm_15.mat": "calibration",
+    "G2:nmm_200.zip:a242/nmm_31.mat": "validation",
+    "G2:NMM_900.zip:a926/nmm_41.mat": "test",
+    "G2:nmm_400.zip:a469/nmm_116.mat": "validation",
+    "G2:nmm_300.zip:a355/nmm_2.mat": "calibration",
+    "G2:nmm_400.zip:a444/nmm_98.mat": "validation",
+    "G2:nmm_800.zip:a872/nmm_11.mat": "test"
+   }
+  },
+  "compose_timecourses/G3": {
+   "kind": "nmm_parent",
+   "n": 6,
+   "counts": {
+    "calibration": 3,
+    "validation": 1,
+    "test": 2
+   },
+   "ancestors": {
+    "G3:spike_jr:active12:seed745122072": "calibration",
+    "G3:alpha_jr:active72:seed1516194415": "test",
+    "G3:resting_jr:active52:seed735114282": "calibration",
+    "G3:spike_jr:active34:seed1625576916": "calibration",
+    "G3:alpha_jr:active46:seed693234150": "test",
+    "G3:resting_jr:active54:seed21487158": "validation"
+   }
+  },
+  "compose_timecourses/G4": {
+   "kind": "nmm_parent",
+   "n": 16,
+   "counts": {
+    "calibration": 6,
+    "validation": 5,
+    "test": 5
+   },
+   "ancestors": {
+    "G4:draw0": "validation",
+    "G4:draw1": "calibration",
+    "G4:draw2": "calibration",
+    "G4:draw3": "validation",
+    "G4:draw4": "calibration",
+    "G4:draw5": "calibration",
+    "G4:draw6": "test",
+    "G4:draw7": "validation",
+    "G4:draw8": "validation",
+    "G4:draw9": "calibration",
+    "G4:draw10": "test",
+    "G4:draw11": "test",
+    "G4:draw12": "calibration",
+    "G4:draw13": "test",
+    "G4:draw14": "test",
+    "G4:draw15": "validation"
+   }
+  }
+ },
+ "synthetic_rule": "split_of(kind, id): keyed SHA-256 of (seed, kind, id), u < .5 calibration, < .75 validation, else test",
+ "g1_recipe_supports": {
+  "policy": "exact foreground-support identity held out; not anatomical-region or forward-model holdout",
+  "support_counts": {
+   "train": 32,
+   "val": 4,
+   "test": 4
+  },
+  "note": "G1 splits hold out exact foreground supports, not real subjects; synthetic G1 samples have no real ancestor. Real-noise donors would inherit the donor subject split."
+ },
+ "aggregate_reviews": [
+  "bridge electrical-distance distributions and the 0.01 cut: all processed subjects of every dataset",
+  "within-dataset outlier z (line noise, residual muscle, channel SD, removed ICs): all processed subjects",
+  "ds000117 evoked GFP after/before ICA: all 16 subjects",
+  "G-Compose 5.4 prior-predictive check (report only, no parameter changed): all 52 GigaDB subjects"
+ ],
+ "access_policy": {
+  "calibration": "fitting, donors, G4 calibration, real-vs-real baselines",
+  "validation": "gates (acceptance rules)",
+  "test": "not read before P4"
+ }
+}

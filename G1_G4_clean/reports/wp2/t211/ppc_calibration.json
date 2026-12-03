@@ -1,0 +1,337 @@
+{
+ "n_runs": 5480,
+ "n_errors": 0,
+ "per_dataset": {
+  "gigadb": {
+   "aperiodic_exponent": {
+    "covered": 4,
+    "n": 22,
+    "need": 19,
+    "position": 2.1602798052762218
+   },
+   "alpha_peak_hz": {
+    "covered": 21,
+    "n": 22,
+    "need": 19,
+    "position": 0.125
+   },
+   "alpha_peak_db": {
+    "covered": 21,
+    "n": 22,
+    "need": 19,
+    "position": 0.44256655981973897
+   },
+   "alpha_width_hz": {
+    "covered": 20,
+    "n": 22,
+    "need": 19,
+    "position": 0.5
+   },
+   "band_delta": {
+    "covered": 21,
+    "n": 22,
+    "need": 19,
+    "position": 1.9377452852927792
+   },
+   "band_theta": {
+    "covered": 22,
+    "n": 22,
+    "need": 19,
+    "position": 0.33889722725099036
+   },
+   "band_alpha": {
+    "covered": 19,
+    "n": 22,
+    "need": 19,
+    "position": 0.5701261825165118
+   },
+   "band_beta": {
+    "covered": 19,
+    "n": 22,
+    "need": 19,
+    "position": 1.0097009379374324
+   },
+   "band_gamma_low": {
+    "covered": 1,
+    "n": 22,
+    "need": 19,
+    "position": 1.7747280377877475
+   },
+   "eig_1": {
+    "covered": 22,
+    "n": 22,
+    "need": 19,
+    "position": 0.8771896597928489
+   },
+   "eig_2to5_share": {
+    "covered": 22,
+    "n": 22,
+    "need": 19,
+    "position": 0.29591782129752253
+   },
+   "participation_ratio": {
+    "covered": 22,
+    "n": 22,
+    "need": 19,
+    "position": 1.4971519692562143
+   },
+   "corr_0_40mm": {
+    "covered": 21,
+    "n": 22,
+    "need": 19,
+    "position": 2.6859166934558854
+   },
+   "corr_40_80mm": {
+    "covered": 21,
+    "n": 22,
+    "need": 19,
+    "position": 2.0937671141984824
+   },
+   "corr_80_120mm": {
+    "covered": 21,
+    "n": 22,
+    "need": 19,
+    "position": 1.8453540604019554
+   },
+   "corr_120_1000mm": {
+    "covered": 21,
+    "n": 22,
+    "need": 19,
+    "position": 1.7538214874353624
+   },
+   "log10_prominence": {
+    "covered": 22,
+    "n": 22,
+    "need": 19,
+    "position": 0.21654998722173838
+   },
+   "peak_hz": {
+    "covered": 20,
+    "n": 22,
+    "need": 19,
+    "position": 1.25
+   }
+  },
+  "lemon": {
+   "aperiodic_exponent": {
+    "covered": 68,
+    "n": 80,
+    "need": 73,
+    "position": 1.6551210861539025
+   },
+   "alpha_peak_hz": {
+    "covered": 78,
+    "n": 80,
+    "need": 73,
+    "position": 0.5
+   },
+   "alpha_peak_db": {
+    "covered": 79,
+    "n": 80,
+    "need": 73,
+    "position": 0.18111431801534916
+   },
+   "alpha_width_hz": {
+    "covered": 68,
+    "n": 80,
+    "need": 73,
+    "position": 0.6666666666666666
+   },
+   "band_delta": {
+    "covered": 80,
+    "n": 80,
+    "need": 73,
+    "position": 1.0906543857407736
+   },
+   "band_theta": {
+    "covered": 79,
+    "n": 80,
+    "need": 73,
+    "position": 0.45013788125025966
+   },
+   "band_alpha": {
+    "covered": 63,
+    "n": 80,
+    "need": 73,
+    "position": 1.0778674597826614
+   },
+   "band_beta": {
+    "covered": 79,
+    "n": 80,
+    "need": 73,
+    "position": 0.7004265012767726
+   },
+   "band_gamma_low": {
+    "covered": 37,
+    "n": 80,
+    "need": 73,
+    "position": 0.9787814904198819
+   },
+   "eig_1": {
+    "covered": 80,
+    "n": 80,
+    "need": 73,
+    "position": 0.4918983081086194
+   },
+   "eig_2to5_share": {
+    "covered": 62,
+    "n": 80,
+    "need": 73,
+    "position": 0.5454716428775841
+   },
+   "participation_ratio": {
+    "covered": 80,
+    "n": 80,
+    "need": 73,
+    "position": 0.609440844223468
+   },
+   "corr_0_40mm": {
+    "covered": 77,
+    "n": 80,
+    "need": 73,
+    "position": 1.9244157039391738
+   },
+   "corr_40_80mm": {
+    "covered": 77,
+    "n": 80,
+    "need": 73,
+    "position": 1.6147534922731006
+   },
+   "corr_80_120mm": {
+    "covered": 75,
+    "n": 80,
+    "need": 73,
+    "position": 1.6035821689588692
+   },
+   "corr_120_1000mm": {
+    "covered": 78,
+    "n": 80,
+    "need": 73,
+    "position": 1.369788472202701
+   },
+   "log10_prominence": {
+    "covered": 80,
+    "n": 80,
+    "need": 73,
+    "position": 0.12100007694604648
+   },
+   "peak_hz": {
+    "covered": 79,
+    "n": 80,
+    "need": 73,
+    "position": 0.16666666666666666
+   }
+  },
+  "eegmmidb": {
+   "aperiodic_exponent": {
+    "covered": 29,
+    "n": 35,
+    "need": 31,
+    "position": 1.7684277556389412
+   },
+   "alpha_peak_hz": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 0.5
+   },
+   "alpha_peak_db": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 0.2025264572064575
+   },
+   "alpha_width_hz": {
+    "covered": 28,
+    "n": 35,
+    "need": 31,
+    "position": 0.6666666666666666
+   },
+   "band_delta": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 1.2569968932161353
+   },
+   "band_theta": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 0.17356824035575533
+   },
+   "band_alpha": {
+    "covered": 32,
+    "n": 35,
+    "need": 31,
+    "position": 0.9603327462015988
+   },
+   "band_beta": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 0.7194311021922584
+   },
+   "band_gamma_low": {
+    "covered": 13,
+    "n": 35,
+    "need": 31,
+    "position": 1.2901734812423968
+   },
+   "eig_1": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 0.388493852384019
+   },
+   "eig_2to5_share": {
+    "covered": 32,
+    "n": 35,
+    "need": 31,
+    "position": 0.11841753950823702
+   },
+   "participation_ratio": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 0.5664561305447982
+   },
+   "corr_0_40mm": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 1.5328489813602275
+   },
+   "corr_40_80mm": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 1.095150623934996
+   },
+   "corr_80_120mm": {
+    "covered": 34,
+    "n": 35,
+    "need": 31,
+    "position": 1.3619234901596833
+   },
+   "corr_120_1000mm": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 0.9773953501582626
+   },
+   "log10_prominence": {
+    "covered": 35,
+    "n": 35,
+    "need": 31,
+    "position": 0.15217253641730655
+   },
+   "peak_hz": {
+    "covered": 33,
+    "n": 35,
+    "need": 31,
+    "position": 0.0
+   }
+  }
+ },
+ "sensor_prominence_over_limit": 0.07281021897810219
+}

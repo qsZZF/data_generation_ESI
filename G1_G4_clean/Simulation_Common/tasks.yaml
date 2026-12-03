@@ -1,0 +1,200 @@
+# Task paths (T1.03 event, T1.04 ongoing; plan section 3.1 `roles` and `noise`). Candidate ranges; T1.08
+# calibrates the background field separately (background_field.yaml).
+schema: esi-tasks-v1
+
+# T2.01 (plan 3.1 `task_mix`, section 7 default): design shares per task, not population shares. Assigned by quota per
+# block (Simulation_Common.task_mix) and checked per block and per training epoch: every task within quota_tolerance.
+task_mix:
+  evoked_avg: 0.30
+  event: 0.25                         # single-trial events (T2.02/T2.03 add spike-wave, burst, SSVEP families)
+  ongoing: 0.45
+quota_tolerance: 0.02
+family_mix:                           # generator families inside each task; exclusions renormalized explicitly
+  evoked_avg:
+    weights: {erp_source: 1.0}
+  event:                              # G-Compose shares; background_only has no local slot (no event target)
+    base: compose.families
+    exclude: [background_only]
+    renormalize: true
+    add: {transient_event: 0.15, motor_erd: 0.10, ssvep: 0.10}   # T2.02/T2.03 (2026-12-01): explicit shares; the
+                                      # G-Compose part is scaled by 1 - 0.35 (recorded in family_notes). Owner point.
+  ongoing:                            # G1 is event-only (owner 2026-11-30, acceptance-v5): excluded, share renormalized
+    base: compose.families            # (owner rule from T1.05: never moved silently)
+    exclude: [G1]
+    renormalize: true
+
+# T2.07 (plan WP3, config key foreground.spatial_mode): training sources must be smooth fields. Every family in
+# family_mix has a registered spatial mode; resolve_mix refuses a training mix that contains a refused mode unless the
+# family is listed under training_exceptions (with the reason). Network and atlas maps may enter only as a smooth basis.
+spatial:
+  mode: smooth
+  families:
+    erp_source: smooth                # G-Compose geodesic Gaussian patches
+    compose_full: smooth              # LBO random field + geodesic Gaussian footprints (heat-method geodesics, T2.08)
+    compose_indep: smooth
+    background_only: smooth
+    local_only: smooth
+    irregular_local: smooth           # anisotropic or 2-3 lobes, still Gaussian
+    inverted_scale: smooth
+    sharp_background: hard_partition  # random Voronoi regions (4-20), uniform inside: a uniform hard partition
+    G1: smooth                        # LBO basis; class200 network maps enter only through the 256-mode LBO basis
+    transient_event: smooth           # geodesic Gaussian patches (T2.02)
+    motor_erd: smooth
+    ssvep: smooth
+    # standalone ESI views (not in family_mix; production uses G2/G3/G4 only as slot time courses on smooth footprints)
+    G2_selected_projection: hard_partition   # FS_994nmm_to_20k: binary membership, one region per vertex
+    G3_atlas_projection: hard_partition      # G3 projects through the same G2 map
+    G4_atlas_membership: hard_partition      # AAL78 membership / area_unit_sum views
+    G4_atlas_area_unit_sum: hard_partition
+    G4_atlas_smooth: smooth                  # Simulation_G4.atlas.derive_projection_view(projection_mode='smooth')
+  refused_in_training: [hard_partition, network_uniform]
+  training_exceptions:                # owner decision pending: plan section 7 makes sharp_background evaluation-only
+    sharp_background: in production and acceptance-v5 at 10 % since P1; not network- or atlas-aligned (T2.07 report)
+  held_out_atlases: [Desikan-Killiany, Destrieux, Schaefer_200_7net, Schaefer_400_17net, Yeo 7 Networks,
+                     Yeo 17 Networks, AAL78 (G4), FS994 (G2)]   # no generator family builds its field from these
+
+# T2.02 / T2.03 (2026-12-01): event families built outside G1 (Simulation_Common.event_families). Design ranges are
+# candidates; ranges marked FITTED are chosen on calibration subjects by the acceptance-v5 joint rule (wp2.t214_event_gate)
+# from the declared candidate grid, and the pool range is the wide range drawn by the gate pool. Nuisance background:
+# the calibrated G-Compose background (background_field.yaml), as in ongoing.
+event_families:
+  transient_event:
+    n_patches: [1, 3]
+    sigma_mm: [5.0, 30.0]             # log-uniform; Gaussian footprint (heat-method geodesic), truncated at 3 sigma
+    onset_s: [0.5, 1.2]               # first patch, in the 2 s window
+    propagation_lag_ms: [5.0, 50.0]   # per successive patch (foreground.propagation_lag_ms); exact, never rounded
+    secondary_amplitude: [0.3, 1.0]
+    waveform_probabilities: {gaussian_pulse: 0.3, spike_wave: 0.4, burst: 0.3}
+    gaussian_pulse: {width_ms: [10.0, 80.0]}          # Gaussian SD (restored family)
+    spike_wave: {spike_ms: [20.0, 70.0], wave_delay_ms: [80.0, 200.0], wave_ms: [150.0, 400.0], wave_ratio: [0.3, 1.0]}
+    burst: {duration_s: [0.2, 0.8], freq_hz: [4.0, 40.0], ramp_s: [0.02, 0.1]}   # exactly zero outside (off state)
+  motor_erd:                          # T2.02 MMIDB motor ERD (acceptance-v5 event: mu_erd_contra, mu_lateralization)
+    sigma_mm: [5.0, 20.0]
+    mu_hz: [9.0, 13.0]
+    mu_width_hz: [0.8, 2.0]           # Gaussian bump SD
+    beta_hz: [16.0, 26.0]
+    beta_width_hz: [1.5, 4.0]
+    beta_rel_power: [0.2, 1.0]        # beta / mu power of the motor generator
+    beta_depth_ratio: [0.5, 1.2]      # beta ERD depth / mu ERD depth (report-only statistics)
+    erd_onset_s: [0.0, 0.5]           # after the cue
+    erd_ramp_s: [0.1, 0.5]
+    cue_s: 0.5                        # cue position in a production 2 s window (gate task windows start at the cue)
+    snr_db: [-14.0, 5.0]              # FITTED 2026-12-03 (#16 refit after #13/#15/background round 4; calibration, 35
+                                      # subjects; 2026-12-01: [-11, 4]; candidate [-15, 15]); contract SNR of
+                                      # the motor generator (rest level) vs interference
+    erd_depth: [0.4, 0.9]             # FITTED 2026-12-03 (2026-12-01: [0.3, 0.9]; candidate [0, 0.9]); contralateral mu power drop eta_c
+    ipsi_ratio: [0.5, 1.0]            # FITTED 2026-12-03, unchanged (candidate [0, 1]); ipsilateral depth / contralateral depth
+                                      # joint rule over pool rows: wp2.t214_event_gate fit, reports/wp2/t214_events.md
+    fit:
+      pool: {snr_db: [-15.0, 15.0], erd_depth: [0.0, 0.9], ipsi_ratio: [0.0, 1.0]}
+      grid: {snr_db: {step: 1.0, min_width: 6.0}, erd_depth: {step: 0.1, min_width: 0.3},
+             ipsi_ratio: {step: 0.25, min_width: 0.5}}
+      gate_design: {task_windows: 22, rest_windows: 45}   # one sample set = one subject x task x hand (MMIDB median)
+  ssvep:                              # T2.03 (foreground.ssvep; acceptance-v5 event: snr_f_db, apparent_latency_ms)
+    freq_hz: [6.0, 20.0]              # production stimulus frequency (known; a condition input)
+    harmonic_amplitude: [[0.2, 1.0], [0.0, 0.5]]   # 2f and 3f, re the fundamental (2 harmonics)
+    sigma_mm: [5.0, 20.0]
+    # primary centres (2026-12-01 fix, calibration only): top decile of the view's gain energy at gain_channels, inside
+    # primary_labels (rule of motor_erd). Was: uniform over pericalcarine / cuneus / lingual, whose medial dipoles cancel
+    # -> occipital_fraction 0.22 vs real 0.53 (2.5 S). Noise-free check on the 14 calibration views (560 draws):
+    # uniform V1-area 0.23, gain-weighted V1-area 0.38, gain-weighted V1-area + lateral occipital 0.52 [IQR 0.41-0.58]
+    # (real 0.32-0.66, median 0.53). wp2/t214_ssvep_placement.py; reports/wp2/t214_events.md
+    primary_labels: [pericalcarine, cuneus, lingual, lateraloccipital]
+    gain_channels: [Pz, PO5, PO3, POz, PO4, PO6, O1, Oz, O2]   # = stats.real.SSVEP_OCCIPITAL
+    gain_quantile: 0.9
+    interhemispheric_lag_ms: [0.0, 10.0]
+    hemisphere_ratio: [0.5, 1.0]
+    secondary_probability: 0.5        # lateral occipital / superior parietal patch
+    propagation_lag_ms: [5.0, 50.0]
+    secondary_amplitude: [0.2, 0.8]
+    phase_drift_rad_per_sqrt_s: [0.0, 0.3]
+    onset_s: 0.5                      # stimulus onset in a production 2 s window
+    latency_ms: [108.0, 164.0]        # FITTED 2026-12-03 (#16 refit after #13/#15/background round 4; calibration,
+                                      # 14 subjects, 9,800-set pool; 2026-12-01 after the centre fix: [104, 168];
+                                      # candidate [80, 220], pool [100, 185]; before the fix [106, 160]);
+                                      # tau in phase = h (2 pi f (t - tau) + stimulus phase)
+    snr_db: [-18.0, -8.0]             # FITTED 2026-12-03 (#16 refit; 2026-12-01 after the centre fix: [-20, -6], lower
+                                      # end = pool edge by the area tie; candidate [-30, 0], pool [-20, -4]; before the
+                                      # fix [-15, -4]); contract SNR of the SSVEP
+                                      # sources vs interference. Production keeps this calibration fit; the v5 gate
+                                      # refits per leave-one-out fold (#16)
+    interference: {simulated_brain: 0.9, none: 0.1}   # no SSVEP donor bank exists
+    gate_design: {freq_hz: [8.0, 15.8], step_hz: 0.2, blocks: 6, span_s: [0.14, 4.14]}   # SSVEP Benchmark
+    fit:
+      pool: {snr_db: [-20.0, -4.0], latency_ms: [100.0, 185.0]}   # narrowed 2026-12-01 after a calibration-only
+      # pilot (42 sets, 14 views, before any fit): snr_f_db ~ contract SNR + 22 dB, so [-30, 0] spent most rows far
+      # from the real 6-16 dB; latency is recovered within ~10 ms when the SNR is adequate. Keeps >= 1000 rows per fold.
+      grid: {snr_db: {step: 1.0, min_width: 4.0}, latency_ms: {step: 2.0, min_width: 10.0}}
+
+event:
+  interference:                       # branch probabilities (plan 3.1; section 7 default 0.6 / 0.3 / 0.1)
+    simulated_brain: 0.6              # G-Compose background + residual (or G1 background) through A_true
+    measured_sensor_donor: 0.3        # calibration-split recording of the view subject, sensor domain
+    none: 0.1                         # instrument noise only
+  snr_db: [-10.0, 20.0]               # uniform; contract SNR (window from the clean target, within support)
+  bnr_db: [0.0, 20.0]                 # simulated-brain branch only: P(brain nuisance) / P(instrument)
+  donor_to_added_db: [0.0, 20.0]      # donor branch: P(donor) / P(added instrument noise); reported, not BNR
+  window_quantile: 0.95
+
+ongoing:
+  # Channel-independent sensor noise. Plan default was white at −20 dB; T1.08 (calibration subjects) replaced it:
+  # white at any level flattens the slope (T0.12 A1), while −20 dB is too weak to give real-data local
+  # decorrelation (corr 0-40 mm). Round 1: power-law f^-2 spectrum, −12…−2 dB re the target, uniform.
+  # Round 2 (2026-11-25, reports/wp1/t108_round2.json) fitted one range per montage (GigaDB −8…4, LEMON −22…−2);
+  # that made the generator montage-specific and failed on the unfitted EEGMMIDB. Design rule since then: the
+  # noise prior must not condition on the montage, so every montage draws from one range, the hull of the two
+  # calibration fits (owner's decision, 2026-11-25). tasks.ongoing rejects per-montage ranges.
+  instrument_noise_rel_db: [-22.0, 4.0]
+  instrument_noise_exponent: 2.0
+  local_contrast_db: [-15.0, -3.0]    # = −R_bl; set through background_field.yaml (T1.08); recorded per sample
+  measured_sensor_donor: forbidden
+
+evoked_avg:                           # T1.02 (plan 3.1 roles.evoked_avg; contracts §1, §4); candidate ranges, calibrate on
+                                      # Wakeman–Henson calibration subjects only
+  n_trials: [20, 300]                 # log-uniform
+  latency_jitter_ms: [0.0, 20.0]      # per-sample SD of the per-trial latency jitter (uniform)
+  amp_cv: [0.0, 0.3]                  # per-trial amplitude: max(0, 1 + cv·N(0,1))
+  onset_s: 0.5                        # stimulus position in the 2 s window (ds000117 profile)
+  single_trial_snr_db: [-10.0, 5.0]   # mean P(target trial, W) / mean P(interference trial, W), W = contract peak
+                                      # window. Fitted 2026-11-28 jointly with pre_event.rel_amplitude on the 7
+                                      # ds000117 calibration subjects (wp1.evoked_gate fit: frozen joint rule, 14,000-row
+                                      # pool, P1-pinned G-Compose). History: candidate [-25, -5]; 11-27 SNR-only scan
+                                      # [-19, 15] (before the pre-event overlap and the donor-noise fix).
+  residual: {donor_epoch_mean: 0.6, simulated_trials: 0.3, sensor_colored: 0.1}
+  residual_to_instrument_db: [10.0, 30.0]   # simulated routes only; the donor route gets none (measured residuals
+                                            # already contain sensor noise; 2026-11-28)
+  sensor_colored_exponent: [1.24, 1.70]     # uniform; fitted 2026-11-28 on the 21 calibration condition averages:
+                                            # median of the real ± residual exponent ± its IQR (1.468 ± 0.229), so the
+                                            # route's spread matches the real one (was the point 1.0)
+  window_quantile: 0.95
+  pre_event:                          # preceding-event overlap (2026-11-28; wp1/t102_baseline_diag on calibration
+                                      # subjects: the baseline excess is a phase-locked floor that moves with the
+                                      # preceding interval). Role simulated_brain_nuisance; ERP shape from erp_source.
+    lead_s: [0.3, 1.2]                # design range: onset of the preceding event before the stimulus
+    jitter_width_s: [0.05, 0.4]       # design range: per-trial lead uniform within ± width / 2
+    rel_amplitude: [0.3, 1.1]         # GFP peak of the single preceding response / that of the target; fitted
+                                      # 2026-11-28 with the SNR (wp1.evoked_gate fit; pool range 0-1.5) as [0.3, 1.3];
+                                      # upper end lowered to 1.1 on 2026-11-30 (P3 watch, owner; calibration only):
+                                      # baseline-ratio width 2.99 [2.74, 3.27] -> 2.63 [2.41, 2.92], CI upper < 3
+                                      # (wp1.p3_watch_baseline_ratio). Lower end kept: the capped rule's own choice
+                                      # [0.4, 1.1] gives 2.95 [2.65, 3.28]. Fold candidates capped too (FIT_REL)
+  erp_source:
+    n_patches: [2, 6]                 # 2026-12-03 (#16 topography refit, calibration only; was [1, 4]):
+                                      # topo_top2_share screen position 0.85 -> 0.03 S (wp1.p2_topography_refit,
+                                      # reports/wp1/p2_topography_refit.json)
+    sigma_mm: [5.0, 20.0]             # log-uniform; Gaussian footprint truncated at 3 sigma (2026-12-03, was
+                                      # [5, 30]; same refit)
+    latency_ms: [50.0, 600.0]         # component latency after onset (+ cumulative inter-patch delay)
+    inter_patch_delay_ms: [5.0, 50.0]
+    n_components: [1, 3]
+    width_ms: [10.0, 80.0]            # Gaussian SD
+    gabor_probability: 0.3
+    gabor_frequency_hz: [3.0, 15.0]
+
+artifact_residual:                    # T1.06 (plan 3.1: prob 0.3, from ICA-rejected components, −20…−6 dB, leak check)
+  probability: 0.3
+  rel_db: [-20.0, -6.0]               # ongoing: re the target's sensor power; event: re the interference before SNR scaling
+  bank: calibration_split_only        # Dataset/RealEEG/artifact_bank/<dataset>.npz (RealEEG.artifact_bank)
+  leak_check: {brain_p_max: 0.2, alpha_db_max: 3.0}   # applied when the bank is built; ArtifactBank re-checks on load
+
+donor_pool: calibration_split_only    # donor bank: Dataset/RealEEG/donor_bank/<dataset>.npz

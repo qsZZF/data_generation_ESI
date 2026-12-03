@@ -1,0 +1,24 @@
+{
+ "n_samples": 200,
+ "family_counts": {
+  "compose_full": 67,
+  "compose_indep": 27,
+  "background_only": 13,
+  "local_only": 9,
+  "sharp_background": 16,
+  "irregular_local": 14,
+  "inverted_scale": 26,
+  "G1": 28
+ },
+ "max_relative_error_vs_stored_float32_dense": 2.6231998025597702e-08,
+ "median_relative_error": 2.532520011339346e-08,
+ "threshold": 1e-06,
+ "passed": true,
+ "max_forward_error": 2.8601484766768146e-08,
+ "dense_bytes_on_disk": 4195148800,
+ "factored_bytes_on_disk": 1655939696,
+ "factored_bytes_per_sample_on_disk": 8279698.48,
+ "generation_wall_seconds": 144.11378679983318,
+ "note": "stored dense is float32, so the error floor is float32 rounding",
+ "stage_seconds": 287.8146464000456
+}

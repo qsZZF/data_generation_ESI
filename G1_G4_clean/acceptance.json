@@ -1,0 +1,599 @@
+{
+ "schema": "acceptance-v1",
+ "status": "frozen",
+ "frozen": true,
+ "frozen_utc": "2026-11-24T15:44:37+00:00",
+ "signed_off": "project owner, in chat, 2026-11-24 (accepted as proposed, no amendments)",
+ "rules_sha256": "d639af12756fa5aa4fbe24a0dbeb2f3ac08336c4411bf52e62720d5a053f0cab",
+ "rules_sha256_definition": "sha256 of json.dumps({gate_split, fit_split, test_lists_sha256, split_manifest_sha256, realism_rules, sheet_thresholds, correctness_checks, illustration_only}, sort_keys=True, separators=(\",\", \":\"))",
+ "note": "Frozen: no later change. Validation subjects gate; test subjects are not read before P4. Rules on strata with n_validation < 10 (SSVEP, ds000117) are report-only by their small_n clause; rms_uv rules cannot be evaluated until simulated data are in microvolts (WP4).",
+ "created_utc": "2026-11-24T10:36:39+00:00",
+ "gate_split": "validation",
+ "fit_split": "calibration",
+ "test_lists_sha256": {
+  "gigadb": "d72e6dc01652f548d9fcacec226e9fe9b05290bb6ff9d73bcee70fffadfff5f4",
+  "lemon": "19699d8fe686a2eeb18a673acbb41a9ae708253000c4e999b881d93dd6c10d7f",
+  "eegmmidb": "2d0c60cdb9dbf7b18b7f0dd287fc713ec073724816d78274bae1b3e03c1bae2b",
+  "ssvep": "02167d8a32bda09149ecebc61a589afd5736dd67026ecb59807989e721eb6803",
+  "ds000117": "1057eda3ddbd9657a7909798e7b81864d4cb1aea1acb55427a92ee480f72ea7d"
+ },
+ "split_manifest_sha256": "c10ea6c320e340999576b827cac5b73985adb541bd3a24ef25526912411badb4",
+ "realism_rules": [
+  {
+   "task": "ongoing",
+   "dataset": "gigadb",
+   "statistic": "aperiodic_exponent",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.05,
+    "real_vs_real_median": 0.18986969677109028,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.5696090903132709,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "gigadb",
+   "statistic": "alpha_peak_db",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.25,
+    "real_vs_real_median": 0.20997855580325597,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.6299356674097679,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "gigadb",
+   "statistic": "eig_1",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.01,
+    "real_vs_real_median": 0.11913773393198196,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.3574132017959459,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "gigadb",
+   "statistic": "corr_40_80mm",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.02,
+    "real_vs_real_median": 0.15668074570826274,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.4700422371247882,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "physical",
+   "dataset": "gigadb",
+   "statistic": "rms_uv",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.25,
+    "real_vs_real_median": 0.2518520789251872,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.7555562367755615,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "lemon",
+   "statistic": "aperiodic_exponent",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.05,
+    "real_vs_real_median": 0.1176916332609046,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.3530748997827138,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "lemon",
+   "statistic": "alpha_peak_db",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.25,
+    "real_vs_real_median": 0.09264540559358203,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.30000000000000004,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "lemon",
+   "statistic": "eig_1",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.01,
+    "real_vs_real_median": 0.10047321587850816,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.3014196476355245,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "lemon",
+   "statistic": "corr_40_80mm",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.02,
+    "real_vs_real_median": 0.13681460288784128,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.4104438086635238,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "physical",
+   "dataset": "lemon",
+   "statistic": "rms_uv",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.25,
+    "real_vs_real_median": 0.28142026350915483,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.8442607905274645,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "eegmmidb",
+   "statistic": "aperiodic_exponent",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.05,
+    "real_vs_real_median": 0.19497952878001817,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.5849385863400545,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "eegmmidb",
+   "statistic": "alpha_peak_db",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.25,
+    "real_vs_real_median": 0.10282746921863631,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.30848240765590895,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "eegmmidb",
+   "statistic": "eig_1",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.01,
+    "real_vs_real_median": 0.17496338599655492,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.5248901579896648,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "ongoing",
+   "dataset": "eegmmidb",
+   "statistic": "corr_40_80mm",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.02,
+    "real_vs_real_median": 0.20970601442942735,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.629118043288282,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "physical",
+   "dataset": "eegmmidb",
+   "statistic": "rms_uv",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.25,
+    "real_vs_real_median": 0.17387959139980363,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.5216387741994108,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "event",
+   "dataset": "ssvep",
+   "statistic": "snr_f_db",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.5,
+    "real_vs_real_median": 0.41652648258278924,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 1.2495794477483677,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "event",
+   "dataset": "ssvep",
+   "statistic": "apparent_latency_ms",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 5.0,
+    "real_vs_real_median": 0.35889752138836784,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 1.0766925641651035,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "event",
+   "dataset": "eegmmidb",
+   "statistic": "exec_mu_erd_contra",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.02,
+    "real_vs_real_median": 0.3654457962500548,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 1.0963373887501644,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "event",
+   "dataset": "eegmmidb",
+   "statistic": "imag_mu_erd_contra",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.02,
+    "real_vs_real_median": 0.31889441931827256,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.9566832579548177,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "event",
+   "dataset": "eegmmidb",
+   "statistic": "exec_mu_lateralization",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.02,
+    "real_vs_real_median": 0.27863093777342396,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.8358928133202719,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "event",
+   "dataset": "eegmmidb",
+   "statistic": "imag_mu_lateralization",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.02,
+    "real_vs_real_median": 0.3157569356885138,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 0.9472708070655415,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "evoked_avg",
+   "dataset": "ds000117",
+   "statistic": "pm_residual_over_evoked",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.02,
+    "real_vs_real_median": 0.4797363460632631,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 1.4392090381897893,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  },
+  {
+   "task": "evoked_avg",
+   "dataset": "ds000117",
+   "statistic": "rms_vs_n_slope",
+   "direction": "simulated covers real; gap smaller is better",
+   "coverage": {
+    "rule": ">= 90 % of validation subjects inside simulated 2.5-97.5 % quantiles",
+    "also_report": "exact binomial 95 % lower bound of the covered fraction",
+    "small_n": "report only when n_validation < 10"
+   },
+   "gap": {
+    "metric": "W1 / max(real IQR, floor)",
+    "floor": 0.02,
+    "real_vs_real_median": 0.730088535088307,
+    "relative_tolerance": "3 x real-vs-real median",
+    "absolute_tolerance": 2.190265605264921,
+    "note": "absolute tolerance = 3 x max(real-vs-real median, 0.1) so a near-zero baseline cannot make the gate unreachable"
+   },
+   "interval": "subject-level bootstrap 95 % (2,000 resamples)",
+   "statistical_unit": "subject",
+   "gate": "core"
+  }
+ ],
+ "sheet_thresholds": [
+  {
+   "statistic": "aperiodic slope median difference",
+   "tolerance": 0.3,
+   "unit": "subject, bootstrap interval",
+   "task": "T1.08"
+  },
+  {
+   "statistic": "task quota deviation",
+   "tolerance": "<= 2 percentage points",
+   "unit": "epoch/shard",
+   "task": "T2.01"
+  },
+  {
+   "statistic": "band-balanced recipe",
+   "tolerance": ">= 15 % per band",
+   "unit": "band-balance experiment only",
+   "task": "T2.04"
+  },
+  {
+   "statistic": "NMM spectral peak prominence",
+   "tolerance": "<= 2 x real 99th percentile",
+   "unit": "subject",
+   "task": "T2.05, T2.11"
+  },
+  {
+   "statistic": "footprint half-width ratio",
+   "tolerance": "[0.95, 1.05]; resolution-dependent near mesh spacing",
+   "unit": "per sigma",
+   "task": "T2.08"
+  },
+  {
+   "statistic": "normalized boundary jump",
+   "tolerance": "to be set in P0B; 30 % absolute jump diagnostic only",
+   "unit": "-",
+   "task": "T2.09"
+  },
+  {
+   "statistic": "C2ST AUC",
+   "tolerance": "report only",
+   "unit": "grouped by subject/ancestor, bootstrap",
+   "task": "T0.09-T0.11"
+  },
+  {
+   "statistic": "non-inferiority (rollback)",
+   "tolerance": "per task, P0B; 5 % as reference",
+   "unit": "paired fixed set",
+   "task": "R.03"
+  },
+  {
+   "statistic": "G1 recomputation tolerance",
+   "tolerance": "0.002 dB",
+   "unit": "same definition twice",
+   "task": "T0.02"
+  },
+  {
+   "statistic": "storage per sample",
+   "tolerance": "<= 2.5 MB target",
+   "unit": "-",
+   "task": "T1.09"
+  },
+  {
+   "statistic": "float16 relative error",
+   "tolerance": "< 1e-3 else keep float32",
+   "unit": "-",
+   "task": "T1.09"
+  }
+ ],
+ "correctness_checks": "units, closure, splits and storage are exact checks; not relaxed",
+ "illustration_only": "real median inside simulated 25-75 % quantiles (figure, not a gate)"
+}

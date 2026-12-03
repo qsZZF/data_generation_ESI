@@ -24,7 +24,7 @@ from Simulation_G2.g2_simulation_core import G2SourceSimulator, load_projection_
 from Simulation_G2.nmm_bank import noise_stream_ids, prepare_bank_segment, projection_hash, parent_group_ids
 from Simulation_G2.nmm_mixing import (mix_sources, make_sensors, disjoint_baseline_start,
                                      project_baseline, apply_physical_source_amplitude, validate_sensor_snr_settings)
-from Simulation_G3.atlas_profiles import get_atlas_profile
+from Simulation_G3.atlas_profiles import expected_projection_sha256, get_atlas_profile
 from Simulation_G3.g3_tvb_core import TVBSignalConfig, TVBSourceGenerator
 from Simulation_G3.nmm_sources import PRESETS, resolve_trajectory
 
@@ -38,6 +38,8 @@ SENSOR_NOISE_TYPES = {'iid_white', 'white', 'pink', 'powerlaw', 'neurodsp_powerl
 class NMMSimulationConfig:
     sample_id: str = 'NMM_sample'
     atlas: str = 'legacy998'
+    anatomy_dir: str | None = None          # replaces <root>/Anatomy (leadfield, cortex, channel labels, atlas maps)
+    projection_path: str | None = None      # vertex map of the atlas; must match the named atlas
     preset: str = 'spike_origin'
     provider: str = 'cache'
     bank_dir: str | None = None
@@ -176,18 +178,22 @@ class NMMSourceSimulator:
         self._loaded_atlas = None
         self.noise_reader = noise_reader
 
-    def _get_backend(self, profile, bank_dir):
+    @staticmethod
+    def _profile(config):
+        return get_atlas_profile(config.atlas, anatomy_dir=config.anatomy_dir, projection_path=config.projection_path)
+
+    def _get_backend(self, profile, bank_dir, anatomy_dir=None):
+        anatomy = Path(anatomy_dir) if anatomy_dir else ROOT / 'Anatomy'
         if self._backend is None or (self._loaded_atlas is not None and self._loaded_atlas != profile['atlas_id']):
             self._backend = G2SourceSimulator.from_paths(
-                ROOT / 'Anatomy/Gain_20k_FS.mat', ROOT / 'Anatomy/Cortex_FS_20k.mat',
+                anatomy / 'Gain_20k_FS.mat', anatomy / 'Cortex_FS_20k.mat',
                 profile['projection_path'], bank_dir)
             self._loaded_atlas = profile['atlas_id']
-            with h5py.File(ROOT / 'Anatomy/Chanlocs.mat') as handle:
+            with h5py.File(anatomy / 'Chanlocs.mat') as handle:
                 self._channel_names = [''.join(chr(int(c)) for c in np.asarray(handle[ref]).flat)
                                        for ref in np.asarray(handle['chanlocs/labels']).flat]
-        expected = load_projection_matrix(profile['projection_path'])
         if (self._backend.n_regions != profile['n_regions']
-                or projection_hash(self._backend.projection_matrix) != projection_hash(expected)):
+                or projection_hash(self._backend.projection_matrix) != expected_projection_sha256(profile)):
             raise ValueError('Backend projection does not match the configured atlas')
         return self._backend
 
@@ -222,9 +228,9 @@ class NMMSourceSimulator:
                         real_noise_srate=None, real_noise_channel_names=None, real_noise_recording_id=None):
         """Return component arrays plus a JSON-safe manifest (no hidden mutable result)."""
         _validate(config)
-        profile = get_atlas_profile(config.atlas)
+        profile = self._profile(config)
         bank_dir = Path(config.bank_dir) if config.bank_dir else ROOT / 'generated_simulation_dataset/NMM_unified' / config.atlas
-        backend = self._get_backend(profile, bank_dir)
+        backend = self._get_backend(profile, bank_dir, config.anatomy_dir)
         sensor_seed = _seed(config.random_seed, config.sensor_seed, 2)
         real_noise_provenance = None
         if config.real_noise_registry is not None:
@@ -304,7 +310,8 @@ class NMMSourceSimulator:
                 else:
                     raise ValueError('Could not sample disjoint foreground regions; reduce n_active_regions or change the atlas')
         raw, times, entry = resolve_trajectory(source_config, provider=config.provider, atlas=config.atlas,
-                                                bank_dir=bank_dir, sample_id=config.nmm_sample_id)
+                                                bank_dir=bank_dir, sample_id=config.nmm_sample_id,
+                                                anatomy_dir=config.anatomy_dir, projection_path=config.projection_path)
         if entry['source_unit'] != 'mV_PSP':
             raise ValueError('Unified JR source mixing requires unnormalized PSP recordings')
         foreground = prepare_bank_segment(raw, times, srate=config.srate,
@@ -340,7 +347,8 @@ class NMMSourceSimulator:
             bg_raw, bg_times, background_entry = resolve_trajectory(background_config,
                 provider=background_provider, atlas=config.atlas,
                 bank_dir=Path(config.background_bank_dir) if config.background_bank_dir else bank_dir,
-                sample_id=config.background_sample_id)
+                sample_id=config.background_sample_id,
+                anatomy_dir=config.anatomy_dir, projection_path=config.projection_path)
             bg_manifest = background_entry['manifest']
             model = bg_manifest.get('model', {})
             if (background_entry['source_unit'] != 'mV_PSP' or bg_manifest.get('signal_type') != 'resting_jr'
@@ -476,7 +484,7 @@ class NMMSourceSimulator:
             digest.update(array.tobytes())
             return digest.hexdigest()
 
-        profile = get_atlas_profile(config.atlas)
+        profile = self._profile(config)
         bank_dir = Path(config.bank_dir) if config.bank_dir else ROOT / 'generated_simulation_dataset/NMM_unified' / config.atlas
         resource_paths = [Path(profile['projection_path']), Path(profile['connectivity_path'])]
         # Bank indexes are appendable; bind only the selected immutable recordings.

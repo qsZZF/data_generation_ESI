@@ -1,0 +1,79 @@
+{
+ "summary": {
+  "n_recipes": 200,
+  "n_residual_using": 150,
+  "worker_draws": 400,
+  "workers": 10,
+  "fresh_processes": 20,
+  "errors": 0,
+  "differ_from_fresh": 0,
+  "second_draw_differs": 0,
+  "incidents": 0,
+  "guard": [
+   {
+    "pid": 16320,
+    "builds": 1,
+    "reuses": 33,
+    "reinserts": 33
+   },
+   {
+    "pid": 28876,
+    "builds": 1,
+    "reuses": 33,
+    "reinserts": 33
+   },
+   {
+    "pid": 33256,
+    "builds": 1,
+    "reuses": 35,
+    "reinserts": 35
+   },
+   {
+    "pid": 4156,
+    "builds": 1,
+    "reuses": 25,
+    "reinserts": 25
+   },
+   {
+    "pid": 32048,
+    "builds": 1,
+    "reuses": 27,
+    "reinserts": 27
+   },
+   {
+    "pid": 23016,
+    "builds": 1,
+    "reuses": 25,
+    "reinserts": 25
+   },
+   {
+    "pid": 34996,
+    "builds": 1,
+    "reuses": 27,
+    "reinserts": 27
+   },
+   {
+    "pid": 16676,
+    "builds": 1,
+    "reuses": 27,
+    "reinserts": 27
+   },
+   {
+    "pid": 23836,
+    "builds": 1,
+    "reuses": 29,
+    "reinserts": 29
+   },
+   {
+    "pid": 31208,
+    "builds": 1,
+    "reuses": 29,
+    "reinserts": 29
+   }
+  ],
+  "wall_s": 116.71330618858337,
+  "passed": true
+ },
+ "errors": [],
+ "differ": []
+}

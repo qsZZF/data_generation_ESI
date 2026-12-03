@@ -1,0 +1,251 @@
+{
+ "(0.3, 1.3)": {
+  "n_rows": 3496,
+  "snr": [
+   -10.0,
+   5.0
+  ],
+  "rel": [
+   0.3,
+   1.3
+  ],
+  "statistics": {
+   "rms_vs_n_slope": {
+    "position": 0.3311800168495146,
+    "width": 1.0405931843143519,
+    "width_ci": [
+     0.9974733123817437,
+     1.0869571126525333
+    ],
+    "covered": 6,
+    "need": 6
+   },
+   "baseline_ratio_avg_over_single": {
+    "position": 0.17785557859481982,
+    "width": 2.9911383325920666,
+    "width_ci": [
+     2.743672941887085,
+     3.2686945439271504
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "pm_residual_exponent": {
+    "position": 0.1483786353045543,
+    "width": 1.4088241060044797,
+    "width_ci": [
+     1.3535985371161543,
+     1.4758562629339187
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "pm_residual_over_evoked": {
+    "position": 0.023993144278033375,
+    "width": 2.8351484534151443,
+    "width_ci": [
+     2.6949749067135316,
+     2.9365598733468286
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "gfp_peak_over_baseline": {
+    "position": 0.1818795960573166,
+    "width": 2.209614291887036,
+    "width_ci": [
+     2.091295218057949,
+     2.352873219363867
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "gfp_peak_latency_ms": {
+    "position": 0.2857142857142857,
+    "width": 1.8571428571428572,
+    "width_ci": [
+     1.7142857142857142,
+     1.8571428571428572
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "n_topo_components_95": {
+    "position": 0.0,
+    "width": 0.0,
+    "width_ci": [
+     0.0,
+     1.0
+    ],
+    "covered": 7,
+    "need": 6
+   }
+  }
+ },
+ "(0.3, 1.1)": {
+  "n_rows": 2809,
+  "snr": [
+   -10.0,
+   5.0
+  ],
+  "rel": [
+   0.3,
+   1.1
+  ],
+  "statistics": {
+   "rms_vs_n_slope": {
+    "position": 0.33344879570680874,
+    "width": 1.0246783129517585,
+    "width_ci": [
+     0.9767382619507863,
+     1.079160887762047
+    ],
+    "covered": 6,
+    "need": 6
+   },
+   "baseline_ratio_avg_over_single": {
+    "position": 0.2191434830328473,
+    "width": 2.6282667370682646,
+    "width_ci": [
+     2.408515618912225,
+     2.9204076623194015
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "pm_residual_exponent": {
+    "position": 0.15302070456137082,
+    "width": 1.4282415078201984,
+    "width_ci": [
+     1.3618668275887005,
+     1.4942079100065786
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "pm_residual_over_evoked": {
+    "position": 0.031422319785938346,
+    "width": 2.8713806105190023,
+    "width_ci": [
+     2.7265715242844104,
+     3.0303492335099027
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "gfp_peak_over_baseline": {
+    "position": 0.23942315719504878,
+    "width": 2.2187590554618537,
+    "width_ci": [
+     2.082822691708947,
+     2.361728042961762
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "gfp_peak_latency_ms": {
+    "position": 0.2857142857142857,
+    "width": 1.8571428571428572,
+    "width_ci": [
+     1.7142857142857142,
+     1.8571428571428572
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "n_topo_components_95": {
+    "position": 0.0,
+    "width": 0.0,
+    "width_ci": [
+     0.0,
+     1.0
+    ],
+    "covered": 7,
+    "need": 6
+   }
+  }
+ },
+ "(0.4, 1.1)": {
+  "n_rows": 2465,
+  "snr": [
+   -10.0,
+   5.0
+  ],
+  "rel": [
+   0.4,
+   1.1
+  ],
+  "statistics": {
+   "rms_vs_n_slope": {
+    "position": 0.33966282814170906,
+    "width": 1.009862554639829,
+    "width_ci": [
+     0.9633469384551249,
+     1.076091963806658
+    ],
+    "covered": 6,
+    "need": 6
+   },
+   "baseline_ratio_avg_over_single": {
+    "position": 0.16270661769970343,
+    "width": 2.9527829567337456,
+    "width_ci": [
+     2.6462611203621544,
+     3.275906834023301
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "pm_residual_exponent": {
+    "position": 0.1505762722627434,
+    "width": 1.4204249755918916,
+    "width_ci": [
+     1.3468989045749011,
+     1.4967001060309562
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "pm_residual_over_evoked": {
+    "position": 0.011636493962289322,
+    "width": 2.82350908832093,
+    "width_ci": [
+     2.66618483317667,
+     2.9726361415010243
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "gfp_peak_over_baseline": {
+    "position": 0.21496401728475933,
+    "width": 2.1898959569753993,
+    "width_ci": [
+     2.0635414208504073,
+     2.3433156409333797
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "gfp_peak_latency_ms": {
+    "position": 0.2857142857142857,
+    "width": 1.8571428571428572,
+    "width_ci": [
+     1.7142857142857142,
+     1.8571428571428572
+    ],
+    "covered": 7,
+    "need": 6
+   },
+   "n_topo_components_95": {
+    "position": 0.0,
+    "width": 0.0,
+    "width_ci": [
+     0.0,
+     0.0
+    ],
+    "covered": 7,
+    "need": 6
+   }
+  }
+ }
+}

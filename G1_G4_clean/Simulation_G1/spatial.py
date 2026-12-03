@@ -1,7 +1,7 @@
 """Shared foreground support checks and phenomenological spatial envelopes.
 
 The envelope changes weights inside a fixed support; it is not a diffusion PDE.
-Time is elapsed seconds from the first exported sample, before source demeaning.
+Time is elapsed seconds from the first exported sample, (the foreground is not demeaned).
 """
 from dataclasses import dataclass
 

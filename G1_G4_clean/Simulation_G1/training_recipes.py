@@ -19,20 +19,31 @@ import platform
 import numpy as np
 import scipy
 
-from .g1_simulation_core import G1SimulationConfig, G1ScenarioSampler, G1SourceSimulator
+from .g1_simulation_core import (G1SimulationConfig, G1ScenarioSampler, G1SourceSimulator,
+                                GLOBAL_BACKGROUND_MODES, MIN_LOCAL_SOURCE_SNR_DB, SOURCE_SNR_MODES)
 
 SCHEMA = "g1-recipes-v4"
 LEGACY_SCHEMA = "g1-recipes-v1"
 RESOURCE_SCHEMA = "g1-recipes-v2"
 STREAMS = ("spatial", "waveform", "gain", "background", "sensor")
 PROFILES = ("uniform", "decay", "diffuse", "contract", "pulse")
-# label, fraction, possible source counts, area range(cm2), sensor SNR, source SNR, seed spacing(mm)
+# label, fraction, possible source counts, area range(cm2), sensor SNR, local source SNR, seed spacing(mm)
+# Local source SNR, used only by source_snr_mode='local_active': area-weighted power on the patch
+# supports during active samples, patches vs the spectral_rest background. Never below
+# MIN_LOCAL_SOURCE_SNR_DB (5 dB). Not used in production: calibrating a whole-cortex background on the
+# patch buries the patch at the sensors (DATA_GENERATION_PLAN.md section 2.3).
 LEVELS = (
-    ("easy", .20, (1, 1, 1, 2, 2), (.5, 4.), (15., 30.), (25., 40.), 30.),
-    ("medium", .35, (2, 3, 4), (.5, 8.), (5., 20.), (15., 30.), 25.),
-    ("hard", .35, (3, 4, 5, 6), (.25, 12.), (-5., 10.), (8., 20.), 20.),
-    ("extreme", .10, (4, 5, 6, 7, 8), (.25, 20.), (-10., 5.), (0., 12.), 15.),
+    ("easy", .20, (1, 1, 1, 2, 2), (.5, 4.), (15., 30.), (15., 25.), 30.),
+    ("medium", .35, (2, 3, 4), (.5, 8.), (5., 20.), (10., 20.), 25.),
+    ("hard", .35, (3, 4, 5, 6), (.25, 12.), (-5., 10.), (6., 14.), 20.),
+    ("extreme", .10, (4, 5, 6, 7, 8), (.25, 20.), (-10., 5.), (5., 10.), 15.),
 )
+# Whole-cortex SNR ranges of the legacy 'global' mode (whole-epoch mean power).
+WHOLE_CORTEX_SNR = {"easy": (35., 50.), "medium": (25., 40.), "hard": (18., 30.), "extreme": (10., 22.)}
+# source_snr_mode='summed_active' (production since 2026-11-17: area-summed active-window power,
+# patches vs whole cortex). 5 dB below WHOLE_CORTEX_SNR (2026-11-17) so the source background stays
+# visible near the patches; extreme sits on the 5 dB floor. See DATA_GENERATION_PLAN.md section 2.3.
+SUMMED_ACTIVE_SNR = {"easy": (30., 45.), "medium": (20., 35.), "hard": (13., 25.), "extreme": (5., 17.)}
 
 
 def _seed(root, *keys):
@@ -78,7 +89,8 @@ def generator_identity():
                       ("g1_simulation_core.py", "spatial.py", "training_recipes.py", "noise_covariance.py",
                        "geometry.py", "spectral.py", "cortical.py", "geodesic.py",
                        "amplitude.py", "observability.py", "multiscale.py", "real_noise.py", "sample_io.py", "quality.py",
-                       "presets.py", "network_erp.py", "wx_pilot.py", "wx_partitioned.py", "network_recipes.py")},
+                       "presets.py", "network_erp.py", "wx_pilot.py", "wx_partitioned.py", "network_recipes.py",
+                       "diversity.py")},
             "python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__}
 
 
@@ -102,11 +114,20 @@ def _write_rows(path, rows):
             "sha256": _digest(path), "index_sha256": _digest(index_path)}
 
 
-def _variant(support, index, base, dataset_seed, families):
-    # Five profile variants can share a temporal realization without repeating geometry.
+# Per-variant jitter inside a temporal group: amplitude is multiplied by exp(U(-a, a)) and event
+# latencies move by U(-f, f) of the window, so grouped samples are related but not identical.
+TEMPORAL_JITTER = dict(log_amplitude=.2, latency_fraction=.05)
+
+
+def _variant(support, index, base, dataset_seed, families, global_background_modes=None):
+    # Five profile variants share one temporal design (families, arrangement, connectivity, coupling,
+    # source SNR) but not one realization: each variant gets its own stochastic seeds, patch gains
+    # and a small jitter of amplitude, event timing and carrier phase.
     group = index//len(PROFILES)
     root = _seed(dataset_seed, support["index"], group, 23)
     rng = np.random.default_rng(root)
+    variant_seed = _seed(dataset_seed, support["index"], index, 31)
+    temporal_rng = np.random.default_rng(_seed(variant_seed, 7))
     sampler = G1ScenarioSampler(random_seed=_seed(root, 1))
     level = next(item for item in LEVELS if item[0] == support["difficulty"])
     count = len(support["seed_vertices"])
@@ -118,16 +139,22 @@ def _variant(support, index, base, dataset_seed, families):
     duration = t1-t0
     event_times = []
     for kind, params in waveforms:
+        # One shift per waveform keeps the shape of a multi-component ERP; events stay in [.2, .7] of the window.
+        shift = float(temporal_rng.uniform(-TEMPORAL_JITTER["latency_fraction"], TEMPORAL_JITTER["latency_fraction"])*duration)
+        params["amplitude"] = float(params.get("amplitude", 1.)*np.exp(temporal_rng.uniform(
+            -TEMPORAL_JITTER["log_amplitude"], TEMPORAL_JITTER["log_amplitude"])))
         if kind == "erp":
             for component in params["components"]:
-                component["latency_s"] = float(t0+rng.uniform(.25, .65)*duration)
+                component["latency_s"] = float(t0+rng.uniform(.25, .65)*duration+shift)
                 event_times.append(component["latency_s"]-t0)
         elif kind == "spike":
-            params["latency_s"] = float(t0+rng.uniform(.25, .65)*duration)
+            params["latency_s"] = float(t0+rng.uniform(.25, .65)*duration+shift)
             event_times.append(params["latency_s"]-t0)
-        elif kind == "ersp" and params["modulation"]["type"] != "ampmod":
-            params["modulation"]["latency_s"] = float(t0+rng.uniform(.25, .65)*duration)
-            event_times.append(params["modulation"]["latency_s"]-t0)
+        elif kind == "ersp":
+            params["base_phase_rad"] = float(temporal_rng.uniform(0., 2*np.pi))
+            if params["modulation"]["type"] != "ampmod":
+                params["modulation"]["latency_s"] = float(t0+rng.uniform(.25, .65)*duration+shift)
+                event_times.append(params["modulation"]["latency_s"]-t0)
     mode = "independent"
     coupling = 0.
     if arrangement == "synchronous":
@@ -146,26 +173,33 @@ def _variant(support, index, base, dataset_seed, families):
     transition = float(rng.uniform(.15, .45)*duration)
     center = float(np.median(event_times)) if event_times else .5*duration
     start = float(np.clip(center-transition/2, 0., duration-transition))
-    variant_seed = _seed(dataset_seed, support["index"], index, 31)
     noise_rng = np.random.default_rng(variant_seed)
     background_enabled = bool(rng.integers(6))
     background_settings = base.get('source_background_spectral', {})
     bg_type = 'spectral_rest' if background_settings and background_enabled else None
+    snr_mode = base.get('source_snr_mode', 'global')
+    source_snr_range = {'local_active': level[5], 'summed_active': SUMMED_ACTIVE_SNR[level[0]]}.get(
+        snr_mode, WHOLE_CORTEX_SNR[level[0]])
     config = dict(
         sample_id=f"g1_{support['support_id'][:16]}_{index:03d}",
         random_seed=variant_seed,
-        component_seeds={name: _seed(root, stream) for stream, name in enumerate(STREAMS)},
-        patch_gains=[1.]*count if arrangement == "synchronous" else rng.uniform(.9, 1.1, count).tolist(),
+        component_seeds={name: _seed(root if name == "spatial" else variant_seed, stream)
+                         for stream, name in enumerate(STREAMS)},
+        patch_gains=[1.]*count if arrangement == "synchronous" else temporal_rng.uniform(.9, 1.1, count).tolist(),
         decay_mm=decays, waveform_params=waveforms, connectivity_mode=mode, coupling=coupling,
         spatial=dict(mode="static" if profile in {"uniform", "decay"} else profile,
                      area_threshold_cm2=None, hop_threshold=None, start_s=start, duration_s=transition),
         source_background_type=bg_type,
         source_background_spectral=background_settings if bg_type == 'spectral_rest' else {},
-        source_snr_db=None if bg_type is None else float(rng.uniform(*level[5])),
+        source_snr_db=None if bg_type is None else float(rng.uniform(*source_snr_range)),
         sensor_noise_type='iid_white',
         sensor_snr_db=float(noise_rng.uniform(*level[4])),
     )
     config["component_seeds"]["sensor"] = _seed(variant_seed, 4)
+    if bg_type == 'spectral_rest' and snr_mode != 'global':
+        # The smooth global field binds to source_snr_db; only its mode count is stored ({} = off).
+        config["source_global_background"] = (dict(n_modes=int(global_background_modes))
+                                              if global_background_modes else {})
     if base.get('amplitude_mode') == 'physical':
         config['sensor_snr_db'] = None
     return dict(support_index=support["index"], support_id=support["support_id"], split=support["split"],
@@ -219,8 +253,26 @@ def build_recipe_dataset(simulator, output_dir, *, n_supports=25000, variants_pe
                          source_background_spectral=None, covariance_estimator='empirical',
                          patch_geometry='geodesic', amplitude_settings=None, record_observability=False,
                          real_noise_registry=None, allow_combined_real_source_background=False,
-                         source_background_multiscale=None, sensor_snr_mode='active_rms', baseline_duration_s=2.):
-    """Write recipes only; no source signals, sensor arrays or PSDs are computed."""
+                         source_background_multiscale=None, sensor_snr_mode='active_rms', baseline_duration_s=2.,
+                         source_snr_mode='summed_active', global_background_modes=0):
+    """Write recipes only; no source signals, sensor arrays or PSDs are computed.
+
+    source_snr_mode='summed_active' (default) sets the spectral_rest background by area-summed
+    active-window power, patches vs the whole cortex, with the SUMMED_ACTIVE_SNR ranges;
+    'local_active' calibrates it on the patch supports with the LEVELS ranges; 'global' is the
+    legacy whole-epoch mean. In the two active-window modes, global_background_modes>0 also adds a
+    smooth whole-cortex field from that many low LBO modes to every background-enabled recipe,
+    bound to the same source SNR (0 or None disables it). The legacy global mode never adds it.
+    """
+    if source_snr_mode not in SOURCE_SNR_MODES:
+        raise ValueError(f'source_snr_mode must be one of {SOURCE_SNR_MODES}')
+    floors = {'local_active': min(level[5][0] for level in LEVELS),
+              'summed_active': min(low for low, _ in SUMMED_ACTIVE_SNR.values())}
+    if floors.get(source_snr_mode, np.inf) < MIN_LOCAL_SOURCE_SNR_DB:
+        raise ValueError(f'{source_snr_mode} source SNR ranges must stay >= {MIN_LOCAL_SOURCE_SNR_DB} dB')
+    if global_background_modes is not None and (isinstance(global_background_modes, bool)
+            or not isinstance(global_background_modes, int) or global_background_modes < 0):
+        raise ValueError('global_background_modes must be a nonnegative integer or None')
     for name, value in (("n_supports", n_supports), ("variants_per_support", variants_per_support),
                         ("eval_variants_per_support", eval_variants_per_support), ("shard_size", shard_size)):
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
@@ -297,7 +349,7 @@ def build_recipe_dataset(simulator, output_dir, *, n_supports=25000, variants_pe
         sensor_snr_mode=sensor_snr_mode, sensor_noise_peak_ratio=sensor_noise_peak_ratio,
         covariance_estimator=covariance_estimator, patch_geometry=patch_geometry,
         record_observability=record_observability, **amplitude,
-        normalize_source=not physical))
+        normalize_source=not physical, roi_normalization='rms', source_snr_mode=source_snr_mode))
     if physical:
         base.update(sensor_noise_peak_ratio=None, sensor_snr_db=None)
     base['source_background_spectral'] = background_settings
@@ -348,7 +400,7 @@ def build_recipe_dataset(simulator, output_dir, *, n_supports=25000, variants_pe
     for support in supports:
         count = variants_per_support if support["split"] == "train" else eval_variants_per_support
         for variant_index in range(count):
-            row = _variant(support, variant_index, base, seed, families)
+            row = _variant(support, variant_index, base, seed, families, global_background_modes)
             if row['config']['source_background_type'] == 'spectral_rest' and multiscale_settings:
                 row['config']['source_background_multiscale'] = multiscale_settings
             if noise_records is not None:
@@ -362,7 +414,8 @@ def build_recipe_dataset(simulator, output_dir, *, n_supports=25000, variants_pe
                 if (record['noise_role'] in ('resting_background', 'prestimulus', 'residual')
                         and not allow_combined_real_source_background):
                     row['config'].update(source_background_type=None, source_snr_db=None,
-                                         source_background_spectral={}, source_background_multiscale={})
+                                         source_background_spectral={}, source_background_multiscale={},
+                                         source_global_background={})
             for key in ("split", "difficulty", "spatial_profile"):
                 counts[key][row[key]] += 1
             counts["source_count"][len(support["seed_vertices"])]+=1
@@ -528,6 +581,11 @@ def _parse_args(argv=None):
     parser.add_argument('--sensor-snr-mode', choices=('active_rms', 'global_rms', 'robust_global_rms'),
                         default='active_rms', help='Activity-window calibration by default')
     parser.add_argument('--covariance-estimator', choices=('empirical', 'oas'), default='empirical')
+    parser.add_argument('--source-snr-mode', choices=SOURCE_SNR_MODES, default='summed_active',
+                        help='summed_active: area-summed active power, patches vs whole cortex; '
+                             'local_active: on the patch supports only')
+    parser.add_argument('--global-background-modes', type=int, default=0,
+                        help=f'Low LBO modes of the bound smooth whole-cortex field (0 = off; was {GLOBAL_BACKGROUND_MODES})')
     parser.add_argument('--patch-geometry', choices=('geodesic', 'legacy_bfs'), default='geodesic')
     parser.add_argument('--amplitude-config', type=Path, help='Explicit physical amplitude/unit settings JSON')
     parser.add_argument('--record-observability', action='store_true')
@@ -574,6 +632,7 @@ def main(argv=None):
         real_noise_registry=args.real_noise_registry,
         allow_combined_real_source_background=args.allow_combined_real_source_background,
         sensor_snr_mode=args.sensor_snr_mode,
+        source_snr_mode=args.source_snr_mode, global_background_modes=args.global_background_modes,
         covariance_estimator=args.covariance_estimator,
         patch_geometry=args.patch_geometry, record_observability=args.record_observability,
         amplitude_settings=_read_settings(args.amplitude_config, args.path_root),

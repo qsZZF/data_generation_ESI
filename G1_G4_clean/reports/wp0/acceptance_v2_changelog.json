@@ -1,0 +1,62 @@
+{
+ "summary": "acceptance-v2 supersedes acceptance-v1 (rules_sha256 d639af12756fa5aa4fbe24a0dbeb2f3ac08336c4411bf52e62720d5a053f0cab). Kept unchanged: gate_split, fit_split, split_manifest_sha256, test_lists_sha256, sheet_thresholds, correctness_checks, illustration_only.",
+ "sequence_of_events": [
+  "2026-11-24 10:36 UTC: acceptance.json (later v1) written as proposed.",
+  "2026-11-24 11:27 UTC: T0.11 evaluated 800 simulated samples against these exact rules; the results (reports/baseline_P0.md) were reported to the project owner in chat on 2026-11-24.",
+  "2026-11-24 15:44 UTC: v1 frozen after sign-off, unchanged.",
+  "2026-11-24 16:10 UTC (2026-11-25 00:10 local): the v2 rationale was first written in chat. This is after the T0.11 results were seen; the requested statement that the rationale was written before those results were seen is not supported by the record and is not made here.",
+  "2026-11-25: owner instructed v2 (core set, S, position/width/coverage, gates). T0.12 (noise diagnosis) was run after the core set had been specified.",
+  "2026-11-24 18:21 UTC: validation look 1 (P1 progress gate after T1.08 round 1, reports/wp1/p1_progress_gate.md): fails; alpha 0/3, corr 0-40 mm 1/3.",
+  "2026-11-25 06:09 UTC: T1.08 round 2 fitted per-montage noise ranges and a wider alpha height on GigaDB + LEMON calibration subjects; EEGMMIDB received the hull of the fitted ranges by a rule declared before the fit.",
+  "2026-11-25 06:53 UTC: validation look 2 (reports/wp1/p1_progress_gate_r2.md): fails on corr 0-40 mm only (GigaDB pass, LEMON width 0.70, EEGMMIDB position 0.86 and worse than P0).",
+  "2026-11-25: the EEGMMIDB result prompted a design review by the project owner. Decision: (a) the generator must not condition on the montage, so one noise range (-22 ... +4 dB, the hull already used as the fallback) is used for every montage; (b) the heterogeneity amendment below. Nothing was fitted to EEGMMIDB, before or after this decision.",
+  "2026-11-25 09:45 UTC: amendment written into acceptance-v2 (proposed) and the heterogeneity classification computed from calibration subjects, before validation look 3 was run. The rules hash recorded at freezing equals the hash of this amended proposal; the look-3 result is appended to this log afterwards (the log is not part of the hash).",
+  "2026-11-25: validation look 3 run under the amended proposal (rules hash 77260a90...): progress gate passes. v2 then frozen with no rule change; the frozen hash equals the proposal hash."
+ ],
+ "reasons": {
+  "coverage_vs_W1_conflict": "v1 gated W1/IQR against a tolerance and coverage at once; wide simulated distributions pass coverage but fail W1 by construction. v2 separates location (position) from spread (width ratio with a two-sided band).",
+  "small_n_false_fail": "v1 required >= 90 % coverage; with 11-18 gate subjects the false-fail rate of a correct simulator is large. v2 uses covered >= binom.ppf(0.05, n_gate, 0.95).",
+  "evoked_and_event_gates": "no current generator produces trial averages or task-structured events; those rules are pending until a generator exists, then gate on calibration + validation by subject-level k-fold for SSVEP and ds000117.",
+  "baseline_source": "v1 tolerances came from per-dataset real-vs-real W1 medians on calibration halves; v2 scales by one pooled S per statistic.",
+  "S_replaces_per_dataset_IQR": "per-dataset IQR made the tolerance depend on dataset size and homogeneity (e.g. LEMON corr 0-40 mm calibration IQR 0.048 vs GigaDB 0.163); S = median of the three calibration IQRs.",
+  "core_set": "aperiodic_exponent, alpha_peak_db, eig_2to5_share, corr_0_40mm (specified by the owner before T0.12 ran). T0.12 then showed all four move with the noise model (production-mix medians, white noise A1 -> brain background A3: exponent 0.83 -> 1.33, alpha peak 3.6 -> 5.9 dB, lambda2-5 share 0.22 -> 0.39, corr 0-40 mm 0.58-0.63 -> 0.84). corr 0-40 mm is noise-sensitive but no noise condition closed its gap.",
+  "rms_uv": "pending (WP4); never counted as passed.",
+  "montage_agnostic_noise": "Per-montage noise levels make the training prior depend on the recording system: they fit the montages they were fitted on and fail on unseen ones (EEGMMIDB at look 2). Fitting EEGMMIDB would repeat the problem for every later dataset. One range for every montage is a design rule, not a fit; tasks.ongoing now rejects per-montage ranges.",
+  "heterogeneous_statistics": "Where the real datasets differ by more than the tolerance, the per-dataset position rule cannot be met by one montage-agnostic generator and asks the wrong question. Calibration medians of corr 0-40 mm are 0.581 (GigaDB), 0.647 (EEGMMIDB), 0.813 (LEMON): spread 1.57 S. Exponent 0.61 S, alpha 0.43 S, lambda2-5 share 0.61 S stay per dataset. For a heterogeneous statistic the position is judged against the pooled validation subjects; width and coverage stay per dataset, so each dataset's subjects must still fall inside the simulated range."
+ },
+ "p0_recompute": {
+  "data": "baseline_sims --out baseline_P0_v2: production noise, 1000 samples per family (8000 distinct parents), stable seeds; indices 0-99 reproduce T0.12 A1 exactly (max |diff| 0). Report: reports/wp0/baseline_P0_v2.json.",
+  "v2_production_mix": "11 of 12 core rules fail; the one pass is GigaDB alpha_peak_db (position 0.43, width 0.73 with interval [0.70, 0.75] touching the 0.75 bound). Coverage passes everywhere (11/11, 40/40, 18/18).",
+  "v1_on_same_draws": "no family and no mixture passes the v1 core gap gate in any dataset.",
+  "v1_failure_to_v2_pass": "NOT none. Gate level: no stratum passes under either version, so no gate verdict flips. Production mix: no statistic flips. Single families: EEGMMIDB alpha_peak_db flips from v1 fail to v2 pass for 6 families on the new draws (G1, compose_full, compose_indep, local_only, sharp_background, inverted_scale) and 5 of them on the original T0.11 draws, because v2 measures alpha position against the pooled S (7.34 dB) while v1 used W1 against EEGMMIDB's own tolerance. The requested statement that no v1 failure becomes a v2 pass is therefore not made."
+ },
+ "validation_looks": {
+  "note": "The validation split is used as development data; each look is recorded with its reason. The test split stays unread until P4.",
+  "looks": [
+   {
+    "look": 1,
+    "utc": "2026-11-24T18:21Z",
+    "after": "T1.08 round 1",
+    "result": "fail",
+    "report": "reports/wp1/p1_progress_gate.md"
+   },
+   {
+    "look": 2,
+    "utc": "2026-11-25T06:53Z",
+    "after": "T1.08 round 2 (per-montage noise, alpha 0-16 dB)",
+    "result": "fail (corr 0-40 mm)",
+    "report": "reports/wp1/p1_progress_gate_r2.md"
+   },
+   {
+    "look": 3,
+    "after": "montage-agnostic noise + heterogeneity amendment",
+    "reason": "the generator must not condition on the montage, and the per-dataset rule cannot be met for heterogeneous statistics; prompted by the EEGMMIDB result of look 2; nothing fitted to EEGMMIDB",
+    "result": "pass",
+    "utc": "2026-11-25 (after the amendment, see sequence_of_events)",
+    "report": "reports/wp1/p1_progress_gate_r3.md",
+    "detail": "rule 1 holds; rule 2: exponent 3/3, alpha 3/3, lambda2-5 share 2/3 (GigaDB position 0.68 fails), corr 0-40 mm 3/3 (pooled position 0.12; coverage 10/11, 40/40, 17/18). 0 errors in 8,000 samples."
+   }
+  ]
+ },
+ "reported_not_tuned": "Thin GigaDB margins at look 2 (exponent position 0.32, lambda2-5 share position 0.52) are reported, not tuned. At look 3: GigaDB lambda2-5 share position 0.68 (fails in that dataset; the statistic passes 2 of 3); GigaDB corr 0-40 mm per-dataset position 1.38 (report only under the amendment); C2ST AUC 0.93-0.97 (report only)."
+}

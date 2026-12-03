@@ -1,0 +1,2718 @@
+{
+ "recipe_set": "C:\\Users\\CLIC\\Desktop\\ProjectByZhao\\ESI\\data_generation_ESI\\G1_G4_clean\\generated_simulation_dataset\\compose_cache\\G1_recipes.pre_tie_fix_20261122",
+ "schema": "g1-recipes-v4",
+ "code": "C:\\Users\\CLIC\\Desktop\\ProjectByZhao\\ESI\\data_generation_ESI\\G1_G4_clean\\generated_simulation_dataset\\compose_cache\\G1_recipes.pre_tie_fix_20261122\\generator_snapshot\\Simulation_G1",
+ "n": 1152,
+ "n_passed": 0,
+ "n_rejected": 41,
+ "n_generation_error": 0,
+ "substitution": "none (requested_index == resolved_index for every row)",
+ "rows": [
+  {
+   "requested_index": 10,
+   "resolved_index": 10,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 8.754619133199135,
+   "qc_selected_snr_db": 10.400601319304178,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "116d847395a57599d25f8d69cbdd601128fa687e5b78c4ade8849411a8f10c08",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 13.504556067480001,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 10.400601319304178,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -2.457310430644612,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -2.457310430644612,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -2.457310430644612,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -2.457310430644612,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -2.457310430644612,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -2.457310430644612,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 247
+   }
+  },
+  {
+   "requested_index": 11,
+   "resolved_index": 11,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 1.4195910249201837,
+   "qc_selected_snr_db": 3.0655112672153453,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "116d847395a57599d25f8d69cbdd601128fa687e5b78c4ade8849411a8f10c08",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 8.98494909704442,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 3.0655112672153453,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -9.78993880741516,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -9.78993880741516,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -9.78993880741516,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -9.78993880741516,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -9.78993880741516,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -9.78993880741516,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 247
+   }
+  },
+  {
+   "requested_index": 12,
+   "resolved_index": 12,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": -3.058922595835769,
+   "qc_selected_snr_db": -1.4129881251683378,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "116d847395a57599d25f8d69cbdd601128fa687e5b78c4ade8849411a8f10c08",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 11.70126772320217,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": -1.4129881251683378,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -14.269003715891296,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -14.269003715891296,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -14.269003715891296,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -14.269003715891296,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -14.269003715891296,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -14.269003715891296,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 247
+   }
+  },
+  {
+   "requested_index": 13,
+   "resolved_index": 13,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 8.83508959653648,
+   "qc_selected_snr_db": 9.998626217379655,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "116d847395a57599d25f8d69cbdd601128fa687e5b78c4ade8849411a8f10c08",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 12.59888258194972,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 9.998626217379655,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -2.853007239782678,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -2.853007239782678,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -2.853007239782678,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -2.853007239782678,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -2.853007239782678,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -2.853007239782678,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 247
+   }
+  },
+  {
+   "requested_index": 14,
+   "resolved_index": 14,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 6.708568100630945,
+   "qc_selected_snr_db": 9.714015267147397,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "116d847395a57599d25f8d69cbdd601128fa687e5b78c4ade8849411a8f10c08",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 12.023536630416778,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 9.714015267147397,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -3.1391270641346347,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -3.1391270641346347,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -3.1391270641346347,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -3.1391270641346347,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -3.1391270641346347,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -3.1391270641346347,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 247
+   }
+  },
+  {
+   "requested_index": 37,
+   "resolved_index": 37,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 26.45405772122837,
+   "qc_selected_snr_db": 27.074672487112696,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "c153a73d7a95724c1019675415df59565e602a91d69fdde94f34068c0ae18787",
+   "split": "val",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 5.789561496055102,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 27.074672487112696,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 14.23548019504507,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 14.23548019504507,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 14.23548019504507,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 14.23548019504507,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 14.23548019504507,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 14.23548019504507,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 246
+   }
+  },
+  {
+   "requested_index": 38,
+   "resolved_index": 38,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 25.424939243081546,
+   "qc_selected_snr_db": 27.292792688526735,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "c153a73d7a95724c1019675415df59565e602a91d69fdde94f34068c0ae18787",
+   "split": "val",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 5.333901560806773,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 27.292792688526735,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 14.453216033889111,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 14.453216033889111,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 14.453216033889111,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 14.453216033889111,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 14.453216033889111,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 14.453216033889111,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 246
+   }
+  },
+  {
+   "requested_index": 39,
+   "resolved_index": 39,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 23.214803799581446,
+   "qc_selected_snr_db": 24.11525876618188,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "c153a73d7a95724c1019675415df59565e602a91d69fdde94f34068c0ae18787",
+   "split": "val",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 6.012858485258699,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 24.11525876618188,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 11.277249805581377,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 11.277249805581377,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 11.277249805581377,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 11.277249805581377,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 11.277249805581377,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 11.277249805581377,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 246
+   }
+  },
+  {
+   "requested_index": 40,
+   "resolved_index": 40,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 21.329428270528137,
+   "qc_selected_snr_db": 21.650848490116612,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "c153a73d7a95724c1019675415df59565e602a91d69fdde94f34068c0ae18787",
+   "split": "val",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 5.365940073822527,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 21.650848490116612,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 8.810340083393928,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 8.810340083393928,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 8.810340083393928,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 8.810340083393928,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 8.810340083393928,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 8.810340083393928,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 246
+   }
+  },
+  {
+   "requested_index": 41,
+   "resolved_index": 41,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 28.865292743870327,
+   "qc_selected_snr_db": 29.186716365469465,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "c153a73d7a95724c1019675415df59565e602a91d69fdde94f34068c0ae18787",
+   "split": "val",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 5.444091890457825,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 29.186716365469465,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 16.345401594089868,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 16.345401594089868,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 16.345401594089868,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 16.345401594089868,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 16.345401594089868,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 16.345401594089868,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 246
+   }
+  },
+  {
+   "requested_index": 206,
+   "resolved_index": 206,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 14.45008682168285,
+   "qc_selected_snr_db": 14.4623260953456,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "medium",
+   "support_id": "61043439ab283bf8acea02ae5468e18dcd413ed9acc5131ad24a3c6aa359b412",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 129.98413963278426,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 14.4623260953456,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 25,
+      "snr_db": 14.418102300198836,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 25,
+      "snr_db": 14.418102300198836,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 25,
+      "snr_db": 14.418102300198836,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 25,
+      "snr_db": 14.418102300198836,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 25,
+      "snr_db": 14.418102300198836,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 37,
+      "snr_db": 14.396203339775525,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 13
+   }
+  },
+  {
+   "requested_index": 207,
+   "resolved_index": 207,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 5.041696362099812,
+   "qc_selected_snr_db": 5.055797624825194,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "medium",
+   "support_id": "61043439ab283bf8acea02ae5468e18dcd413ed9acc5131ad24a3c6aa359b412",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 122.83712119353822,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 5.055797624825194,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 23,
+      "snr_db": 4.969246401046274,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 23,
+      "snr_db": 4.969246401046274,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 23,
+      "snr_db": 4.969246401046274,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 23,
+      "snr_db": 4.969246401046274,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 34,
+      "snr_db": 4.93151889158298,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 34,
+      "snr_db": 4.93151889158298,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 12
+   }
+  },
+  {
+   "requested_index": 287,
+   "resolved_index": 287,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 7.457475220667109,
+   "qc_selected_snr_db": 7.737297314026939,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "medium",
+   "support_id": "061d633d4bec68c67accf1525183321b76da675e94dd2df4dda89dd427f1ebbb",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 31.22091761581415,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 7.737297314026939,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 16,
+      "snr_db": 6.960404546589723,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 16,
+      "snr_db": 6.960404546589723,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 16,
+      "snr_db": 6.960404546589723,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 16,
+      "snr_db": 6.960404546589723,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 24,
+      "snr_db": 5.514387554017455,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 52,
+      "snr_db": 3.0747491178359376,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 4
+   }
+  },
+  {
+   "requested_index": 298,
+   "resolved_index": 298,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 25.68018104225976,
+   "qc_selected_snr_db": 25.68494712320451,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "98c60a775384196954e50656032aa5ddc4c0cf0189b61d3ba3d1b82906e19a32",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 200.58953540610568,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 25.68494712320451,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 14,
+      "snr_db": 25.68018105183485,
+      "matches_recorded": true
+     },
+     "1e-06": {
+      "n": 14,
+      "snr_db": 25.68018105183485,
+      "matches_recorded": true
+     },
+     "1e-05": {
+      "n": 14,
+      "snr_db": 25.68018105183485,
+      "matches_recorded": true
+     },
+     "0.0001": {
+      "n": 14,
+      "snr_db": 25.68018105183485,
+      "matches_recorded": true
+     },
+     "0.001": {
+      "n": 14,
+      "snr_db": 25.68018105183485,
+      "matches_recorded": true
+     },
+     "0.01": {
+      "n": 14,
+      "snr_db": 25.68018105183485,
+      "matches_recorded": true
+     }
+    },
+    "smallest_matching_rtol": 1e-07,
+    "near_threshold_f32": 2
+   }
+  },
+  {
+   "requested_index": 352,
+   "resolved_index": 352,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 15.594268198847278,
+   "qc_selected_snr_db": 15.623509040560666,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "medium",
+   "support_id": "7a19bcf1a026f2b3d1b5edb3d23254e2ad814cc65d433c2478c3897353969bcf",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 201.5521437025824,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 15.623509040560666,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 14,
+      "snr_db": 15.594268168546263,
+      "matches_recorded": true
+     },
+     "1e-06": {
+      "n": 14,
+      "snr_db": 15.594268168546263,
+      "matches_recorded": true
+     },
+     "1e-05": {
+      "n": 14,
+      "snr_db": 15.594268168546263,
+      "matches_recorded": true
+     },
+     "0.0001": {
+      "n": 14,
+      "snr_db": 15.594268168546263,
+      "matches_recorded": true
+     },
+     "0.001": {
+      "n": 14,
+      "snr_db": 15.594268168546263,
+      "matches_recorded": true
+     },
+     "0.01": {
+      "n": 31,
+      "snr_db": 15.349300876152599,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": 1e-07,
+    "near_threshold_f32": 2
+   }
+  },
+  {
+   "requested_index": 426,
+   "resolved_index": 426,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 28.290260857934875,
+   "qc_selected_snr_db": 31.612722119278338,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "d9aef6f585dee7298cf66960b59acc13d2ffd47fcff7c1460111c1d602dffe48",
+   "split": "test",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 11.211106279143442,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 31.612722119278338,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 255,
+      "snr_db": 18.840436690103918,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 255,
+      "snr_db": 18.840436690103918,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 255,
+      "snr_db": 18.840436690103918,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 255,
+      "snr_db": 18.840436690103918,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 255,
+      "snr_db": 18.840436690103918,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 255,
+      "snr_db": 18.840436690103918,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 244
+   }
+  },
+  {
+   "requested_index": 427,
+   "resolved_index": 427,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 18.276859437271074,
+   "qc_selected_snr_db": 19.68688054910306,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "d9aef6f585dee7298cf66960b59acc13d2ffd47fcff7c1460111c1d602dffe48",
+   "split": "test",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 6.324467688669961,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 19.68688054910306,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 6.900075924291285,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 6.900075924291285,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 6.900075924291285,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 6.900075924291285,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 6.900075924291285,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 6.900075924291285,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 244
+   }
+  },
+  {
+   "requested_index": 428,
+   "resolved_index": 428,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 16.51081355588566,
+   "qc_selected_snr_db": 23.59754051925889,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "d9aef6f585dee7298cf66960b59acc13d2ffd47fcff7c1460111c1d602dffe48",
+   "split": "test",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 10.061886127193215,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 23.59754051925889,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 254,
+      "snr_db": 10.840915016607951,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 254,
+      "snr_db": 10.840915016607951,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 254,
+      "snr_db": 10.840915016607951,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 254,
+      "snr_db": 10.840915016607951,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 254,
+      "snr_db": 10.840915016607951,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 255,
+      "snr_db": 10.824153270219387,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 243
+   }
+  },
+  {
+   "requested_index": 429,
+   "resolved_index": 429,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 23.681065368156013,
+   "qc_selected_snr_db": 24.002258406361445,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "d9aef6f585dee7298cf66960b59acc13d2ffd47fcff7c1460111c1d602dffe48",
+   "split": "test",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 7.1093206810163965,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 24.002258406361445,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 11.215332390380285,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 11.215332390380285,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 11.215332390380285,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 11.215332390380285,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 11.215332390380285,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 11.215332390380285,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 244
+   }
+  },
+  {
+   "requested_index": 430,
+   "resolved_index": 430,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 18.529630879883044,
+   "qc_selected_snr_db": 23.17192852365811,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "d9aef6f585dee7298cf66960b59acc13d2ffd47fcff7c1460111c1d602dffe48",
+   "split": "test",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 8.29190409057783,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 23.17192852365811,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 255,
+      "snr_db": 10.399401312979712,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 255,
+      "snr_db": 10.399401312979712,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 255,
+      "snr_db": 10.399401312979712,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 255,
+      "snr_db": 10.399401312979712,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 255,
+      "snr_db": 10.399401312979712,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 255,
+      "snr_db": 10.399401312979712,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 244
+   }
+  },
+  {
+   "requested_index": 622,
+   "resolved_index": 622,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 11.137355354228768,
+   "qc_selected_snr_db": 11.140306432709544,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "medium",
+   "support_id": "d46d189ff8f9e9a1a31f90681a2342da955e36a653a3b1f44afa181f3ea09c90",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 249.16503871602126,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 11.140306432709544,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 17,
+      "snr_db": 11.136602801928518,
+      "matches_recorded": true
+     },
+     "1e-06": {
+      "n": 17,
+      "snr_db": 11.136602801928518,
+      "matches_recorded": true
+     },
+     "1e-05": {
+      "n": 17,
+      "snr_db": 11.136602801928518,
+      "matches_recorded": true
+     },
+     "0.0001": {
+      "n": 17,
+      "snr_db": 11.136602801928518,
+      "matches_recorded": true
+     },
+     "0.001": {
+      "n": 17,
+      "snr_db": 11.136602801928518,
+      "matches_recorded": true
+     },
+     "0.01": {
+      "n": 23,
+      "snr_db": 11.127125635466113,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": 1e-07,
+    "near_threshold_f32": 6
+   }
+  },
+  {
+   "requested_index": 714,
+   "resolved_index": 714,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 13.414475556068766,
+   "qc_selected_snr_db": 13.430793767429984,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "medium",
+   "support_id": "7fb4d7efd21815297015f287a907f82dee125c755f6869d9c2c6b5fc0ee87356",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 520.1052176109853,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 13.430793767429984,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 15,
+      "snr_db": 13.40028335059143,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 15,
+      "snr_db": 13.40028335059143,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 15,
+      "snr_db": 13.40028335059143,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 15,
+      "snr_db": 13.40028335059143,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 15,
+      "snr_db": 13.40028335059143,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 17,
+      "snr_db": 13.37146353646391,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 3
+   }
+  },
+  {
+   "requested_index": 717,
+   "resolved_index": 717,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 17.270444870046994,
+   "qc_selected_snr_db": 17.286908846395853,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "medium",
+   "support_id": "7fb4d7efd21815297015f287a907f82dee125c755f6869d9c2c6b5fc0ee87356",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 522.0403872333668,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 17.286908846395853,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 14,
+      "snr_db": 17.270444888046622,
+      "matches_recorded": true
+     },
+     "1e-06": {
+      "n": 14,
+      "snr_db": 17.270444888046622,
+      "matches_recorded": true
+     },
+     "1e-05": {
+      "n": 14,
+      "snr_db": 17.270444888046622,
+      "matches_recorded": true
+     },
+     "0.0001": {
+      "n": 14,
+      "snr_db": 17.270444888046622,
+      "matches_recorded": true
+     },
+     "0.001": {
+      "n": 14,
+      "snr_db": 17.270444888046622,
+      "matches_recorded": true
+     },
+     "0.01": {
+      "n": 20,
+      "snr_db": 17.198484406301166,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": 1e-07,
+    "near_threshold_f32": 3
+   }
+  },
+  {
+   "requested_index": 718,
+   "resolved_index": 718,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 17.071150649564863,
+   "qc_selected_snr_db": 17.096685301113407,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "medium",
+   "support_id": "7fb4d7efd21815297015f287a907f82dee125c755f6869d9c2c6b5fc0ee87356",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 305.3216324491314,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 17.096685301113407,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 16,
+      "snr_db": 17.071150664709165,
+      "matches_recorded": true
+     },
+     "1e-06": {
+      "n": 16,
+      "snr_db": 17.071150664709165,
+      "matches_recorded": true
+     },
+     "1e-05": {
+      "n": 16,
+      "snr_db": 17.071150664709165,
+      "matches_recorded": true
+     },
+     "0.0001": {
+      "n": 16,
+      "snr_db": 17.071150664709165,
+      "matches_recorded": true
+     },
+     "0.001": {
+      "n": 16,
+      "snr_db": 17.071150664709165,
+      "matches_recorded": true
+     },
+     "0.01": {
+      "n": 17,
+      "snr_db": 17.06212886183099,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": 1e-07,
+    "near_threshold_f32": 4
+   }
+  },
+  {
+   "requested_index": 810,
+   "resolved_index": 810,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 0.48343462849456564,
+   "qc_selected_snr_db": 0.7458458406400298,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "622a49d17826dd2cf291ce620a06dabf4cd251461ec7fe2751b36fc11b550b72",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 56.388754821248604,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 0.7458458406400298,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 14,
+      "snr_db": 0.4834345865330584,
+      "matches_recorded": true
+     },
+     "1e-06": {
+      "n": 14,
+      "snr_db": 0.4834345865330584,
+      "matches_recorded": true
+     },
+     "1e-05": {
+      "n": 14,
+      "snr_db": 0.4834345865330584,
+      "matches_recorded": true
+     },
+     "0.0001": {
+      "n": 14,
+      "snr_db": 0.4834345865330584,
+      "matches_recorded": true
+     },
+     "0.001": {
+      "n": 18,
+      "snr_db": -0.378618963797267,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 45,
+      "snr_db": -3.0941316693108334,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": 1e-07,
+    "near_threshold_f32": 2
+   }
+  },
+  {
+   "requested_index": 811,
+   "resolved_index": 811,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 7.021686048470341,
+   "qc_selected_snr_db": 7.283706522400326,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "622a49d17826dd2cf291ce620a06dabf4cd251461ec7fe2751b36fc11b550b72",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 48.581145190398956,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 7.283706522400326,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 14,
+      "snr_db": 7.021686033440324,
+      "matches_recorded": true
+     },
+     "1e-06": {
+      "n": 14,
+      "snr_db": 7.021686033440324,
+      "matches_recorded": true
+     },
+     "1e-05": {
+      "n": 14,
+      "snr_db": 7.021686033440324,
+      "matches_recorded": true
+     },
+     "0.0001": {
+      "n": 14,
+      "snr_db": 7.021686033440324,
+      "matches_recorded": true
+     },
+     "0.001": {
+      "n": 18,
+      "snr_db": 6.161091331122347,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 46,
+      "snr_db": 3.3961529106320816,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": 1e-07,
+    "near_threshold_f32": 2
+   }
+  },
+  {
+   "requested_index": 842,
+   "resolved_index": 842,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": -2.9377212793533847,
+   "qc_selected_snr_db": -2.6161360658827726,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "9ce274e3ebc65cd63f3903319786d34b49157d7b377ce0bd118bc8329dcdf336",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 8.283554361948294,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": -2.6161360658827726,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -15.495997934254872,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -15.495997934254872,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -15.495997934254872,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -15.495997934254872,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -15.495997934254872,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -15.495997934254872,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 250
+   }
+  },
+  {
+   "requested_index": 843,
+   "resolved_index": 843,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 5.006764731880304,
+   "qc_selected_snr_db": 7.087409568108807,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "9ce274e3ebc65cd63f3903319786d34b49157d7b377ce0bd118bc8329dcdf336",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 5.606180569046804,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 7.087409568108807,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -5.791781587270594,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -5.791781587270594,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -5.791781587270594,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -5.791781587270594,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -5.791781587270594,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -5.791781587270594,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 251
+   }
+  },
+  {
+   "requested_index": 844,
+   "resolved_index": 844,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": -0.7116085556373442,
+   "qc_selected_snr_db": -0.09066348882777008,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "9ce274e3ebc65cd63f3903319786d34b49157d7b377ce0bd118bc8329dcdf336",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 7.203183479435834,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": -0.09066348882777008,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -12.969218685007926,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -12.969218685007926,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -12.969218685007926,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -12.969218685007926,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -12.969218685007926,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -12.969218685007926,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 251
+   }
+  },
+  {
+   "requested_index": 845,
+   "resolved_index": 845,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 9.37548964793761,
+   "qc_selected_snr_db": 10.276465792790418,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "9ce274e3ebc65cd63f3903319786d34b49157d7b377ce0bd118bc8329dcdf336",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 6.16443852838153,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 10.276465792790418,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -2.6029628072110267,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -2.6029628072110267,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -2.6029628072110267,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -2.6029628072110267,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -2.6029628072110267,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -2.6029628072110267,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 251
+   }
+  },
+  {
+   "requested_index": 846,
+   "resolved_index": 846,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 4.976507371592698,
+   "qc_selected_snr_db": 5.877489149971808,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "9ce274e3ebc65cd63f3903319786d34b49157d7b377ce0bd118bc8329dcdf336",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 6.94248612049569,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 5.877489149971808,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": -7.00238188855305,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": -7.00238188855305,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": -7.00238188855305,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": -7.00238188855305,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": -7.00238188855305,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -7.00238188855305,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 250
+   }
+  },
+  {
+   "requested_index": 1098,
+   "resolved_index": 1098,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": -4.137468538572291,
+   "qc_selected_snr_db": -4.128351393217215,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "d9384d86f0eded4480238ec45ba589717e237718a42810fe58d6bc5afceacf9c",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 400.34488372240787,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": -4.128351393217215,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 17,
+      "snr_db": -4.144453416361444,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 17,
+      "snr_db": -4.144453416361444,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 17,
+      "snr_db": -4.144453416361444,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 17,
+      "snr_db": -4.144453416361444,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 17,
+      "snr_db": -4.144453416361444,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 17,
+      "snr_db": -4.144453416361444,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 5
+   }
+  },
+  {
+   "requested_index": 1100,
+   "resolved_index": 1100,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 5.267686468103037,
+   "qc_selected_snr_db": 5.287274392718837,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "d9384d86f0eded4480238ec45ba589717e237718a42810fe58d6bc5afceacf9c",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 384.44886279833145,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 5.287274392718837,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 14,
+      "snr_db": 5.267686473950452,
+      "matches_recorded": true
+     },
+     "1e-06": {
+      "n": 14,
+      "snr_db": 5.267686473950452,
+      "matches_recorded": true
+     },
+     "1e-05": {
+      "n": 14,
+      "snr_db": 5.267686473950452,
+      "matches_recorded": true
+     },
+     "0.0001": {
+      "n": 14,
+      "snr_db": 5.267686473950452,
+      "matches_recorded": true
+     },
+     "0.001": {
+      "n": 14,
+      "snr_db": 5.267686473950452,
+      "matches_recorded": true
+     },
+     "0.01": {
+      "n": 14,
+      "snr_db": 5.267686473950452,
+      "matches_recorded": true
+     }
+    },
+    "smallest_matching_rtol": 1e-07,
+    "near_threshold_f32": 2
+   }
+  },
+  {
+   "requested_index": 1102,
+   "resolved_index": 1102,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 9.024704781492332,
+   "qc_selected_snr_db": 9.06643363900303,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "d9384d86f0eded4480238ec45ba589717e237718a42810fe58d6bc5afceacf9c",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 368.1035761050168,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 9.06643363900303,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 15,
+      "snr_db": 9.024704783179887,
+      "matches_recorded": true
+     },
+     "1e-06": {
+      "n": 15,
+      "snr_db": 9.024704783179887,
+      "matches_recorded": true
+     },
+     "1e-05": {
+      "n": 15,
+      "snr_db": 9.024704783179887,
+      "matches_recorded": true
+     },
+     "0.0001": {
+      "n": 15,
+      "snr_db": 9.024704783179887,
+      "matches_recorded": true
+     },
+     "0.001": {
+      "n": 15,
+      "snr_db": 9.024704783179887,
+      "matches_recorded": true
+     },
+     "0.01": {
+      "n": 16,
+      "snr_db": 9.00629843295677,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": 1e-07,
+    "near_threshold_f32": 3
+   }
+  },
+  {
+   "requested_index": 1118,
+   "resolved_index": 1118,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 5.199044132587831,
+   "qc_selected_snr_db": 5.819948950601854,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "d9384d86f0eded4480238ec45ba589717e237718a42810fe58d6bc5afceacf9c",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 4.933424915067784,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 5.819948950601854,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 255,
+      "snr_db": -7.037084173997199,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 255,
+      "snr_db": -7.037084173997199,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 255,
+      "snr_db": -7.037084173997199,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 255,
+      "snr_db": -7.037084173997199,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 255,
+      "snr_db": -7.037084173997199,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": -7.054012995947237,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 250
+   }
+  },
+  {
+   "requested_index": 1119,
+   "resolved_index": 1119,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 8.53562981508798,
+   "qc_selected_snr_db": 9.156536338013874,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "hard",
+   "support_id": "d9384d86f0eded4480238ec45ba589717e237718a42810fe58d6bc5afceacf9c",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 3.48569339397015,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 9.156536338013874,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 255,
+      "snr_db": -3.700699215919296,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 255,
+      "snr_db": -3.700699215919296,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 255,
+      "snr_db": -3.700699215919296,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 255,
+      "snr_db": -3.700699215919296,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 255,
+      "snr_db": -3.700699215919296,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 255,
+      "snr_db": -3.700699215919296,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 250
+   }
+  },
+  {
+   "requested_index": 1145,
+   "resolved_index": 1145,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 18.847096261710277,
+   "qc_selected_snr_db": 22.326905667740526,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "30ec92efb4de0324097440e5fc5cf0e2149fad87142b1e4643f9a740150c609f",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 0.9212691626974951,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 22.326905667740526,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 9.455333126300449,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 9.455333126300449,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 9.455333126300449,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 9.455333126300449,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 9.455333126300449,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 9.455333126300449,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 250
+   }
+  },
+  {
+   "requested_index": 1146,
+   "resolved_index": 1146,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 17.99467890002404,
+   "qc_selected_snr_db": 21.76350592544792,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "30ec92efb4de0324097440e5fc5cf0e2149fad87142b1e4643f9a740150c609f",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 0.9277438400512537,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 21.76350592544792,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 8.892300208423736,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 8.892300208423736,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 8.892300208423736,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 8.892300208423736,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 8.892300208423736,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 8.892300208423736,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 250
+   }
+  },
+  {
+   "requested_index": 1147,
+   "resolved_index": 1147,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 24.24636424801313,
+   "qc_selected_snr_db": 31.086101661533927,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "30ec92efb4de0324097440e5fc5cf0e2149fad87142b1e4643f9a740150c609f",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 0.8386494458977343,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 31.086101661533927,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 18.211882013196792,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 18.211882013196792,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 18.211882013196792,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 18.211882013196792,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 18.211882013196792,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 18.211882013196792,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 251
+   }
+  },
+  {
+   "requested_index": 1148,
+   "resolved_index": 1148,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 15.841132687329258,
+   "qc_selected_snr_db": 19.609956715321122,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "30ec92efb4de0324097440e5fc5cf0e2149fad87142b1e4643f9a740150c609f",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 0.9371431434394977,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 19.609956715321122,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 6.738790764627878,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 6.738790764627878,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 6.738790764627878,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 6.738790764627878,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 6.738790764627878,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 6.738790764627878,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 250
+   }
+  },
+  {
+   "requested_index": 1149,
+   "resolved_index": 1149,
+   "status": "rejected",
+   "errors": [
+    "Recorded selected SNR differs from the exported sensor components",
+    "Selected SNR does not match request plus recorded noise peak limit"
+   ],
+   "failed_checks": [
+    "recorded_sensor_snr",
+    "selected_sensor_snr"
+   ],
+   "requested_sensor_snr_db": null,
+   "recorded_selected_snr_db": 28.767075176084642,
+   "qc_selected_snr_db": 32.24709292139796,
+   "noise_peak_limit_scale": 1.0,
+   "family": null,
+   "difficulty": "easy",
+   "support_id": "30ec92efb4de0324097440e5fc5cf0e2149fad87142b1e4643f9a740150c609f",
+   "split": "train",
+   "diagnosis": {
+    "reference": "foreground",
+    "n_times": 256,
+    "threshold": 0.8253485755866824,
+    "exact_ties": 0,
+    "tolerances": {
+     "0.0": {
+      "n": 13,
+      "snr_db": 32.24709292139796,
+      "matches_recorded": false
+     },
+     "1e-07": {
+      "n": 256,
+      "snr_db": 19.37240269140989,
+      "matches_recorded": false
+     },
+     "1e-06": {
+      "n": 256,
+      "snr_db": 19.37240269140989,
+      "matches_recorded": false
+     },
+     "1e-05": {
+      "n": 256,
+      "snr_db": 19.37240269140989,
+      "matches_recorded": false
+     },
+     "0.0001": {
+      "n": 256,
+      "snr_db": 19.37240269140989,
+      "matches_recorded": false
+     },
+     "0.001": {
+      "n": 256,
+      "snr_db": 19.37240269140989,
+      "matches_recorded": false
+     },
+     "0.01": {
+      "n": 256,
+      "snr_db": 19.37240269140989,
+      "matches_recorded": false
+     }
+    },
+    "smallest_matching_rtol": null,
+    "near_threshold_f32": 251
+   }
+  }
+ ]
+}

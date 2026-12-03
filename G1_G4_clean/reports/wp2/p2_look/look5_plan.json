@@ -1,0 +1,51 @@
+{
+ "look": 5,
+ "purpose": "the single acceptance-v5 P2 validation look (next-step 16)",
+ "utc": "2026-12-03T07:52:42+00:00",
+ "acceptance": {
+  "schema": "acceptance-v5",
+  "rules_sha256": "97e1302088c0d2d49611c39cfe6c54498c83c6d2f05f45ed2389b09e121c0ff6"
+ },
+ "ongoing_run": "p2_refit4_confirm",
+ "ongoing_families": [
+  "background_only",
+  "compose_full",
+  "compose_indep",
+  "inverted_scale",
+  "irregular_local",
+  "local_only",
+  "sharp_background"
+ ],
+ "ongoing_errors": 0,
+ "g_compose": {
+  "timecourse_cache_dir": "generated_simulation_dataset/compose_cache/timecourses",
+  "libraries": {
+   "G2.npz": "dc279f3214a6cd1c23e83cf8b262239bee55ccc5b574c9e07b7e5bc1eaa77da6",
+   "G3.npz": "1ba244cbd10888e6485f455b46356e8c2e93b655534e85d129766a1acee8a56d",
+   "G4.npz": "daddce26df16c6a565ff7611f5f935af5d1fd1d54c7446610af67f86c0a18371"
+  },
+  "library_frequency_balancing": true,
+  "code_and_config_sha256": "0b329822b923c920d9d52b0d585fb9f3c8cb5b359d6cdabfb876bb07fbdda825",
+  "git_head": "b44fbb2476d0096bb4e724d33f8103669b83d9d6",
+  "git_note": "G-Compose and WP0/WP1 code are uncommitted; the digest identifies the version",
+  "p1_pinned": false,
+  "p2_merged": false,
+  "p2_t215": true
+ },
+ "files_sha256": {
+  "acceptance-v5.json": "7b3eaf95d2f6515151dcd3cb34370c3a501dd0cae125846bfc2044fd9bdbeba7",
+  "Simulation_Compose/compose.default.yaml": "d0552b2338cf088c41f1dfc047272768c90ded73f308ae02cd24121498b84932",
+  "Simulation_Common/tasks.yaml": "6e569b87e8d0c3707d50ef258bbcdaf52f5e1cca5ccd8c20e177b75b8044f556",
+  "Simulation_Common/background_field.yaml": "72b6ebdfe160fa14aed0eca05255b167c1b5c9ac1a05dfa0f481e964d9e7ba62",
+  "wp2/p2_look.py": "10b6a8ec7b3a53f909c97929f4d908bafce7d68586cdf159d74de4b4ceddbb53",
+  "wp1/evoked_gate.py": "d02598ca1873d46cc3e12ae9d0b40689d70ccdce25e15867c8a7913fafc72bfe",
+  "wp2/t214_event_gate.py": "03a63df8726b075928bb9b617984bda69e1ffd0319cb0fac3b769c603a9f3db9",
+  "wp0/realism_v2.py": "aac52f77b18a4fe94f456a41a82d47adc0da76686480e05c634831fec5dfdb3c",
+  "stats/real.py": "2d24eeaca91ff5515cf63c077acec1f90ef34382e23e8b5a8be60f7be7f1b9cc",
+  "stats/event.py": "ae7da8ecb69bb3cb69e009dab6b5addda548b47d0a62f2ca2ca0f9457b4ab04a",
+  "stats/evoked.py": "719738934a490ff72b3c2e67c9757b647e28d61163a626c1d379cb6fe8a6a213",
+  "stats/ongoing.py": "db133ee1a7e53de45322caefc6e7e2753b4d9cbb94b5f3b47cb7afe84f73c8c0"
+ },
+ "may_change": [],
+ "note": "stats/real.py is hashed; the evoked look only extends the ds000117 cache file (data), not code"
+}

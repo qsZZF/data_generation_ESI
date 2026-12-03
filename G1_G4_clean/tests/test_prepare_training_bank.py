@@ -52,6 +52,14 @@ class TrainingBankTests(unittest.TestCase):
         self.assertLess(float(np.sqrt(np.mean((source[2,30:-30]-np.sin(2*np.pi*10*t[30:-30]))**2))),.01)
         self.assertEqual(entry['manifest']['training_view']['scope'],'whole_recording_before_cropping')
 
+    def test_128hz_training_view(self):
+        convert_bank(self.bank,self.root/'rate128',rate=128,codecs=['dense'])
+        source,_,entry=load_bank_sample(self.root/'rate128/dense','sample')
+        self.assertEqual(source.shape,(4,256))
+        t=np.arange(256)/128
+        self.assertLess(float(np.sqrt(np.mean((source[2,20:-20]-np.sin(2*np.pi*10*t[20:-20]))**2))),.01)
+        self.assertEqual(entry['native_srate_hz'],128)
+
     def test_protection_native_and_resampled_union_and_non_psp_policy(self):
         native=np.zeros((4,500)); output=np.zeros((4,256))
         native[1,200]=9; output[2,100]=10

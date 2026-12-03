@@ -1,0 +1,22 @@
+{
+  "path_root": "..",
+  "output": "generated_simulation_dataset/G1_network_recipes",
+  "resource_root": ".",
+  "cortex": "Anatomy/Cortex_FS_20k.mat",
+  "leadfield": "Anatomy/Gain_20k_FS.mat",
+  "presets": ["rest_calibrated", "rest_lbo", "erp_network"],
+  "n_groups": 10000,
+  "variants_per_group": 8,
+  "seed": 43,
+  "sensor_snrs": [-5, 0, 5, 10, 15, 20, 25, 30],
+  "srate": 128,
+  "duration_s": 2,
+  "baseline_duration_s": 2,
+  "diversity": "broad",
+  "network_library": "class200",
+  "preset_overrides": {
+    "rest_calibrated": {"sensor_snr_mode": "global_rms"},
+    "rest_lbo": {"sensor_snr_mode": "global_rms"},
+    "erp_network": {"sensor_snr_mode": "active_rms"}
+  }
+}

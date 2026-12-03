@@ -1,0 +1,465 @@
+{
+ "schema": "acceptance-v4",
+ "status": "frozen",
+ "frozen": true,
+ "supersedes": {
+  "schema": "acceptance-v3",
+  "rules_sha256": "82abbcf503e5d365c0de7c40fd1c8ee7e5ee4394ebe0e9d7c74310c2c95da659",
+  "frozen_utc": "2026-11-25T14:47:27+00:00"
+ },
+ "gate_split": "validation",
+ "fit_split": "calibration",
+ "test_lists_sha256": {
+  "gigadb": "d72e6dc01652f548d9fcacec226e9fe9b05290bb6ff9d73bcee70fffadfff5f4",
+  "lemon": "19699d8fe686a2eeb18a673acbb41a9ae708253000c4e999b881d93dd6c10d7f",
+  "eegmmidb": "2d0c60cdb9dbf7b18b7f0dd287fc713ec073724816d78274bae1b3e03c1bae2b",
+  "ssvep": "02167d8a32bda09149ecebc61a589afd5736dd67026ecb59807989e721eb6803",
+  "ds000117": "1057eda3ddbd9657a7909798e7b81864d4cb1aea1acb55427a92ee480f72ea7d"
+ },
+ "split_manifest_sha256": "c10ea6c320e340999576b827cac5b73985adb541bd3a24ef25526912411badb4",
+ "sheet_thresholds": [
+  {
+   "statistic": "aperiodic slope median difference",
+   "tolerance": 0.3,
+   "unit": "subject, bootstrap interval",
+   "task": "T1.08"
+  },
+  {
+   "statistic": "task quota deviation",
+   "tolerance": "<= 2 percentage points",
+   "unit": "epoch/shard",
+   "task": "T2.01"
+  },
+  {
+   "statistic": "band-balanced recipe",
+   "tolerance": ">= 15 % per band",
+   "unit": "band-balance experiment only",
+   "task": "T2.04"
+  },
+  {
+   "statistic": "NMM spectral peak prominence",
+   "tolerance": "<= 2 x real 99th percentile",
+   "unit": "subject",
+   "task": "T2.05, T2.11"
+  },
+  {
+   "statistic": "footprint half-width ratio",
+   "tolerance": "[0.95, 1.05]; resolution-dependent near mesh spacing",
+   "unit": "per sigma",
+   "task": "T2.08"
+  },
+  {
+   "statistic": "normalized boundary jump",
+   "tolerance": "to be set in P0B; 30 % absolute jump diagnostic only",
+   "unit": "-",
+   "task": "T2.09"
+  },
+  {
+   "statistic": "C2ST AUC",
+   "tolerance": "report only",
+   "unit": "grouped by subject/ancestor, bootstrap",
+   "task": "T0.09-T0.11"
+  },
+  {
+   "statistic": "non-inferiority (rollback)",
+   "tolerance": "per task, P0B; 5 % as reference",
+   "unit": "paired fixed set",
+   "task": "R.03"
+  },
+  {
+   "statistic": "G1 recomputation tolerance",
+   "tolerance": "0.002 dB",
+   "unit": "same definition twice",
+   "task": "T0.02"
+  },
+  {
+   "statistic": "storage per sample",
+   "tolerance": "<= 2.5 MB target",
+   "unit": "-",
+   "task": "T1.09"
+  },
+  {
+   "statistic": "float16 relative error",
+   "tolerance": "< 1e-3 else keep float32",
+   "unit": "-",
+   "task": "T1.09"
+  }
+ ],
+ "correctness_checks": "units, closure, splits and storage are exact checks; not relaxed",
+ "illustration_only": "real median inside simulated 25-75 % quantiles (figure, not a gate)",
+ "core": {
+  "task": "ongoing",
+  "datasets": [
+   "gigadb",
+   "lemon",
+   "eegmmidb"
+  ],
+  "statistics": [
+   "aperiodic_exponent",
+   "alpha_peak_db",
+   "eig_2to5_share",
+   "corr_0_40mm"
+  ],
+  "note": "all other ongoing statistics are report-only"
+ },
+ "rules": {
+  "position": {
+   "metric": "|median_sim - median_real| / S",
+   "median_real": "median of validation subjects' medians",
+   "pass_if": "<= 0.5",
+   "estimate": "point"
+  },
+  "width": {
+   "metric": "IQR_sim / S",
+   "fail_if": "95 % bootstrap interval entirely below 0.75 or entirely above 3.0",
+   "bootstrap": "2000 resamples of simulated parents, stratified by family; S fixed"
+  },
+  "coverage": {
+   "covered": "validation subjects whose median lies in the simulated 2.5-97.5 % quantiles",
+   "pass_if": "covered_count >= binom.ppf(0.05, n_gate, 0.95)",
+   "examples": {
+    "11": 9,
+    "13": 11,
+    "18": 15,
+    "26": 23,
+    "40": 36,
+    "54": 48
+   },
+   "also_report": "exact binomial (Clopper-Pearson) 95 % lower bound"
+  },
+  "heterogeneous": {
+   "classify": "from calibration subjects only: spread = (max - min over the three datasets of the median of subject medians) / S; heterogeneous if spread > 1.0",
+   "position": "judged once against the pooled validation subjects of all three datasets, each DATASET weighted 1/3 regardless of its subject count: median_real = weighted median of the subject medians with weight 1/(3 n_d) per subject of dataset d; median_sim = weighted median of the simulated rows of the three views, each view weighted 1/3; pass if <= 0.5",
+   "width_and_coverage": "per dataset, unchanged",
+   "dataset_pass": "pooled position pass AND that dataset's width pass AND that dataset's coverage pass",
+   "report_only": "per-dataset position (position_dataset)",
+   "other_statistics": "per-dataset position rule unchanged",
+   "pool_weighting": "datasets (equal, 1/3 each); v2 used subjects",
+   "implementation": "wp0.realism_v2.evaluate(..., pool_weighting='datasets')"
+  },
+  "sample_size": {
+   "min_distinct_parents_per_stratum": 1000,
+   "below": "rule is report-only and flagged, never counted as passed"
+  },
+  "statistical_unit": {
+   "real": "subject",
+   "simulated": "distinct parent (sample ancestor)"
+  },
+  "gate_split_subjects": {
+   "gigadb": 11,
+   "lemon": 40,
+   "eegmmidb": 18
+  }
+ },
+ "report_only": [
+  "W1 / max(IQR_real, floor) (v1 floors)",
+  "grouped C2ST AUC",
+  "real-vs-real baselines",
+  "all non-core ongoing statistics"
+ ],
+ "pending": {
+  "rms_uv": "pending (WP4): not evaluable until simulated sensors are in microvolts; never counted as passed",
+  "ssvep": "pending until the SSVEP generator exists (T2.03); then SSVEP gates on calibration + validation subjects with subject-level k-fold, as the evoked block; test subjects stay unread until P4"
+ },
+ "gates": {
+  "progress": {
+   "phases": [
+    "P1",
+    "P2"
+   ],
+   "reference": "P0 baseline under v2, production mix",
+   "rule": "no core statistic's position worsens by more than 0.1 (in S units) vs the P0 baseline, and the statistics targeted by the phase pass position + width in >= 2 of 3 datasets; for a heterogeneous statistic the position is the pooled-validation position (P0 re-evaluated the same way) and a dataset counts when the pooled position and that dataset's width pass",
+   "targets": {
+    "P1": [
+     "aperiodic_exponent",
+     "alpha_peak_db",
+     "eig_2to5_share",
+     "corr_0_40mm"
+    ],
+    "P2": "event statistics"
+   }
+  },
+  "final_realism": {
+   "when": "end of P3, before training-data generation",
+   "rule": "all evaluable core rules pass, or exactly one fails with a written diagnosis attached; two or more failures fail the gate"
+  },
+  "validation_looks": {
+   "tuning": "calibration subjects only",
+   "looks": "one validation look per phase gate: the full P1 gate (after T1.06 and T1.02), then one per later phase",
+   "record": "every look is counted, dated and given its reason in the change log",
+   "test_split": "unread until P4"
+  }
+ },
+ "pooled_scale": {
+  "aperiodic_exponent": {
+   "S": 0.39131451448468346,
+   "definition": "median over gigadb, lemon, eegmmidb of the calibration IQR (subject-weighted window-level)",
+   "calibration_iqr": {
+    "gigadb": 0.31489484990548644,
+    "lemon": 0.39131451448468346,
+    "eegmmidb": 0.4364026222678762
+   }
+  },
+  "alpha_peak_db": {
+   "S": 7.342045853211229,
+   "definition": "median over gigadb, lemon, eegmmidb of the calibration IQR (subject-weighted window-level)",
+   "calibration_iqr": {
+    "gigadb": 4.344036288993712,
+    "lemon": 7.736946376306444,
+    "eegmmidb": 7.342045853211229
+   }
+  },
+  "eig_2to5_share": {
+   "S": 0.07882955256239049,
+   "definition": "median over gigadb, lemon, eegmmidb of the calibration IQR (subject-weighted window-level)",
+   "calibration_iqr": {
+    "gigadb": 0.06922553559688133,
+    "lemon": 0.09474660572246174,
+    "eegmmidb": 0.07882955256239049
+   }
+  },
+  "corr_0_40mm": {
+   "S": 0.14780392122215025,
+   "definition": "median over gigadb, lemon, eegmmidb of the calibration IQR (subject-weighted window-level)",
+   "calibration_iqr": {
+    "gigadb": 0.1627514481550047,
+    "lemon": 0.04796296473483508,
+    "eegmmidb": 0.14780392122215025
+   }
+  }
+ },
+ "heterogeneity": {
+  "aperiodic_exponent": {
+   "calibration_medians": {
+    "gigadb": 1.1105432011434013,
+    "lemon": 1.347651453469858,
+    "eegmmidb": 1.2280340451747989
+   },
+   "spread_over_S": 0.6059275686175383,
+   "heterogeneous": false
+  },
+  "alpha_peak_db": {
+   "calibration_medians": {
+    "gigadb": 5.612296095454788,
+    "lemon": 8.79644658661256,
+    "eegmmidb": 7.710605049370292
+   },
+   "spread_over_S": 0.43368708869682476,
+   "heterogeneous": false
+  },
+  "eig_2to5_share": {
+   "calibration_medians": {
+    "gigadb": 0.3867169198524205,
+    "lemon": 0.43514754524341037,
+    "eegmmidb": 0.39153526824355095
+   },
+   "spread_over_S": 0.6143714357969864,
+   "heterogeneous": false
+  },
+  "corr_0_40mm": {
+   "calibration_medians": {
+    "gigadb": 0.58126283658713,
+    "lemon": 0.8128031961187412,
+    "eegmmidb": 0.6469846737920727
+   },
+   "spread_over_S": 1.566537326053783,
+   "heterogeneous": true
+  }
+ },
+ "evoked": {
+  "dataset": "ds000117 (Wakeman-Henson), task evoked_avg",
+  "subjects": {
+   "gate": "calibration (7) + validation (4) = 11 usable non-test subjects; sub-04 excluded by WP0 QC",
+   "test": "unread until P4"
+  },
+  "units": {
+   "real": "one condition average (subject x condition: famous, unfamiliar, scrambled); a subject's value is the median of its 3 condition values",
+   "simulated": "one evoked_avg sample (distinct parent), production residual-route mix, trial count N uniform on the calibration per-condition trial counts 254-295 (several statistics depend on N; trial counts are not EEG values)",
+   "reason": "a simulated sample is one average, so S is the spread of single real averages, not of subject medians (with 7 subjects the subject-median IQR is unstable: latency 11.7 ms vs 54.7 ms)"
+  },
+  "scale": {
+   "definition": "S = max(IQR of the 21 calibration condition values (7 subjects x 3 conditions), native-unit floor of wp0.baseline_rr.FLOORS), fixed; the same for residual and signal statistics (a residual should not depend on the face condition; for the signal statistics condition differences only widen S, harmless as their width fails only when too narrow)",
+   "values": {
+    "rms_vs_n_slope": {
+     "S": 0.02723309964808568,
+     "iqr": 0.02723309964808568,
+     "floor": 0.02,
+     "n_values": 21,
+     "calibration_subjects": [
+      "sub-01",
+      "sub-02",
+      "sub-03",
+      "sub-10",
+      "sub-11",
+      "sub-12",
+      "sub-14"
+     ]
+    },
+    "baseline_ratio_avg_over_single": {
+     "S": 0.02153729395231173,
+     "iqr": 0.02153729395231173,
+     "floor": 0.005,
+     "n_values": 21,
+     "calibration_subjects": [
+      "sub-01",
+      "sub-02",
+      "sub-03",
+      "sub-10",
+      "sub-11",
+      "sub-12",
+      "sub-14"
+     ]
+    },
+    "pm_residual_exponent": {
+     "S": 0.2289665507511256,
+     "iqr": 0.2289665507511256,
+     "floor": 0.05,
+     "n_values": 21,
+     "calibration_subjects": [
+      "sub-01",
+      "sub-02",
+      "sub-03",
+      "sub-10",
+      "sub-11",
+      "sub-12",
+      "sub-14"
+     ]
+    },
+    "pm_residual_over_evoked": {
+     "S": 0.049412979106646604,
+     "iqr": 0.049412979106646604,
+     "floor": 0.02,
+     "n_values": 21,
+     "calibration_subjects": [
+      "sub-01",
+      "sub-02",
+      "sub-03",
+      "sub-10",
+      "sub-11",
+      "sub-12",
+      "sub-14"
+     ]
+    },
+    "gfp_peak_over_baseline": {
+     "S": 5.185155571341728,
+     "iqr": 5.185155571341728,
+     "floor": 0.25,
+     "n_values": 21,
+     "calibration_subjects": [
+      "sub-01",
+      "sub-02",
+      "sub-03",
+      "sub-10",
+      "sub-11",
+      "sub-12",
+      "sub-14"
+     ]
+    },
+    "gfp_peak_latency_ms": {
+     "S": 54.6875,
+     "iqr": 54.6875,
+     "floor": 5.0,
+     "n_values": 21,
+     "calibration_subjects": [
+      "sub-01",
+      "sub-02",
+      "sub-03",
+      "sub-10",
+      "sub-11",
+      "sub-12",
+      "sub-14"
+     ]
+    },
+    "n_topo_components_95": {
+     "S": 1.0,
+     "iqr": 1.0,
+     "floor": 0.5,
+     "n_values": 21,
+     "calibration_subjects": [
+      "sub-01",
+      "sub-02",
+      "sub-03",
+      "sub-10",
+      "sub-11",
+      "sub-12",
+      "sub-14"
+     ]
+    }
+   }
+  },
+  "core": {
+   "residual": {
+    "statistics": [
+     "rms_vs_n_slope",
+     "baseline_ratio_avg_over_single",
+     "pm_residual_exponent"
+    ],
+    "rules": "position, width (both bounds) and coverage, as v3 rules.position/width/coverage"
+   },
+   "signal": {
+    "statistics": [
+     "pm_residual_over_evoked",
+     "gfp_peak_over_baseline"
+    ],
+    "rules": "position and coverage as v3; width fails only if its 95 % bootstrap interval lies entirely below 0.75; the upper bound (3.0) is report-only",
+    "reason": "their spread follows the single-trial SNR range, a design choice, not a property of one face paradigm in 11 subjects"
+   }
+  },
+  "report_only": {
+   "statistics": [
+    "gfp_peak_latency_ms",
+    "n_topo_components_95",
+    "rms_curve"
+   ],
+   "gfp_peak_latency_ms": "the ERP latency prior (50-600 ms) is a design range, not a face-paradigm fit; coverage reported",
+   "n_topo_components_95": "discrete (2 or 3 in real data); median and coverage reported",
+   "pm_checks": "± residual exchangeability on the real subjects (wp1.t102_baseline_diag: alternating vs random signs, slope of the random-sign ± average); simulated trials are exchangeable by construction",
+   "shipped_config": "the production ranges (calibration fit) against the 4 validation subjects directly, nothing refitted",
+   "fold_stability": "each fold's chosen ranges; flagged if an SNR end differs from production by > 3 dB or an amplitude end by > 0.3"
+  },
+  "pending": {
+   "gfp_peak_uv": "WP4 (physical units); never counted as passed"
+  },
+  "procedure": {
+   "folds": "leave-one-subject-out over the 11 gate subjects (k = 11); each subject is held out once",
+   "fitted_per_fold": "the single-trial SNR range and the pre-event relative-amplitude range, re-chosen jointly on the 10 training subjects by the frozen rule wp1.evoked_gate.select (SNR 1 dB grid, width >= 10 dB; amplitude 0.1 grid, width >= 0.3; >= 200 rows; score over ± residual/evoked, GFP peak/baseline, topographic components and baseline ratio, with width terms for the baseline ratio; ties to the larger area)",
+   "fixed_from_calibration": "sensor-coloured exponent range 1.24-1.70 (calibration median ± IQR of the real ± residual exponent; 10 % of samples; not refit per fold, so the calibration subjects are mildly favoured on that statistic); pre-event lead 0.3-1.2 s and jitter width 0.05-0.4 s are design ranges",
+   "simulation": "one shared pool, 2000 samples per gate view, SNR uniform on -25...+15 dB and pre-event amplitude uniform on 0...1.5; a fold uses only rows of its training views inside its chosen ranges (an exact uniform draw on them); donor residuals come only from the view subject, so the held-out subject's EEG never enters its own fold's simulation",
+   "donor_banks": "the 4 validation subjects' donor banks are built at the look, by the same code as the calibration bank, and are part of the look",
+   "g_compose": "pools are generated with the P1-pinned G-Compose version (look-3 libraries); the gate refuses others",
+   "sample_size": "each fold needs >= 1000 distinct parents, else the fold is report-only and flagged"
+  },
+  "aggregation": {
+   "together": "every fold holds out one subject, so position and coverage are computed over all 11 held-out subjects together, never per fold",
+   "position": "d_s = value_s - median_sim(fold s) for each held-out subject s; position = |median over the 11 subjects of d_s| / S; pass if <= 0.5",
+   "width": "IQR of the union of the folds' simulated rows (each fold weighted 1/k) / S; 95 % bootstrap interval over parents (2000 resamples)",
+   "coverage": "subject s is covered if value_s lies in fold s's simulated 2.5-97.5 % quantiles; pass if >= binom.ppf(0.05, 11, 0.95) = 9 of 11 held-out subjects (5 % false-fail rate)",
+   "statistic_pass": "position AND width AND coverage, under its class rules"
+  },
+  "t102_acceptance": "all 5 core evoked statistics pass, or exactly one fails with a written diagnosis attached (as gates.final_realism); two or more failures fail T1.02 at the gate",
+  "production": "the shipped ranges stay the calibration fit; validation subjects never tune production (gates.validation_looks)",
+  "look": "evaluated in the single full-P1-gate look together with the ongoing core rules (v3 rules, copied); the look is recorded in the change log",
+  "implementation": "wp1.evoked_gate (look mode), tested on calibration-only folds before the freeze"
+ },
+ "changelog": {
+  "summary": "acceptance-v4 supersedes the frozen acceptance-v3 (rules_sha256 82abbcf5...). Changed: the evoked (ds000117) part of pending.event_and_evoked is filled with rules for T1.02; SSVEP stays pending. Everything else, including v3's equal dataset weights for heterogeneous ongoing statistics and the validation-look policy, is copied verbatim from v3.",
+  "sequence_of_events": [
+   "2026-11-27: T1.02 built; single-trial SNR fitted on the 7 ds000117 calibration subjects (-19...+15 dB).",
+   "2026-11-28: draft v4 proposed (S from calibration subjects only; no validation or test value read).",
+   "2026-11-28: owner approved with four changes: (1) S from all 21 calibration averages with native-unit floors, for residual and signal statistics alike; (2) check the baseline-ratio mechanism on calibration RMS-N curves before choosing its fix; (3) no added instrument noise on the donor route, and the coloured-noise exponent as a fitted range; (4) position and coverage over all 11 held-out subjects together (9 of 11 for coverage).",
+   "2026-11-28: baseline mechanism checked on calibration subjects (wp1.t102_baseline_diag): the random-sign ± average keeps slope -0.50 in all 21 averages, the plain average flattens to a floor (median phase-locked share ~0.5), and the pre-onset pattern shifts with the preceding interval: overlap from a preceding event, not correlated residuals. Implemented as a pre-event overlap with ranged lead, jitter and amplitude; its amplitude range is fitted jointly with the SNR (wp1.evoked_gate.select), also per fold.",
+   "2026-11-28: owner: pin the look-3 G-Compose libraries for the whole P1 gate (reports/wp1/gcompose_pin.md); v4 pools must be generated pinned."
+  ],
+  "reasons": {
+   "evoked_block": "v3 deferred the evoked rules until a generator existed. T1.02 provides it; the full P1 gate needs frozen evoked rules before its single validation look.",
+   "unit_and_scale": "A simulated sample is one average, so its spread is compared with the spread of single real averages (21 calibration condition values); an IQR of 7 subject medians is too unstable to set a tolerance.",
+   "signal_class": "The spread of the signal statistics follows the SNR range, a design choice, not a property of one face paradigm; their width fails only when too narrow.",
+   "k_fold": "The SNR and pre-event amplitude ranges are fitted; leave-one-subject-out with a per-fold refit by the frozen joint rule checks each subject once on a fit it did not inform; position and coverage use all held-out subjects together."
+  },
+  "unchanged": "v3 stays frozen and is not edited. Ongoing core statistics, S, thresholds, heterogeneity, equal dataset weights, look policy and test lists are unchanged.",
+  "decision": "2026-11-28: owner approved v4 with the four changes above, to be frozen before the single full P1 look."
+ },
+ "frozen_utc": "2026-11-28T09:27:21+00:00",
+ "rules_sha256": "769e70b573912c5845754491124e54de7012112a73d671cd7bdfc1a325d4aa0b",
+ "rules_sha256_definition": "sha256 of json.dumps({gate_split, fit_split, test_lists_sha256, split_manifest_sha256, sheet_thresholds, correctness_checks, illustration_only, core, rules, report_only, pending, gates, pooled_scale, heterogeneity, evoked}, sort_keys=True, separators=(\",\", \":\"))"
+}

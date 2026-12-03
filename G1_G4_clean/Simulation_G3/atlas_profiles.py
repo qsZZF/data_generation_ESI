@@ -9,23 +9,56 @@ from scipy.sparse import load_npz
 from Simulation_G2.nmm_bank import projection_hash
 
 ROOT = Path(__file__).resolve().parents[1]
-ATLAS_CHOICES = ("legacy998", "aal78", "aal78_membership")
+ATLAS_CHOICES = ("legacy998", "full998", "aal78", "aal78_membership")
+
+# Published identity of the named vertex maps (Simulation_G2.nmm_bank.projection_hash). A map supplied from another
+# location must match: a path override changes where the file is read, never which atlas it is.
+PROJECTION_SHA256 = {
+    "legacy998_export994": "d7735af4fb8e0f49314927015015cbc96c08fed1ea94a8f5cf001e5251dc2fd1",
+    "legacy998_full998": "185c454edfff399e531978b8b52e7d5e276682e359a5fae65d244b81f21e7051",
+}
 
 
-def get_atlas_profile(name=None):
-    if name in (None, "legacy998"):
-        return dict(atlas_id="legacy998_export994", n_regions=994, n_regions_raw=998,
-                    connectivity_path=ROOT / "Simulation_G3/anatomy/connectivity_998.zip",
-                    projection_path=ROOT / "Anatomy/FS_994nmm_to_20k.mat",
-                    reshape_to_994=True, region_names=None)
+def get_atlas_profile(name=None, *, anatomy_dir=None, projection_path=None, connectivity_path=None):
+    """Named atlas assets. All paths are optional overrides of the code-tree defaults:
+
+    anatomy_dir        folder that replaces <root>/Anatomy (FS_994nmm_to_20k.mat, G4_AAL_cortical*/, G3_AAL78*_TVB/)
+    projection_path    the vertex map itself (for AAL: its projection.npz; atlas.npz and manifest.json sit beside it)
+    connectivity_path  the TVB connectivity zip
+    """
+    anatomy = Path(anatomy_dir) if anatomy_dir else ROOT / "Anatomy"
+    if name in (None, "legacy998", "full998"):
+        full = name == "full998"
+        default_map = (ROOT / "Simulation_G3/anatomy/FS_998_to_20k.npz" if full
+                       else ROOT / "Anatomy/FS_994nmm_to_20k.mat")
+        if projection_path:
+            projection = Path(projection_path)
+        elif full:
+            projection = default_map
+        else:
+            projection = anatomy / "FS_994nmm_to_20k.mat"
+        atlas_id = "legacy998_full998" if full else "legacy998_export994"
+        # full998: all 998 TVB regions in raw order; the four regions the legacy export drops are restored on the
+        # mesh by Simulation_G3/prepare_full998.py (see FS_998_to_20k.manifest.json).
+        return dict(atlas_id=atlas_id, n_regions=998 if full else 994, n_regions_raw=998,
+                    connectivity_path=(Path(connectivity_path) if connectivity_path
+                                       else ROOT / "Simulation_G3/anatomy/connectivity_998.zip"),
+                    projection_path=projection, reference_projection_path=default_map,
+                    projection_sha256=PROJECTION_SHA256[atlas_id],
+                    reshape_to_994=not full, region_names=None)
     if name not in ("aal78", "aal78_membership"):
         raise ValueError(f"Unknown atlas {name!r}; choose from {ATLAS_CHOICES}")
     membership = name == 'aal78_membership'
-    atlas_dir = ROOT / ('Anatomy/G4_AAL_cortical_membership' if membership else 'Anatomy/G4_AAL_cortical')
+    if projection_path:
+        projection_path = Path(projection_path)
+        atlas_dir = projection_path.parent
+    else:
+        atlas_dir = anatomy / ('G4_AAL_cortical_membership' if membership else 'G4_AAL_cortical')
+        projection_path = atlas_dir / 'projection.npz'
     atlas_path = atlas_dir / 'atlas.npz'
-    projection_path = atlas_dir / 'projection.npz'
-    connectivity_path = ROOT / ('Anatomy/G3_AAL78_membership_TVB/connectivity_78.zip' if membership
-                                else 'Anatomy/G3_AAL78_TVB/connectivity_78.zip')
+    connectivity_path = (Path(connectivity_path) if connectivity_path else
+                         anatomy / ('G3_AAL78_membership_TVB/connectivity_78.zip' if membership
+                                    else 'G3_AAL78_TVB/connectivity_78.zip'))
     metadata = load_connectivity_metadata(connectivity_path)
     if metadata is None:
         raise ValueError('Build the verified AAL bundle first: python -m Simulation_G3.prepare_aal_tvb')
@@ -50,6 +83,19 @@ def get_atlas_profile(name=None):
                 projection_mode=expected_mode, n_regions=78, n_regions_raw=78,
                 connectivity_path=connectivity_path, projection_path=projection_path,
                 reshape_to_994=False, region_names=names)
+
+
+def expected_projection_sha256(profile):
+    """Identity a projection must have to count as this named atlas: the map at the code-tree default location
+    when that file exists, else the published checksum, else (custom profiles) the profile's own file."""
+    reference = profile.get('reference_projection_path')
+    if reference is not None and Path(reference).exists():
+        from Simulation_G2.g2_simulation_core import load_projection_matrix
+        return projection_hash(load_projection_matrix(reference))
+    if profile.get('projection_sha256'):
+        return profile['projection_sha256']
+    from Simulation_G2.g2_simulation_core import load_projection_matrix
+    return projection_hash(load_projection_matrix(profile['projection_path']))
 
 
 def validate_atlas_connectivity(profile, path):

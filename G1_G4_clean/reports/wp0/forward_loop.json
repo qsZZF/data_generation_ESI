@@ -1,0 +1,310 @@
+{
+ "created_utc": "2026-11-24T10:29:16+00:00",
+ "analytic_sphere": [
+  {
+   "eccentricity": 0.3,
+   "orientation": "radial",
+   "rdm_max": 0.004122141748666763,
+   "mag": [
+    0.979200005531311,
+    0.9825999736785889
+   ]
+  },
+  {
+   "eccentricity": 0.3,
+   "orientation": "tangential",
+   "rdm_max": 0.003784037660807371,
+   "mag": [
+    0.9828000068664551,
+    0.9842000007629395
+   ]
+  },
+  {
+   "eccentricity": 0.5,
+   "orientation": "radial",
+   "rdm_max": 0.009823685511946678,
+   "mag": [
+    0.9742000102996826,
+    0.9767000079154968
+   ]
+  },
+  {
+   "eccentricity": 0.5,
+   "orientation": "tangential",
+   "rdm_max": 0.006378775928169489,
+   "mag": [
+    0.9807999730110168,
+    0.9812999963760376
+   ]
+  },
+  {
+   "eccentricity": 0.7,
+   "orientation": "radial",
+   "rdm_max": 0.01696852594614029,
+   "mag": [
+    0.9660999774932861,
+    0.9656000137329102
+   ]
+  },
+  {
+   "eccentricity": 0.7,
+   "orientation": "tangential",
+   "rdm_max": 0.010928568430244923,
+   "mag": [
+    0.9782000184059143,
+    0.9775999784469604
+   ]
+  },
+  {
+   "eccentricity": 0.85,
+   "orientation": "radial",
+   "rdm_max": 0.019446352496743202,
+   "mag": [
+    0.9534000158309937,
+    0.9595000147819519
+   ]
+  },
+  {
+   "eccentricity": 0.85,
+   "orientation": "tangential",
+   "rdm_max": 0.019092490896582603,
+   "mag": [
+    0.9733999967575073,
+    0.9718000292778015
+   ]
+  }
+ ],
+ "vs_openmeeg_gain_20k": {
+  "n_shared_channels": 64,
+  "column_r_median": 0.979213890592134,
+  "column_r_p05": 0.9166656198463285,
+  "column_r_min": 0.48615650444049363,
+  "fraction_r_below_0_9": 0.03231790665885569,
+  "norm_ratio_new_over_old_median": 7.359576308462831,
+  "norm_ratio_p05_p95": [
+   5.726579301531875,
+   8.798955707363312
+  ]
+ },
+ "source_geometry": {
+  "n_vertices": 20484,
+  "normals_unit_max_dev": 2.220446049250313e-16,
+  "mapping": "fsaverage5 -> native is the identity (every head is fsaverage)"
+ },
+ "bank": {
+  "base": {
+   "file": "../leadfields/gigadb.npz",
+   "kind": "base",
+   "skull_brain_ratio": 0.02,
+   "legality": {
+    "max_off_scalp_mm": 3.104379629778137e-14,
+    "n_inside_outer_skull": 0,
+    "min_separation_mm": 29.043981085038098,
+    "max_displacement_mm": 0.0,
+    "median_displacement_mm": 0.0
+   }
+  },
+  "gigadb_cond80": {
+   "file": "gigadb_cond80.npz",
+   "sha256": "e683a6e5a69234399856adaf6d1a63d9428f9fb4b77c12970af1649844068933",
+   "kind": "conductivity",
+   "skull_brain_ratio": 0.0125,
+   "base": "gigadb",
+   "comparison": {
+    "column_r_median": 0.998080376884066,
+    "column_r_p05": 0.9966113452774649,
+    "rdm_median": 0.06196165130036431,
+    "rdm_p95": 0.08232441585014759,
+    "mag_median": 0.8162993642344285,
+    "mag_p05_p95": [
+     0.7783475186405231,
+     0.8480304869773634
+    ]
+   },
+   "legality": {
+    "max_off_scalp_mm": 3.104379629778137e-14,
+    "n_inside_outer_skull": 0,
+    "min_separation_mm": 29.043981085038098,
+    "max_displacement_mm": 0.0,
+    "median_displacement_mm": 0.0
+   },
+   "head": "fsaverage",
+   "projection_id": "gigadb_cond80"
+  },
+  "gigadb_cond20": {
+   "file": "gigadb_cond20.npz",
+   "sha256": "1dba97b2e1d2ff5ca8a61c15bb7cf937eeb5e02d09dc81870a68f858f2696ed6",
+   "kind": "conductivity",
+   "skull_brain_ratio": 0.05,
+   "base": "gigadb",
+   "comparison": {
+    "column_r_median": 0.9914634995207977,
+    "column_r_p05": 0.9847497964137172,
+    "rdm_median": 0.13066369406822398,
+    "rdm_p95": 0.17464365766964582,
+    "mag_median": 1.327749885704442,
+    "mag_p05_p95": [
+     1.2099001317047031,
+     1.4751207587044037
+    ]
+   },
+   "legality": {
+    "max_off_scalp_mm": 3.104379629778137e-14,
+    "n_inside_outer_skull": 0,
+    "min_separation_mm": 29.043981085038098,
+    "max_displacement_mm": 0.0,
+    "median_displacement_mm": 0.0
+   },
+   "head": "fsaverage",
+   "projection_id": "gigadb_cond20"
+  },
+  "gigadb_jitter0": {
+   "file": "gigadb_jitter0.npz",
+   "sha256": "c7065621df3a1d209f820000cd4ff047a3a97e345c6a1c25446eab0808220016",
+   "kind": "electrode_jitter",
+   "sd_mm": 5,
+   "max_mm": 10,
+   "seed": 20261124,
+   "draw": 0,
+   "base": "gigadb",
+   "comparison": {
+    "column_r_median": 0.995900422745254,
+    "column_r_p05": 0.9885049303401724,
+    "rdm_median": 0.09054918278500373,
+    "rdm_p95": 0.1516249956810879,
+    "mag_median": 1.002942582603569,
+    "mag_p05_p95": [
+     0.966218946388623,
+     1.034697570543947
+    ]
+   },
+   "legality": {
+    "max_off_scalp_mm": 0.013203429176003329,
+    "n_inside_outer_skull": 0,
+    "min_separation_mm": 20.369367580435565,
+    "max_displacement_mm": 9.99282805014836,
+    "median_displacement_mm": 5.775980035435037
+   },
+   "head": "fsaverage",
+   "projection_id": "gigadb_jitter0"
+  },
+  "gigadb_jitter1": {
+   "file": "gigadb_jitter1.npz",
+   "sha256": "49d8d1cbfb66aa2619da88e32ee784096132b5f49d95d6a9c4da2958ab3e667a",
+   "kind": "electrode_jitter",
+   "sd_mm": 5,
+   "max_mm": 10,
+   "seed": 20261124,
+   "draw": 1,
+   "base": "gigadb",
+   "comparison": {
+    "column_r_median": 0.9962742544975334,
+    "column_r_p05": 0.9900443221732804,
+    "rdm_median": 0.0863220192175442,
+    "rdm_p95": 0.141107602801541,
+    "mag_median": 1.000215447973265,
+    "mag_p05_p95": [
+     0.96705076771926,
+     1.034987669017085
+    ]
+   },
+   "legality": {
+    "max_off_scalp_mm": 3.179800655392251e-14,
+    "n_inside_outer_skull": 0,
+    "min_separation_mm": 19.94549163216591,
+    "max_displacement_mm": 9.98933864000062,
+    "median_displacement_mm": 5.969518379216165
+   },
+   "head": "fsaverage",
+   "projection_id": "gigadb_jitter1"
+  },
+  "gigadb_jitter2": {
+   "file": "gigadb_jitter2.npz",
+   "sha256": "3d4af9e582b6f1635249eaacaf48dc095d3019d2a09c1451524a3c8f242d6e29",
+   "kind": "electrode_jitter",
+   "sd_mm": 5,
+   "max_mm": 10,
+   "seed": 20261124,
+   "draw": 2,
+   "base": "gigadb",
+   "comparison": {
+    "column_r_median": 0.9959348553364038,
+    "column_r_p05": 0.9887835547724101,
+    "rdm_median": 0.09016811701504202,
+    "rdm_p95": 0.14977613436683976,
+    "mag_median": 1.0014253633491883,
+    "mag_p05_p95": [
+     0.9656627285803727,
+     1.0402743023158343
+    ]
+   },
+   "legality": {
+    "max_off_scalp_mm": 0.00471500088856041,
+    "n_inside_outer_skull": 0,
+    "min_separation_mm": 15.31576293088786,
+    "max_displacement_mm": 9.986638338052822,
+    "median_displacement_mm": 5.904943693306299
+   },
+   "head": "fsaverage",
+   "projection_id": "gigadb_jitter2"
+  },
+  "gigadb_coreg0": {
+   "file": "gigadb_coreg0.npz",
+   "sha256": "ef59f922ab85cc3403c77731240b15246e1127b0fe0a8875226a85215c08c0d3",
+   "kind": "coregistration",
+   "draw": 0,
+   "rotation_deg": 2.783036310488979,
+   "translation_mm": 4.497176165765719,
+   "base": "gigadb",
+   "comparison": {
+    "column_r_median": 0.997637642809611,
+    "column_r_p05": 0.9928921038248193,
+    "rdm_median": 0.06873655779784821,
+    "rdm_p95": 0.1192299976384469,
+    "mag_median": 0.9968715743309065,
+    "mag_p05_p95": [
+     0.9615952348364938,
+     1.0235790509183975
+    ]
+   },
+   "legality": {
+    "max_off_scalp_mm": 0.0009139523071037189,
+    "n_inside_outer_skull": 0,
+    "min_separation_mm": 28.512975004261495,
+    "max_displacement_mm": 7.517115907993132,
+    "median_displacement_mm": 5.30915842407571
+   },
+   "head": "fsaverage",
+   "projection_id": "gigadb_coreg0"
+  },
+  "gigadb_coreg1": {
+   "file": "gigadb_coreg1.npz",
+   "sha256": "8969ca93685dbcb081511d801520208030318997887f3cc8ded233b8e024e5e8",
+   "kind": "coregistration",
+   "draw": 1,
+   "rotation_deg": 0.8533756276132005,
+   "translation_mm": 2.257758881116831,
+   "base": "gigadb",
+   "comparison": {
+    "column_r_median": 0.999710616384196,
+    "column_r_p05": 0.9987092036684275,
+    "rdm_median": 0.024057581582661462,
+    "rdm_p95": 0.050809375365399326,
+    "mag_median": 0.9994456772228129,
+    "mag_p05_p95": [
+     0.9900334355018687,
+     1.0100298519039266
+    ]
+   },
+   "legality": {
+    "max_off_scalp_mm": 3.30825053489318e-05,
+    "n_inside_outer_skull": 0,
+    "min_separation_mm": 28.518755743633882,
+    "max_displacement_mm": 3.4939382512043187,
+    "median_displacement_mm": 1.8969455960843944
+   },
+   "head": "fsaverage",
+   "projection_id": "gigadb_coreg1"
+  }
+ }
+}

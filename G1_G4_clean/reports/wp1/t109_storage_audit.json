@@ -1,0 +1,83 @@
+{
+ "dataset": "generated_simulation_dataset\\compose_dense_validation\\factored",
+ "n_samples": 200,
+ "mb_per_sample": 11.09899866,
+ "mb_per_sample_by_group": {
+  "background factors": 1.26772544,
+  "slot factors": 0.02564384,
+  "labels (rebuildable)": 9.66782976,
+  "sensors": 0.131072,
+  "metadata": 0.00672762
+ },
+ "mb_per_sample_by_field": {
+  "labels/fs4": 5.246976,
+  "labels/fs3": 1.314816,
+  "labels/background_fs3": 1.314816,
+  "labels/local_fs3": 1.314816,
+  "background/coeff": 0.75264,
+  "background/alpha_coeff": 0.512,
+  "labels/fs2": 0.331776,
+  "labels/background_fs3_modulated": 0.14462976,
+  "sensors/eeg/clean": 0.065536,
+  "sensors/eeg/noisy": 0.065536,
+  "slotN/indices": 0.00787464,
+  "slotN/weights": 0.00787464,
+  "json": 0.00672762,
+  "slotN/erd_indices": 0.00410504,
+  "slotN/erd_weights": 0.00410504,
+  "background/alpha_topography_coeff": 0.002,
+  "slotN/timecourse": 0.0014592000000000001,
+  "background/region_timecourses": 0.00108544,
+  "slotN/envelope": 0.00022528
+ },
+ "mb_per_sample_without_rebuildable_labels": 1.4311689,
+ "target_mb": 2.5,
+ "rebuild_check": {
+  "n_checked": 40,
+  "n_non_g1": 37,
+  "n_g1": 3,
+  "worst_max_rel_error_non_g1": {
+   "fs4": 5.438089248629027e-08,
+   "fs3": 5.5971585160751206e-08,
+   "fs2": 5.3380359027602154e-08,
+   "background_fs3": 4.927000914842362e-08,
+   "local_fs3": 5.1123713478947256e-08,
+   "background_fs3_modulated": 4.222955112358189e-08
+  },
+  "g1": [
+   {
+    "index": 9,
+    "max_rel_error": {
+     "fs4": 1.4905400787148253e-07,
+     "fs3": 7.540984994807496e-08,
+     "fs2": 7.183167341230539e-08,
+     "background_fs3": 0.0,
+     "local_fs3": 7.540984994807496e-08
+    }
+   },
+   {
+    "index": 14,
+    "max_rel_error": {
+     "fs4": 1.0473312951268872e-07,
+     "fs3": 4.9700792088268763e-08,
+     "fs2": 3.6927400512050335e-08,
+     "background_fs3": 6.8020132189288705e-06,
+     "local_fs3": 5.029751804247107e-08
+    }
+   },
+   {
+    "index": 30,
+    "max_rel_error": {
+     "fs4": 8.95194025546689e-08,
+     "fs3": 6.39780038981195e-08,
+     "fs2": 6.289899103414037e-08,
+     "background_fs3": 1.9846777912854665e-06,
+     "local_fs3": 7.67370839401638e-08
+    }
+   }
+  ]
+ },
+ "modulated_label_duplicates_background_fs3": [
+  true
+ ]
+}

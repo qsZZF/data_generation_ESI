@@ -1,0 +1,18 @@
+{
+ "summary": "acceptance-v4 supersedes the frozen acceptance-v3 (rules_sha256 82abbcf5...). Changed: the evoked (ds000117) part of pending.event_and_evoked is filled with rules for T1.02; SSVEP stays pending. Everything else, including v3's equal dataset weights for heterogeneous ongoing statistics and the validation-look policy, is copied verbatim from v3.",
+ "sequence_of_events": [
+  "2026-11-27: T1.02 built; single-trial SNR fitted on the 7 ds000117 calibration subjects (-19...+15 dB).",
+  "2026-11-28: draft v4 proposed (S from calibration subjects only; no validation or test value read).",
+  "2026-11-28: owner approved with four changes: (1) S from all 21 calibration averages with native-unit floors, for residual and signal statistics alike; (2) check the baseline-ratio mechanism on calibration RMS-N curves before choosing its fix; (3) no added instrument noise on the donor route, and the coloured-noise exponent as a fitted range; (4) position and coverage over all 11 held-out subjects together (9 of 11 for coverage).",
+  "2026-11-28: baseline mechanism checked on calibration subjects (wp1.t102_baseline_diag): the random-sign ± average keeps slope -0.50 in all 21 averages, the plain average flattens to a floor (median phase-locked share ~0.5), and the pre-onset pattern shifts with the preceding interval: overlap from a preceding event, not correlated residuals. Implemented as a pre-event overlap with ranged lead, jitter and amplitude; its amplitude range is fitted jointly with the SNR (wp1.evoked_gate.select), also per fold.",
+  "2026-11-28: owner: pin the look-3 G-Compose libraries for the whole P1 gate (reports/wp1/gcompose_pin.md); v4 pools must be generated pinned."
+ ],
+ "reasons": {
+  "evoked_block": "v3 deferred the evoked rules until a generator existed. T1.02 provides it; the full P1 gate needs frozen evoked rules before its single validation look.",
+  "unit_and_scale": "A simulated sample is one average, so its spread is compared with the spread of single real averages (21 calibration condition values); an IQR of 7 subject medians is too unstable to set a tolerance.",
+  "signal_class": "The spread of the signal statistics follows the SNR range, a design choice, not a property of one face paradigm; their width fails only when too narrow.",
+  "k_fold": "The SNR and pre-event amplitude ranges are fitted; leave-one-subject-out with a per-fold refit by the frozen joint rule checks each subject once on a fit it did not inform; position and coverage use all held-out subjects together."
+ },
+ "unchanged": "v3 stays frozen and is not edited. Ongoing core statistics, S, thresholds, heterogeneity, equal dataset weights, look policy and test lists are unchanged.",
+ "decision": "2026-11-28: owner approved v4 with the four changes above, to be frozen before the single full P1 look."
+}

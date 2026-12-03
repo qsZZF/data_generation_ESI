@@ -50,7 +50,7 @@ def main():
                     array_hashes=hashes,config=config.spectral)
         if name=='erp_network':
             info=sample['manifest']['network_erp']
-            assert np.isclose(info['roi_power_ratio_realized'],2,rtol=1e-5)
+            assert np.isclose(info['roi_power_ratio_realized'],8,rtol=1e-5)
             assert np.linalg.matrix_rank(sample['foreground_sensor'],tol=1e-5)>1
             record['network_erp']=info
         np.savez_compressed(args.output/f'{name}_sensor.npz',sensor=sample['sensor'],

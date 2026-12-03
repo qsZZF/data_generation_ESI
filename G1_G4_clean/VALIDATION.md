@@ -301,3 +301,15 @@ The original and clean copies also passed real-fsaverage5 checks for all three
 presets, two-second baselines, covariance reproduction, exact seeded replay and
 18 metadata-only recipes. Corresponding source/sensor/baseline/covariance arrays
 were byte-identical between the two copies. Existing defaults remain unchanged.
+
+## 2026-11-12: opt-in G1 diversity sampling
+
+Added Simulation_G1/diversity.py and opt-in spectral settings (rhythm_network_indices,
+rhythm_network_fraction, network_lateralization, erp_polarity_mode). Existing presets and
+legacy spectral modes (random/fixed ERP, ERSP with beta, multiscale) produced byte-identical
+source, sensor and covariance arrays before and after the change on the fsaverage5 mesh.
+The isolated suite ran 647 tests: 636 passed, 11 optional/external-resource skips, no failures.
+160 diverse ERP samples (class200 and neuro_motifs) generated without error. Diversity
+measurements and scope limits are in G1_NETWORK_PRESETS.md. Not tested here: the real
+Gain_20k_FS leadfield and Desikan cortex mask (a placeholder leadfield and the fs5 flat-patch
+mask were used); sampled settings are outside the presets' measured-EEG comparisons.

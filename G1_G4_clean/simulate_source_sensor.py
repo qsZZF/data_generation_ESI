@@ -36,7 +36,8 @@ from Simulation_G2.g2_simulation_core import (
 )
 from Simulation_G2.nmm_bank import projection_hash, read_bank
 from Simulation_G3.g3_tvb_core import TVBSignalConfig, TVBSourceGenerator
-from Simulation_G3.atlas_profiles import ATLAS_CHOICES, get_atlas_profile, validate_atlas_connectivity
+from Simulation_G3.atlas_profiles import (ATLAS_CHOICES, expected_projection_sha256, get_atlas_profile,
+                                          validate_atlas_connectivity)
 from Simulation_G3.generate_nmm_spike_reference_demo import load_nmm_spike_clip
 
 
@@ -124,11 +125,17 @@ def parse_int_list(text: str | None) -> list[int]:
     return [int(item.strip()) for item in text.split(",") if item.strip()]
 
 
+def atlas_profile(args: argparse.Namespace) -> dict:
+    """Named atlas with the command line's asset locations (--anatomy-dir, --projection-path, --connectivity-path)."""
+    return get_atlas_profile(args.atlas, anatomy_dir=args.anatomy_dir, projection_path=args.projection_path,
+                             connectivity_path=getattr(args, "connectivity_path", None))
+
+
 def get_projection_path(args: argparse.Namespace) -> Path:
     if args.projection_path:
         return Path(args.projection_path)
-    if args.atlas in ("aal78", "aal78_membership"):
-        return Path(get_atlas_profile(args.atlas)["projection_path"])
+    if args.atlas not in (None, "legacy998"):
+        return Path(atlas_profile(args)["projection_path"])
     return Path(args.anatomy_dir) / "FS_994nmm_to_20k.mat"
 
 
@@ -144,11 +151,10 @@ def load_fs20k_backend(args: argparse.Namespace) -> G2SourceSimulator:
 def validate_named_projection(args: argparse.Namespace, backend: G2SourceSimulator) -> dict | None:
     if args.atlas is None:
         return None
-    profile = get_atlas_profile(args.atlas)
+    profile = atlas_profile(args)
     if backend.n_regions != profile["n_regions"]:
         raise ValueError("The projection region count does not match --atlas")
-    expected_projection = load_projection_matrix(profile["projection_path"])
-    if projection_hash(backend.projection_matrix) != projection_hash(expected_projection):
+    if projection_hash(backend.projection_matrix) != expected_projection_sha256(profile):
         raise ValueError("Projection differs from the named atlas; use a custom bank plan without a named atlas")
     return profile
 
@@ -267,7 +273,7 @@ def build_g2_config(args: argparse.Namespace, active_regions: list[int] | None) 
         source_space_id="Cortex_FS_20k",
         leadfield_id=Path(args.leadfield_path).name if args.leadfield_path else "Gain_20k_FS",
         projection_id=(get_projection_path(args).name
-                       if args.projection_path or args.atlas in ("aal78", "aal78_membership") else "FS_994nmm_to_20k"),
+                       if args.projection_path or args.atlas not in (None, "legacy998") else "FS_994nmm_to_20k"),
         modality=args.modality,
         srate=float(args.srate_hz),
         time_window=(0.0, float(args.duration_s)),
@@ -320,8 +326,8 @@ def run_g2_bank(args: argparse.Namespace, output_dir: Path) -> dict[str, Any]:
 def run_g2(args: argparse.Namespace, output_dir: Path) -> dict[str, Any]:
     if args.nmm_bank:
         return run_g2_bank(args, output_dir)
-    if args.atlas in ("aal78", "aal78_membership"):
-        raise ValueError("--atlas aal78 requires --nmm-bank for G2; the legacy spike library has 994 regions")
+    if args.atlas not in (None, "legacy998"):
+        raise ValueError(f"--atlas {args.atlas} requires --nmm-bank for G2; the legacy spike library has 994 regions")
     if args.nmm_sample or args.nmm_state or args.nmm_source_mode != "auto" or args.nmm_start_s != 0:
         raise ValueError("Bank sample/state/mode/offset options require --nmm-bank")
     if not np.isclose(float(args.duration_s), 1.0, rtol=0, atol=1e-9):
@@ -412,7 +418,7 @@ def build_g3_config(args: argparse.Namespace, active_regions: list[int]) -> TVBS
     for name in parameters:
         if getattr(args, name) is not None:
             parameters[name] = getattr(args, name)
-    profile = get_atlas_profile(args.atlas)
+    profile = atlas_profile(args)
     connectivity_path = args.connectivity_path
     if connectivity_path is None and args.atlas is not None:
         connectivity_path = str(profile["connectivity_path"])
@@ -441,7 +447,7 @@ def run_g3(args: argparse.Namespace, output_dir: Path) -> dict[str, Any]:
     active_regions = parse_int_list(args.active_regions) or [10]
     tvb_config = build_g3_config(args, active_regions)
     if args.atlas is not None:
-        validate_atlas_connectivity(get_atlas_profile(args.atlas), tvb_config.connectivity_path)
+        validate_atlas_connectivity(atlas_profile(args), tvb_config.connectivity_path)
     region_source, time_ms, tvb_manifest = TVBSourceGenerator(tvb_config.connectivity_path).generate(tvb_config)
     if region_source.shape[0] != backend.n_regions:
         raise ValueError("TVB output region count must match the projection matrix and selected atlas")
@@ -466,7 +472,7 @@ def run_g3(args: argparse.Namespace, output_dir: Path) -> dict[str, Any]:
         "projection_shape": list(backend.projection_matrix.shape),
     }
     if args.atlas is not None:
-        profile = get_atlas_profile(args.atlas)
+        profile = atlas_profile(args)
         meta.update({"atlas": args.atlas, "atlas_id": profile["atlas_id"],
                      "region_names": profile["region_names"]})
     sensor, clean, noise, source, manifest = backend._finalize_sensor_from_source(  # noqa: SLF001
@@ -642,15 +648,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser = _ExplicitOptionsParser(description="High-level interface for simulated source activity and EEG/MEG-like sensor data.")
     parser.add_argument("--engine", choices=["g1", "g2", "g3"], default="g2")
     parser.add_argument("--atlas", choices=ATLAS_CHOICES, default=None,
-                        help="G2 bank/G3 atlas: legacy 998 nodes (994 exported), or 78 cortical AAL regions")
+                        help="G2 bank/G3 atlas: legacy998 (998 nodes, 994 exported), full998 (all 998 exported), "
+                             "or 78 cortical AAL regions")
     parser.add_argument("--source-type", default=None)
     parser.add_argument("--sample-id", default="sim_sample")
     parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR))
-    parser.add_argument("--anatomy-dir", default=str(ANATOMY_DIR))
+    parser.add_argument("--anatomy-dir", default=str(ANATOMY_DIR),
+                        help="folder with Cortex_FS_20k.mat, Gain_20k_FS.mat, FS_994nmm_to_20k.mat and the AAL bundles; "
+                             "also used by --atlas (default: <root>/Anatomy)")
     parser.add_argument("--cortex-path", default=None)
     parser.add_argument("--leadfield-path", default=None)
-    parser.add_argument("--projection-path", default=None)
-    parser.add_argument("--connectivity-path", default=None)
+    parser.add_argument("--projection-path", default=None,
+                        help="region-to-vertex map; with --atlas it must match the named atlas (checksum)")
+    parser.add_argument("--connectivity-path", default=None, help="TVB connectivity zip (G3)")
     parser.add_argument("--nmm-dir", default=str(NMM_SPIKES_DIR), help="Legacy one-second NMM spike library")
     parser.add_argument("--nmm-bank", default=None, help="G3-generated bank directory containing bank.json (G2 only)")
     parser.add_argument("--nmm-sample", default=None, help="Bank sample ID; otherwise sampled with --random-seed")

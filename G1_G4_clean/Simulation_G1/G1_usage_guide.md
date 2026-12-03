@@ -135,12 +135,15 @@ ERP 使用带平滑起始边界的因果 Gaussian，事件前目标严格为零�
 数量是初始训练设计，不是充分样本量证明。优先增加独立空间支撑，避免仅增加同一支撑的噪声重复。
 四级难度按支撑约20/35/35/10分配；各级参数范围有意重叠，避免把一个波形类型等同一种难度。
 
-| 难度 | 源数 | 各源面积cm² | 请求sensor SNR dB | 有源背景时source SNR dB |
-|---|---|---|---|---|
-| easy | 1–2，其中单源抽样概率60% | 0.5–4 | 15–30 | 25–40 |
-| medium | 2–4 | 0.5–8 | 5–20 | 15–30 |
-| hard | 3–6 | 0.25–12 | −5–10 | 8–20 |
-| extreme | 4–8 | 0.25–20 | −10–5 | 0–12 |
+| 难度 | 源数 | 各源面积cm² | 请求sensor SNR dB | 局部source SNR dB | 旧全皮层source SNR dB（`global`模式） |
+|---|---|---|---|---|---|
+| easy | 1–2，其中单源抽样概率60% | 0.5–4 | 15–30 | 15–25 | 35–50 |
+| medium | 2–4 | 0.5–8 | 5–20 | 10–20 | 25–40 |
+| hard | 3–6 | 0.25–12 | −5–10 | 6–14 | 18–30 |
+| extreme | 4–8 | 0.25–20 | −10–5 | 5–10 | 10–22 |
+
+配方默认（2026-11-17起）`source_snr_mode='summed_active'`：source SNR = 活跃窗口内patch支撑上按面积求和的前景功率 / spectral_rest背景在全皮层按面积求和的功率（活跃窗口为50 ms平滑后的patch区域功率≥其最大值的10%）。传感器看到的是全皮层，因此这一比值与传感器端的前景/背景比接近，patch不会被背景淹没。取值范围为`WHOLE_CORTEX_SNR`（easy 35–50、medium 25–40、hard 18–30、extreme 10–22 dB），不低于5 dB（`MIN_LOCAL_SOURCE_SNR_DB`）。该模式默认不加第二个平滑全局背景；patch支撑上的局部对比度仅作为诊断记录在`local_source_snr_region.local_contrast_db`。原因与验证见[DATA_GENERATION_PLAN.md](../DATA_GENERATION_PLAN.md)第2.3节。
+`source_snr_mode='local_active'`（旧默认）只在patch支撑并集上按面积加权比较前景与背景（`LEVELS`中的局部范围15–25 → 5–10 dB）。由于背景是全皮层场，在真实皮层上它会在传感器端压过patch，因此不再用于生产。该模式下平滑全局背景默认绑定同一个`source_snr_db`（`source_global_background=None`）：取最低16个LBO模态，SNR定义同summed（patch激活功率总和 / 该背景全皮层功率总和）。`{}`关闭它，`{'n_modes': k}`改变模态数，显式`snr_db`解除绑定。`--source-snr-mode local_active --global-background-modes 16`恢复旧行为；`--source-snr-mode global`为最早的全皮层整段平均功率定义（同样使用`WHOLE_CORTEX_SNR`，不加平滑背景）。
 
 预计约88%为多源；实际比例见`dataset.json`。面积逐源按对数均匀分布抽样，可同场出现大小源。
 难度越高通常源越多、SNR越低；面积大小本身不是严格单调的定位难度指标。

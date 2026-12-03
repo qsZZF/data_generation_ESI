@@ -1,0 +1,527 @@
+{
+ "task": "T2.01",
+ "seed": 20261201,
+ "mix": {
+  "task_mix": {
+   "evoked_avg": 0.3,
+   "event": 0.25,
+   "ongoing": 0.45
+  },
+  "family_mix": {
+   "evoked_avg": {
+    "erp_source": 1.0
+   },
+   "event": {
+    "compose_full": 0.3684210526315789,
+    "compose_indep": 0.15789473684210525,
+    "local_only": 0.052631578947368425,
+    "sharp_background": 0.10526315789473685,
+    "irregular_local": 0.10526315789473685,
+    "inverted_scale": 0.10526315789473685,
+    "G1": 0.10526315789473685
+   },
+   "ongoing": {
+    "compose_full": 0.38888888888888884,
+    "compose_indep": 0.16666666666666666,
+    "background_only": 0.05555555555555556,
+    "local_only": 0.05555555555555556,
+    "sharp_background": 0.11111111111111112,
+    "irregular_local": 0.11111111111111112,
+    "inverted_scale": 0.11111111111111112
+   }
+  },
+  "family_notes": {
+   "evoked_avg": {
+    "base": "explicit",
+    "base_weights": {
+     "erp_source": 1.0
+    },
+    "excluded": [],
+    "excluded_share": 0.0,
+    "renormalized_by": 1.0
+   },
+   "event": {
+    "base": "compose.families",
+    "base_weights": {
+     "compose_full": 0.35,
+     "compose_indep": 0.15,
+     "background_only": 0.05,
+     "local_only": 0.05,
+     "sharp_background": 0.1,
+     "irregular_local": 0.1,
+     "inverted_scale": 0.1,
+     "G1": 0.1
+    },
+    "excluded": [
+     "background_only"
+    ],
+    "excluded_share": 0.05,
+    "renormalized_by": 1.0526315789473684
+   },
+   "ongoing": {
+    "base": "compose.families",
+    "base_weights": {
+     "compose_full": 0.35,
+     "compose_indep": 0.15,
+     "background_only": 0.05,
+     "local_only": 0.05,
+     "sharp_background": 0.1,
+     "irregular_local": 0.1,
+     "inverted_scale": 0.1,
+     "G1": 0.1
+    },
+    "excluded": [
+     "G1"
+    ],
+    "excluded_share": 0.1,
+    "renormalized_by": 1.1111111111111112
+   }
+  },
+  "tolerance": 0.02
+ },
+ "plan_only": {
+  "50": {
+   "n_blocks": 2000,
+   "worst_task_deviation": 0.010000000000000009,
+   "worst_family_share_deviation_within_task": 0.048582995951417005,
+   "iid_draws": {
+    "p_exceeds_tolerance": 0.9585,
+    "median_worst": 0.07
+   }
+  },
+  "100": {
+   "n_blocks": 1000,
+   "worst_task_deviation": 0.0,
+   "worst_family_share_deviation_within_task": 0.02526315789473685,
+   "iid_draws": {
+    "p_exceeds_tolerance": 0.8915,
+    "median_worst": 0.04999999999999999
+   }
+  },
+  "1000": {
+   "n_blocks": 100,
+   "worst_task_deviation": 0.0,
+   "worst_family_share_deviation_within_task": 0.0027368421052631486,
+   "iid_draws": {
+    "p_exceeds_tolerance": 0.352,
+    "median_worst": 0.016000000000000014
+   }
+  }
+ },
+ "generation": {
+  "seconds": 82.73893165588379,
+  "parts": [
+   {
+    "part": "b0_p0",
+    "failed": [
+     {
+      "index": 6,
+      "block": 0,
+      "task": "event",
+      "family": "compose_indep",
+      "sample_id": "event:compose_indep:6",
+      "reason": "ValueError: event:compose_indep:6: no event target"
+     }
+    ],
+    "seconds": 67.976149559021,
+    "mb_per_sample": {
+     "mean": 1.2515726315789477,
+     "max": 2.39338,
+     "unshared_max": 2.39338
+    }
+   },
+   {
+    "part": "b0_p1",
+    "failed": [
+     {
+      "index": 33,
+      "block": 0,
+      "task": "event",
+      "family": "sharp_background",
+      "sample_id": "event:sharp_background:33",
+      "reason": "ValueError: event:sharp_background:33: no event target"
+     }
+    ],
+    "seconds": 62.5338978767395,
+    "mb_per_sample": {
+     "mean": 1.191768842105263,
+     "max": 2.319508,
+     "unshared_max": 2.319508
+    }
+   },
+   {
+    "part": "b0_p2",
+    "failed": [
+     {
+      "index": 47,
+      "block": 0,
+      "task": "event",
+      "family": "compose_full",
+      "sample_id": "event:compose_full:47",
+      "reason": "ValueError: event:compose_full:47: no event target"
+     },
+     {
+      "index": 56,
+      "block": 0,
+      "task": "event",
+      "family": "inverted_scale",
+      "sample_id": "event:inverted_scale:56",
+      "reason": "ValueError: event:inverted_scale:56: no event target"
+     }
+    ],
+    "seconds": 66.55964636802673,
+    "mb_per_sample": {
+     "mean": 1.2869562222222222,
+     "max": 2.287636,
+     "unshared_max": 2.287636
+    }
+   },
+   {
+    "part": "b0_p3",
+    "failed": [
+     {
+      "index": 72,
+      "block": 0,
+      "task": "event",
+      "family": "inverted_scale",
+      "sample_id": "event:inverted_scale:72",
+      "reason": "ValueError: event:inverted_scale:72: no event target"
+     }
+    ],
+    "seconds": 68.2931969165802,
+    "mb_per_sample": {
+     "mean": 1.0807677894736842,
+     "max": 2.355884,
+     "unshared_max": 2.355884
+    }
+   },
+   {
+    "part": "b0_p4",
+    "failed": [],
+    "seconds": 59.185402393341064,
+    "mb_per_sample": {
+     "mean": 0.992034,
+     "max": 2.318112,
+     "unshared_max": 2.318112
+    }
+   },
+   {
+    "part": "b1_p0",
+    "failed": [
+     {
+      "index": 110,
+      "block": 1,
+      "task": "event",
+      "family": "inverted_scale",
+      "sample_id": "event:inverted_scale:110",
+      "reason": "ValueError: event:inverted_scale:110: no event target"
+     }
+    ],
+    "seconds": 61.62411952018738,
+    "mb_per_sample": {
+     "mean": 0.7051831578947368,
+     "max": 2.294392,
+     "unshared_max": 2.294392
+    }
+   },
+   {
+    "part": "b1_p1",
+    "failed": [
+     {
+      "index": 136,
+      "block": 1,
+      "task": "event",
+      "family": "inverted_scale",
+      "sample_id": "event:inverted_scale:136",
+      "reason": "ValueError: event:inverted_scale:136: no event target"
+     }
+    ],
+    "seconds": 66.39630603790283,
+    "mb_per_sample": {
+     "mean": 1.2544465263157896,
+     "max": 2.450608,
+     "unshared_max": 2.450608
+    }
+   },
+   {
+    "part": "b1_p2",
+    "failed": [],
+    "seconds": 68.48203873634338,
+    "mb_per_sample": {
+     "mean": 1.4406236000000003,
+     "max": 2.380644,
+     "unshared_max": 2.380644
+    }
+   },
+   {
+    "part": "b1_p3",
+    "failed": [
+     {
+      "index": 165,
+      "block": 1,
+      "task": "event",
+      "family": "compose_full",
+      "sample_id": "event:compose_full:165",
+      "reason": "ValueError: event:compose_full:165: no event target"
+     },
+     {
+      "index": 174,
+      "block": 1,
+      "task": "event",
+      "family": "irregular_local",
+      "sample_id": "event:irregular_local:174",
+      "reason": "ValueError: event:irregular_local:174: no event target"
+     }
+    ],
+    "seconds": 67.95303702354431,
+    "mb_per_sample": {
+     "mean": 1.0875144444444445,
+     "max": 2.361456,
+     "unshared_max": 2.361456
+    }
+   },
+   {
+    "part": "b1_p4",
+    "failed": [],
+    "seconds": 68.74955081939697,
+    "mb_per_sample": {
+     "mean": 1.2578722,
+     "max": 2.347744,
+     "unshared_max": 2.347744
+    }
+   }
+  ]
+ },
+ "blocks": {
+  "0": {
+   "n": 95,
+   "tolerance": 0.02,
+   "tasks": {
+    "evoked_avg": {
+     "target": 0.3,
+     "realized": 0.3157894736842105,
+     "deviation": 0.01578947368421052,
+     "requested": 0.3,
+     "requested_deviation": 0.0
+    },
+    "event": {
+     "target": 0.25,
+     "realized": 0.21052631578947367,
+     "deviation": -0.03947368421052633,
+     "requested": 0.25,
+     "requested_deviation": 0.0
+    },
+    "ongoing": {
+     "target": 0.45,
+     "realized": 0.47368421052631576,
+     "deviation": 0.023684210526315752,
+     "requested": 0.45,
+     "requested_deviation": 0.0
+    }
+   },
+   "max_abs_deviation": 0.03947368421052633,
+   "passed": false,
+   "failures": [
+    {
+     "index": 6,
+     "block": 0,
+     "task": "event",
+     "family": "compose_indep",
+     "sample_id": "event:compose_indep:6",
+     "reason": "ValueError: event:compose_indep:6: no event target"
+    },
+    {
+     "index": 33,
+     "block": 0,
+     "task": "event",
+     "family": "sharp_background",
+     "sample_id": "event:sharp_background:33",
+     "reason": "ValueError: event:sharp_background:33: no event target"
+    },
+    {
+     "index": 47,
+     "block": 0,
+     "task": "event",
+     "family": "compose_full",
+     "sample_id": "event:compose_full:47",
+     "reason": "ValueError: event:compose_full:47: no event target"
+    },
+    {
+     "index": 56,
+     "block": 0,
+     "task": "event",
+     "family": "inverted_scale",
+     "sample_id": "event:inverted_scale:56",
+     "reason": "ValueError: event:inverted_scale:56: no event target"
+    },
+    {
+     "index": 72,
+     "block": 0,
+     "task": "event",
+     "family": "inverted_scale",
+     "sample_id": "event:inverted_scale:72",
+     "reason": "ValueError: event:inverted_scale:72: no event target"
+    }
+   ]
+  },
+  "1": {
+   "n": 96,
+   "tolerance": 0.02,
+   "tasks": {
+    "evoked_avg": {
+     "target": 0.3,
+     "realized": 0.3125,
+     "deviation": 0.012500000000000011,
+     "requested": 0.3,
+     "requested_deviation": 0.0
+    },
+    "event": {
+     "target": 0.25,
+     "realized": 0.21875,
+     "deviation": -0.03125,
+     "requested": 0.25,
+     "requested_deviation": 0.0
+    },
+    "ongoing": {
+     "target": 0.45,
+     "realized": 0.46875,
+     "deviation": 0.01874999999999999,
+     "requested": 0.45,
+     "requested_deviation": 0.0
+    }
+   },
+   "max_abs_deviation": 0.03125,
+   "passed": false,
+   "failures": [
+    {
+     "index": 110,
+     "block": 1,
+     "task": "event",
+     "family": "inverted_scale",
+     "sample_id": "event:inverted_scale:110",
+     "reason": "ValueError: event:inverted_scale:110: no event target"
+    },
+    {
+     "index": 136,
+     "block": 1,
+     "task": "event",
+     "family": "inverted_scale",
+     "sample_id": "event:inverted_scale:136",
+     "reason": "ValueError: event:inverted_scale:136: no event target"
+    },
+    {
+     "index": 165,
+     "block": 1,
+     "task": "event",
+     "family": "compose_full",
+     "sample_id": "event:compose_full:165",
+     "reason": "ValueError: event:compose_full:165: no event target"
+    },
+    {
+     "index": 174,
+     "block": 1,
+     "task": "event",
+     "family": "irregular_local",
+     "sample_id": "event:irregular_local:174",
+     "reason": "ValueError: event:irregular_local:174: no event target"
+    }
+   ]
+  }
+ },
+ "parts": {
+  "b0_p0": {
+   "evoked_avg": 0.3684210526315789,
+   "event": 0.21052631578947367,
+   "ongoing": 0.42105263157894735
+  },
+  "b0_p1": {
+   "evoked_avg": 0.3157894736842105,
+   "ongoing": 0.5263157894736842,
+   "event": 0.15789473684210525
+  },
+  "b0_p2": {
+   "evoked_avg": 0.2222222222222222,
+   "ongoing": 0.6666666666666666,
+   "event": 0.1111111111111111
+  },
+  "b0_p3": {
+   "ongoing": 0.47368421052631576,
+   "event": 0.3157894736842105,
+   "evoked_avg": 0.21052631578947367
+  },
+  "b0_p4": {
+   "ongoing": 0.3,
+   "event": 0.25,
+   "evoked_avg": 0.45
+  },
+  "b1_p0": {
+   "evoked_avg": 0.5263157894736842,
+   "ongoing": 0.3684210526315789,
+   "event": 0.10526315789473684
+  },
+  "b1_p1": {
+   "evoked_avg": 0.2631578947368421,
+   "ongoing": 0.5263157894736842,
+   "event": 0.21052631578947367
+  },
+  "b1_p2": {
+   "ongoing": 0.5,
+   "evoked_avg": 0.2,
+   "event": 0.3
+  },
+  "b1_p3": {
+   "event": 0.2777777777777778,
+   "ongoing": 0.3888888888888889,
+   "evoked_avg": 0.3333333333333333
+  },
+  "b1_p4": {
+   "ongoing": 0.55,
+   "evoked_avg": 0.25,
+   "event": 0.2
+  }
+ },
+ "store": {
+  "n_samples": 191,
+  "task_counts": {
+   "evoked_avg": 60,
+   "event": 41,
+   "ongoing": 90
+  },
+  "failures": 9
+ },
+ "epochs": {
+  "n": 20,
+  "size": 100,
+  "max_abs_deviation": 0.0,
+  "all_passed": true,
+  "read_back": {
+   "ids_equal": true,
+   "seconds": 0.7630147933959961,
+   "check": {
+    "n": 100,
+    "tolerance": 0.02,
+    "tasks": {
+     "evoked_avg": {
+      "target": 0.3,
+      "realized": 0.3,
+      "deviation": 0.0
+     },
+     "event": {
+      "target": 0.25,
+      "realized": 0.25,
+      "deviation": 0.0
+     },
+     "ongoing": {
+      "target": 0.45,
+      "realized": 0.45,
+      "deviation": 0.0
+     }
+    },
+    "max_abs_deviation": 0.0,
+    "passed": true
+   }
+  },
+  "refusal": "epoch of 764: tasks short of samples (wanted, available): {'event': (191, 41), 'evoked_avg': (229, 60), 'ongoing': (344, 90)}"
+ },
+ "passed": false
+}

@@ -1,0 +1,19 @@
+# Role assignment per task (T1.01; plan section 3.1 `roles`, docs/contracts.md §1).
+# Generators stay unchanged; this file says which of their outputs is target and which is interference.
+schema: esi-roles-v1
+
+compose:                      # G-Compose dense outputs
+  background:   {ongoing: target_source, event: simulated_brain_nuisance, evoked_avg: simulated_brain_nuisance}
+  local:        {ongoing: target_source, event: target_source,            evoked_avg: target_source}
+  # Vertex residual (composition.residual_db): unstructured brain activity. It is part of the simulated brain,
+  # so it follows the background's role in each task.
+  residual:     {ongoing: target_source, event: simulated_brain_nuisance, evoked_avg: simulated_brain_nuisance}
+
+g1:                           # G1 replay outputs
+  foreground:   {ongoing: target_source, event: target_source,            evoked_avg: target_source}
+  background:   {ongoing: target_source, event: simulated_brain_nuisance, evoked_avg: simulated_brain_nuisance}
+
+sensor:                       # sensor-domain additions
+  white_noise: instrument_noise          # iid white, average-referenced (configurable; no longer implicit)
+  donor:       measured_sensor_nuisance  # calibration-split recordings only
+  artifact:    artifact_residual         # T1.06

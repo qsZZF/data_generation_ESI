@@ -1,0 +1,3035 @@
+{
+ "fit_datasets": [
+  "gigadb",
+  "lemon"
+ ],
+ "fit_split": "calibration",
+ "n_per_family": 40,
+ "current": {
+  "temporal_alpha": [
+   0.5,
+   2.0
+  ],
+  "alpha_peak": {
+   "probability": 0.7,
+   "height_db": [
+    0.0,
+    10.0
+   ]
+  },
+  "beta": [
+   1.0,
+   4.0
+  ],
+  "ell0_mm": [
+   20.0,
+   80.0
+  ]
+ },
+ "results": [
+  {
+   "tag": "s1_0",
+   "background": {
+    "temporal_alpha": [
+     0.5,
+     2.0
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "score": 7.67755758948285,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.4032398949253602,
+      "cal_median": 1.1105432011434013,
+      "position": 0.7479832281902626,
+      "width_ratio": 1.423031459550481,
+      "score": 0.7479832281902626
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.84205852756892,
+      "cal_median": 5.612296095454788,
+      "position": 0.3036976990737383,
+      "width_ratio": 0.6915100451948021,
+      "score": 0.3621876538789362
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33560562704189084,
+      "cal_median": 0.3867169198524205,
+      "position": 0.6483773045657857,
+      "width_ratio": 3.572950239412967,
+      "score": 1.2213275439787525
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8395761211809504,
+      "cal_median": 0.58126283658713,
+      "position": 1.7476754504068528,
+      "width_ratio": 0.16800870311176572,
+      "score": 2.329666747295087
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3959113451155403,
+      "cal_median": 1.347651453469858,
+      "position": 0.12332762997364152,
+      "width_ratio": 1.3867234401267396,
+      "score": 0.12332762997364152
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.797700282774049,
+      "cal_median": 8.79644658661256,
+      "position": 0.13603106324944625,
+      "width_ratio": 0.7667745950375617,
+      "score": 0.13603106324944625
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33134095040557543,
+      "cal_median": 0.43514754524341037,
+      "position": 1.3168487129960063,
+      "width_ratio": 3.704885544050749,
+      "score": 2.021734257046755
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8375101908219662,
+      "cal_median": 0.8128031961187412,
+      "position": 0.16716061724837628,
+      "width_ratio": 0.18186115137840764,
+      "score": 0.7352994658699686
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s1_1",
+   "background": {
+    "temporal_alpha": [
+     0.5,
+     2.0
+    ],
+    "alpha_peak": {
+     "probability": 0.9,
+     "height_db": [
+      3.0,
+      12.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "score": 7.852121876670468,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.406656152299653,
+      "cal_median": 1.1105432011434013,
+      "position": 0.7567134368787691,
+      "width_ratio": 1.371330387162211,
+      "score": 0.7567134368787691
+     },
+     "alpha_peak_db": {
+      "sim_median": 9.127975183004917,
+      "cal_median": 5.612296095454788,
+      "position": 0.4788418865584254,
+      "width_ratio": 0.7343517615339881,
+      "score": 0.49449012502443734
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33655709984264415,
+      "cal_median": 0.3867169198524205,
+      "position": 0.6363073032804143,
+      "width_ratio": 3.651758359915473,
+      "score": 1.2880656631958873
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8405414633283332,
+      "cal_median": 0.58126283658713,
+      "position": 1.7542066854336418,
+      "width_ratio": 0.16226940738662282,
+      "score": 2.341937278047019
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3970941083397115,
+      "cal_median": 1.347651453469858,
+      "position": 0.1263501685721108,
+      "width_ratio": 1.3462539005787888,
+      "score": 0.1263501685721108
+     },
+     "alpha_peak_db": {
+      "sim_median": 9.03635991897945,
+      "cal_median": 8.79644658661256,
+      "position": 0.03267663225801797,
+      "width_ratio": 0.7832219845609433,
+      "score": 0.03267663225801797
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3338375135500724,
+      "cal_median": 0.43514754524341037,
+      "position": 1.285178317017023,
+      "width_ratio": 3.786191153265264,
+      "score": 2.071369470282287
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8383602060052141,
+      "cal_median": 0.8128031961187412,
+      "position": 0.1729115822851585,
+      "width_ratio": 0.18239247987321933,
+      "score": 0.7405191024119392
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s1_2",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "score": 7.44604487916182,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.177514502933092,
+      "cal_median": 1.1105432011434013,
+      "position": 0.17114443576897279,
+      "width_ratio": 1.5508770035950887,
+      "score": 0.17114443576897279
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.631313418578006,
+      "cal_median": 5.612296095454788,
+      "position": 0.2749938318949819,
+      "width_ratio": 0.7308076970472076,
+      "score": 0.2941861348477743
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33908975588324625,
+      "cal_median": 0.3867169198524205,
+      "position": 0.6041790473373452,
+      "width_ratio": 3.615057565225142,
+      "score": 1.2192366125624872
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8409646262295669,
+      "cal_median": 0.58126283658713,
+      "position": 1.7570696872926903,
+      "width_ratio": 0.15416667507992912,
+      "score": 2.352903012212761
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1764493012208783,
+      "cal_median": 1.347651453469858,
+      "position": 0.4375052442775689,
+      "width_ratio": 1.5309000652623108,
+      "score": 0.4375052442775689
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.686326459081086,
+      "cal_median": 8.79644658661256,
+      "position": 0.15120038061951566,
+      "width_ratio": 0.7077618275520118,
+      "score": 0.19343855306750388
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3366226904499889,
+      "cal_median": 0.43514754524341037,
+      "position": 1.2498466830119699,
+      "width_ratio": 3.7616304016370417,
+      "score": 2.0114770846490115
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.839353902408184,
+      "cal_median": 0.8128031961187412,
+      "position": 0.17963465427643763,
+      "width_ratio": 0.16348085250069627,
+      "score": 0.7661538017757413
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s1_3",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.9,
+     "height_db": [
+      3.0,
+      12.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "score": 7.498720461760346,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2006576646678377,
+      "cal_median": 1.1105432011434013,
+      "position": 0.2302865347151942,
+      "width_ratio": 1.5022982837490801,
+      "score": 0.2302865347151942
+     },
+     "alpha_peak_db": {
+      "sim_median": 8.966594565020483,
+      "cal_median": 5.612296095454788,
+      "position": 0.45686155284614677,
+      "width_ratio": 0.7119083228473012,
+      "score": 0.49495322999884556
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3446520950882558,
+      "cal_median": 0.3867169198524205,
+      "position": 0.5336174492538452,
+      "width_ratio": 3.6625201600967157,
+      "score": 1.196137609350561
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8420935703647227,
+      "cal_median": 0.58126283658713,
+      "position": 1.7647078076200862,
+      "width_ratio": 0.1543680232262497,
+      "score": 2.3603397843938367
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1981766860669434,
+      "cal_median": 1.347651453469858,
+      "position": 0.38198114782365244,
+      "width_ratio": 1.408514459068437,
+      "score": 0.38198114782365244
+     },
+     "alpha_peak_db": {
+      "sim_median": 8.938857855543779,
+      "cal_median": 8.79644658661256,
+      "position": 0.01939667386698908,
+      "width_ratio": 0.7200565947156726,
+      "score": 0.049340079151316454
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33913820077649565,
+      "cal_median": 0.43514754524341037,
+      "position": 1.217935930702221,
+      "width_ratio": 3.792690427494229,
+      "score": 2.0106263581964496
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8398144180268263,
+      "cal_median": 0.8128031961187412,
+      "position": 0.18275037417638668,
+      "width_ratio": 0.1576946560458977,
+      "score": 0.7750557181304889
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s1_4",
+   "background": {
+    "temporal_alpha": [
+     0.1,
+     1.3
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "score": 7.7542492280091695,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.0568786092225764,
+      "cal_median": 1.1105432011434013,
+      "position": 0.13713928294097422,
+      "width_ratio": 1.53369014035939,
+      "score": 0.13713928294097422
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.386655487351283,
+      "cal_median": 5.612296095454788,
+      "position": 0.24167097664208054,
+      "width_ratio": 0.7275595520594589,
+      "score": 0.26411142458262166
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3465179804156704,
+      "cal_median": 0.3867169198524205,
+      "position": 0.5099475784152682,
+      "width_ratio": 3.6175022684842086,
+      "score": 1.1274498468994767
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8420245395813593,
+      "cal_median": 0.58126283658713,
+      "position": 1.7642407646431977,
+      "width_ratio": 0.14467382407722348,
+      "score": 2.3695669405659743
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.0295792822561687,
+      "cal_median": 1.347651453469858,
+      "position": 0.8128299857023041,
+      "width_ratio": 1.4609501305935424,
+      "score": 0.8128299857023041
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.49939283073184,
+      "cal_median": 8.79644658661256,
+      "position": 0.17666108082305443,
+      "width_ratio": 0.7074743804315596,
+      "score": 0.2191867003914948
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3389449641878035,
+      "cal_median": 0.43514754524341037,
+      "position": 1.2203872523501424,
+      "width_ratio": 3.819196202080978,
+      "score": 2.0395834544311207
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8406755436195967,
+      "cal_median": 0.8128031961187412,
+      "position": 0.18857650913715088,
+      "width_ratio": 0.1541949166419476,
+      "score": 0.7843815924952032
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s1_5",
+   "background": {
+    "temporal_alpha": [
+     0.1,
+     1.3
+    ],
+    "alpha_peak": {
+     "probability": 0.9,
+     "height_db": [
+      3.0,
+      12.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "score": 7.612460294822402,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.0618018271922867,
+      "cal_median": 1.1105432011434013,
+      "position": 0.12455805278600894,
+      "width_ratio": 1.5077003025750744,
+      "score": 0.12455805278600894
+     },
+     "alpha_peak_db": {
+      "sim_median": 8.855708334296159,
+      "cal_median": 5.612296095454788,
+      "position": 0.4417586465253118,
+      "width_ratio": 0.7273043068866883,
+      "score": 0.4644543396386235
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.34732177822917343,
+      "cal_median": 0.3867169198524205,
+      "position": 0.49975092262597054,
+      "width_ratio": 3.5720322621188467,
+      "score": 1.0717831847448172
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8424030695317598,
+      "cal_median": 0.58126283658713,
+      "position": 1.766801792437796,
+      "width_ratio": 0.15162564126120293,
+      "score": 2.365176151176593
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.043663663319887,
+      "cal_median": 1.347651453469858,
+      "position": 0.7768375025656491,
+      "width_ratio": 1.5003601519037322,
+      "score": 0.7768375025656491
+     },
+     "alpha_peak_db": {
+      "sim_median": 8.810890426905104,
+      "cal_median": 8.79644658661256,
+      "position": 0.0019672773204250293,
+      "width_ratio": 0.7054854858776444,
+      "score": 0.04648179144278066
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.34347966117022904,
+      "cal_median": 0.43514754524341037,
+      "position": 1.1628619102034075,
+      "width_ratio": 3.811975493682649,
+      "score": 1.9748374038860563
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8403233301372744,
+      "cal_median": 0.8128031961187412,
+      "position": 0.1861935312065931,
+      "width_ratio": 0.14786166262471936,
+      "score": 0.7883318685818738
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s1_6",
+   "background": {
+    "temporal_alpha": [
+     0.0,
+     1.0
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "score": 8.646511022178725,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 0.8564164300520002,
+      "cal_median": 1.1105432011434013,
+      "position": 0.6494182088442517,
+      "width_ratio": 1.4900909370537216,
+      "score": 0.6494182088442517
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.214721477862147,
+      "cal_median": 5.612296095454788,
+      "position": 0.2182532518108012,
+      "width_ratio": 0.7492514149948004,
+      "score": 0.2190018368160008
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3504194422992496,
+      "cal_median": 0.3867169198524205,
+      "position": 0.46045520205690493,
+      "width_ratio": 3.641263235032023,
+      "score": 1.1017184370889281
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8424030695317598,
+      "cal_median": 0.58126283658713,
+      "position": 1.766801792437796,
+      "width_ratio": 0.13802590252561828,
+      "score": 2.378775889912178
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 0.82674999685028,
+      "cal_median": 1.347651453469858,
+      "position": 1.3311580259309979,
+      "width_ratio": 1.5121960600206947,
+      "score": 1.3311580259309979
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.2545841751667774,
+      "cal_median": 8.79644658661256,
+      "position": 0.2100044650049973,
+      "width_ratio": 0.718632752260186,
+      "score": 0.24137171274481134
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.34709558761018106,
+      "cal_median": 0.43514754524341037,
+      "position": 1.1169917216457579,
+      "width_ratio": 3.818152551479628,
+      "score": 1.935144273125386
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8409141410175516,
+      "cal_median": 0.8128031961187412,
+      "position": 0.19019079241178896,
+      "width_ratio": 0.15026815469561855,
+      "score": 0.7899226377161703
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s1_7",
+   "background": {
+    "temporal_alpha": [
+     0.0,
+     1.0
+    ],
+    "alpha_peak": {
+     "probability": 0.9,
+     "height_db": [
+      3.0,
+      12.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "score": 8.666444984774202,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 0.8581051790369417,
+      "cal_median": 1.1105432011434013,
+      "position": 0.6451026291189114,
+      "width_ratio": 1.6191039099246496,
+      "score": 0.6451026291189114
+     },
+     "alpha_peak_db": {
+      "sim_median": 8.663412800223528,
+      "cal_median": 5.612296095454788,
+      "position": 0.41556764500922544,
+      "width_ratio": 0.7208436564763651,
+      "score": 0.4447239885328604
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.34771211906729804,
+      "cal_median": 0.3867169198524205,
+      "position": 0.4947992157414785,
+      "width_ratio": 3.6337822807594575,
+      "score": 1.128581496500936
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8429663278667843,
+      "cal_median": 0.58126283658713,
+      "position": 1.7706126408264384,
+      "width_ratio": 0.15156281764143228,
+      "score": 2.369049823185006
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 0.8503251336300677,
+      "cal_median": 1.347651453469858,
+      "position": 1.2709120194396886,
+      "width_ratio": 1.5906116758346234,
+      "score": 1.2709120194396886
+     },
+     "alpha_peak_db": {
+      "sim_median": 8.610830583021457,
+      "cal_median": 8.79644658661256,
+      "position": 0.02528123731479013,
+      "width_ratio": 0.7076172419370601,
+      "score": 0.06766399537773002
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3436085517944744,
+      "cal_median": 0.43514754524341037,
+      "position": 1.161226855581686,
+      "width_ratio": 3.787058661335684,
+      "score": 1.94828551691737
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.840197542957874,
+      "cal_median": 0.8128031961187412,
+      "position": 0.1853424903251308,
+      "width_ratio": 0.14321697462343053,
+      "score": 0.7921255157017003
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s2_1",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     0.5,
+     2.5
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "score": 7.715975854705237,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1822269099209946,
+      "cal_median": 1.1105432011434013,
+      "position": 0.1831869407450743,
+      "width_ratio": 1.5208325821805562,
+      "score": 0.1831869407450743
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.412582322777676,
+      "cal_median": 5.612296095454788,
+      "position": 0.24520225878669602,
+      "width_ratio": 0.68410885396077,
+      "score": 0.31109340482592596
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3390897558832463,
+      "cal_median": 0.3867169198524205,
+      "position": 0.6041790473373445,
+      "width_ratio": 3.7139059701340384,
+      "score": 1.318085017471383
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8401804473777535,
+      "cal_median": 0.58126283658713,
+      "position": 1.751764152464323,
+      "width_ratio": 0.16086454765693065,
+      "score": 2.3408996048073925
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1832909143516186,
+      "cal_median": 1.347651453469858,
+      "position": 0.4200215760835846,
+      "width_ratio": 1.5644519282630742,
+      "score": 0.4200215760835846
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.325690101428719,
+      "cal_median": 8.79644658661256,
+      "position": 0.20031970851020628,
+      "width_ratio": 0.7407609686905464,
+      "score": 0.20955873981965986
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3360454323873971,
+      "cal_median": 0.43514754524341037,
+      "position": 1.2571695466313582,
+      "width_ratio": 3.9089841652382735,
+      "score": 2.1661537118696317
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8389021412179237,
+      "cal_median": 0.8128031961187412,
+      "position": 0.17657816439088686,
+      "width_ratio": 0.15960130530830305,
+      "score": 0.7669768590825838
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s2_2",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     0.5,
+     2.5
+    ],
+    "ell0_mm": [
+     10.0,
+     40.0
+    ]
+   },
+   "score": 8.080743574937506,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2026534309835184,
+      "cal_median": 1.1105432011434013,
+      "position": 0.2353866939012363,
+      "width_ratio": 1.5640415544341109,
+      "score": 0.2353866939012363
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.441926198108851,
+      "cal_median": 5.612296095454788,
+      "position": 0.24919894798175743,
+      "width_ratio": 0.6866773506829368,
+      "score": 0.3125215972988207
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3452417264857689,
+      "cal_median": 0.3867169198524205,
+      "position": 0.5261376224839743,
+      "width_ratio": 3.9549166349882015,
+      "score": 1.481054257472176
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8390120083678375,
+      "cal_median": 0.58126283658713,
+      "position": 1.7438588208584054,
+      "width_ratio": 0.1732764630049456,
+      "score": 2.3205823578534597
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2076707873690933,
+      "cal_median": 1.347651453469858,
+      "position": 0.35771907486003507,
+      "width_ratio": 1.6162805528415545,
+      "score": 0.35771907486003507
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.277617594100311,
+      "cal_median": 8.79644658661256,
+      "position": 0.20686727144968062,
+      "width_ratio": 0.647174199638779,
+      "score": 0.30969307181090167
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3360454323873973,
+      "cal_median": 0.43514754524341037,
+      "position": 1.2571695466313555,
+      "width_ratio": 4.075913837503086,
+      "score": 2.333083384134442
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8368143509928546,
+      "cal_median": 0.8128031961187412,
+      "position": 0.16245275954502253,
+      "width_ratio": 0.1817496219385878,
+      "score": 0.7307031376064348
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s2_3",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     0.25,
+     1.5
+    ],
+    "ell0_mm": [
+     10.0,
+     40.0
+    ]
+   },
+   "score": 7.91338070342901,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1961790044702034,
+      "cal_median": 1.1105432011434013,
+      "position": 0.21884136712785793,
+      "width_ratio": 1.5942396980149982,
+      "score": 0.21884136712785793
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.451104794740613,
+      "cal_median": 5.612296095454788,
+      "position": 0.2504490895383847,
+      "width_ratio": 0.6767861305094761,
+      "score": 0.32366295902890857
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3498573945964287,
+      "cal_median": 0.3867169198524205,
+      "position": 0.46758511316956897,
+      "width_ratio": 3.976779422226885,
+      "score": 1.444364535396454
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8383094498688541,
+      "cal_median": 0.58126283658713,
+      "position": 1.739105506513467,
+      "width_ratio": 0.17442225342426515,
+      "score": 2.3146832530892016
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2040415056331728,
+      "cal_median": 1.347651453469858,
+      "position": 0.36699366499554237,
+      "width_ratio": 1.614882565772351,
+      "score": 0.36699366499554237
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.366672395263085,
+      "cal_median": 8.79644658661256,
+      "position": 0.1947378455453432,
+      "width_ratio": 0.6533515540765298,
+      "score": 0.29138629146881345
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.34110412607524815,
+      "cal_median": 0.43514754524341037,
+      "position": 1.1929969930215012,
+      "width_ratio": 4.035764563553523,
+      "score": 2.2287615565750247
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8368543838158873,
+      "cal_median": 0.8128031961187412,
+      "position": 0.16272361043112654,
+      "width_ratio": 0.18803653468391965,
+      "score": 0.7246870757472068
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_0",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": -20.0,
+    "instrument_noise_exponent": 0.0
+   },
+   "score": 7.44604487916182,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.177514502933092,
+      "cal_median": 1.1105432011434013,
+      "position": 0.17114443576897279,
+      "width_ratio": 1.5508770035950887,
+      "score": 0.17114443576897279
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.631313418578006,
+      "cal_median": 5.612296095454788,
+      "position": 0.2749938318949819,
+      "width_ratio": 0.7308076970472076,
+      "score": 0.2941861348477743
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33908975588324625,
+      "cal_median": 0.3867169198524205,
+      "position": 0.6041790473373452,
+      "width_ratio": 3.615057565225142,
+      "score": 1.2192366125624872
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8409646262295669,
+      "cal_median": 0.58126283658713,
+      "position": 1.7570696872926903,
+      "width_ratio": 0.15416667507992912,
+      "score": 2.352903012212761
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1764493012208783,
+      "cal_median": 1.347651453469858,
+      "position": 0.4375052442775689,
+      "width_ratio": 1.5309000652623108,
+      "score": 0.4375052442775689
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.686326459081086,
+      "cal_median": 8.79644658661256,
+      "position": 0.15120038061951566,
+      "width_ratio": 0.7077618275520118,
+      "score": 0.19343855306750388
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3366226904499889,
+      "cal_median": 0.43514754524341037,
+      "position": 1.2498466830119699,
+      "width_ratio": 3.7616304016370417,
+      "score": 2.0114770846490115
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.839353902408184,
+      "cal_median": 0.8128031961187412,
+      "position": 0.17963465427643763,
+      "width_ratio": 0.16348085250069627,
+      "score": 0.7661538017757413
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_1",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -15.0,
+     -5.0
+    ],
+    "instrument_noise_exponent": 1.0
+   },
+   "score": 5.548425348104844,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1872725811103773,
+      "cal_median": 1.1105432011434013,
+      "position": 0.19608109877554572,
+      "width_ratio": 1.3210724622921084,
+      "score": 0.19608109877554572
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.85487655448196,
+      "cal_median": 5.612296095454788,
+      "position": 0.1692417187075586,
+      "width_ratio": 0.6635356892726071,
+      "score": 0.2557060294349515
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3227593032607074,
+      "cal_median": 0.3867169198524205,
+      "position": 0.8113406014970487,
+      "width_ratio": 3.19718110037494,
+      "score": 1.0085217018719885
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7449580357703978,
+      "cal_median": 0.58126283658713,
+      "position": 1.1075159429446588,
+      "width_ratio": 0.7316291968820469,
+      "score": 1.125886746062612
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.184139321197351,
+      "cal_median": 1.347651453469858,
+      "position": 0.41785348158586416,
+      "width_ratio": 1.1272561291878516,
+      "score": 0.41785348158586416
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.514313323021052,
+      "cal_median": 8.79644658661256,
+      "position": 0.3108307015807263,
+      "width_ratio": 0.6471645906522568,
+      "score": 0.41366611092846944
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.32070987952599805,
+      "cal_median": 0.43514754524341037,
+      "position": 1.4517102025517574,
+      "width_ratio": 3.139105738195746,
+      "score": 1.5908159407475035
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7330047105939427,
+      "cal_median": 0.8128031961187412,
+      "position": 0.539894238697909,
+      "width_ratio": 0.8003882951144263,
+      "score": 0.539894238697909
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_2",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 1.0
+   },
+   "score": 5.618545355240348,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1590723986241327,
+      "cal_median": 1.1105432011434013,
+      "position": 0.12401583811589197,
+      "width_ratio": 1.1505411037200284,
+      "score": 0.12401583811589197
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.143433116143209,
+      "cal_median": 5.612296095454788,
+      "position": 0.07234182832787876,
+      "width_ratio": 0.6150945253285203,
+      "score": 0.2072473029993585
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.30986497156094983,
+      "cal_median": 0.3867169198524205,
+      "position": 0.9749129075754348,
+      "width_ratio": 2.976753567347492,
+      "score": 0.9749129075754348
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.6690527782623236,
+      "cal_median": 0.58126283658713,
+      "position": 0.5939621963293163,
+      "width_ratio": 1.0319611854445097,
+      "score": 0.5939621963293163
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1487442032205823,
+      "cal_median": 1.347651453469858,
+      "position": 0.5083053218999909,
+      "width_ratio": 0.9577792481402431,
+      "score": 0.5083053218999909
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.747760332119435,
+      "cal_median": 8.79644658661256,
+      "position": 0.4152366132608265,
+      "width_ratio": 0.642645578077993,
+      "score": 0.5225910351828335
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3088885371150897,
+      "cal_median": 0.43514754524341037,
+      "position": 1.6016709980485002,
+      "width_ratio": 2.743663241367029,
+      "score": 1.6016709980485002
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.6523118224976844,
+      "cal_median": 0.8128031961187412,
+      "position": 1.0858397550890226,
+      "width_ratio": 1.1464792363459224,
+      "score": 1.0858397550890226
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_3",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 1.5
+   },
+   "score": 5.2194880836372315,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3329434326004033,
+      "cal_median": 1.1105432011434013,
+      "position": 0.5683413807174458,
+      "width_ratio": 1.4659870981058247,
+      "score": 0.5683413807174458
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.83178479168488,
+      "cal_median": 5.612296095454788,
+      "position": 0.16609657861190258,
+      "width_ratio": 0.6530306139990673,
+      "score": 0.2630659646128353
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.320973396950418,
+      "cal_median": 0.3867169198524205,
+      "position": 0.8339958906904756,
+      "width_ratio": 2.9491059178021097,
+      "score": 0.8339958906904756
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.704100393380283,
+      "cal_median": 0.58126283658713,
+      "position": 0.8310845597156206,
+      "width_ratio": 0.8859723755683973,
+      "score": 0.8310845597156206
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.349090392788248,
+      "cal_median": 1.347651453469858,
+      "position": 0.0036771938303513424,
+      "width_ratio": 1.444380887085643,
+      "score": 0.0036771938303513424
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.447498341321476,
+      "cal_median": 8.79644658661256,
+      "position": 0.31993102362112225,
+      "width_ratio": 0.6485719752059071,
+      "score": 0.4213590484152151
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.32034930293274017,
+      "cal_median": 0.43514754524341037,
+      "position": 1.456284332196506,
+      "width_ratio": 2.8258260268260957,
+      "score": 1.456284332196506
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.6883996340563974,
+      "cal_median": 0.8128031961187412,
+      "position": 0.8416797134587821,
+      "width_ratio": 1.0023547214279118,
+      "score": 0.8416797134587821
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_4",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 2.0
+   },
+   "score": 5.120311333815475,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3494724981780097,
+      "cal_median": 1.1105432011434013,
+      "position": 0.6105812286294849,
+      "width_ratio": 1.6987353480795302,
+      "score": 0.6105812286294849
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.369034362066437,
+      "cal_median": 5.612296095454788,
+      "position": 0.23927094732639073,
+      "width_ratio": 0.6288590832226942,
+      "score": 0.3604118641036965
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33024514234854657,
+      "cal_median": 0.3867169198524205,
+      "position": 0.7163782574964985,
+      "width_ratio": 3.0967745246985348,
+      "score": 0.8131527821950333
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.734669631537841,
+      "cal_median": 0.58126283658713,
+      "position": 1.0379074768939294,
+      "width_ratio": 0.8078559693497989,
+      "score": 1.0379074768939294
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3709238439515614,
+      "cal_median": 1.347651453469858,
+      "position": 0.05947234160825968,
+      "width_ratio": 1.6715689014147719,
+      "score": 0.05947234160825968
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.189725336363167,
+      "cal_median": 8.79644658661256,
+      "position": 0.21883835682484246,
+      "width_ratio": 0.6722001845162001,
+      "score": 0.2966381723086423
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33206046258376,
+      "cal_median": 0.43514754524341037,
+      "position": 1.3077212708782155,
+      "width_ratio": 3.032462950832398,
+      "score": 1.3401842217106135
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7238306678742584,
+      "cal_median": 0.8128031961187412,
+      "position": 0.6019632463658151,
+      "width_ratio": 0.8386569433162196,
+      "score": 0.6019632463658151
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_5",
+   "background": {
+    "temporal_alpha": [
+     0.5,
+     2.0
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": -20.0,
+    "instrument_noise_exponent": 0.0
+   },
+   "score": 7.67755758948285,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.4032398949253602,
+      "cal_median": 1.1105432011434013,
+      "position": 0.7479832281902626,
+      "width_ratio": 1.423031459550481,
+      "score": 0.7479832281902626
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.84205852756892,
+      "cal_median": 5.612296095454788,
+      "position": 0.3036976990737383,
+      "width_ratio": 0.6915100451948021,
+      "score": 0.3621876538789362
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33560562704189084,
+      "cal_median": 0.3867169198524205,
+      "position": 0.6483773045657857,
+      "width_ratio": 3.572950239412967,
+      "score": 1.2213275439787525
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8395761211809504,
+      "cal_median": 0.58126283658713,
+      "position": 1.7476754504068528,
+      "width_ratio": 0.16800870311176572,
+      "score": 2.329666747295087
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3959113451155403,
+      "cal_median": 1.347651453469858,
+      "position": 0.12332762997364152,
+      "width_ratio": 1.3867234401267396,
+      "score": 0.12332762997364152
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.797700282774049,
+      "cal_median": 8.79644658661256,
+      "position": 0.13603106324944625,
+      "width_ratio": 0.7667745950375617,
+      "score": 0.13603106324944625
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33134095040557543,
+      "cal_median": 0.43514754524341037,
+      "position": 1.3168487129960063,
+      "width_ratio": 3.704885544050749,
+      "score": 2.021734257046755
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.8375101908219662,
+      "cal_median": 0.8128031961187412,
+      "position": 0.16716061724837628,
+      "width_ratio": 0.18186115137840764,
+      "score": 0.7352994658699686
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_6",
+   "background": {
+    "temporal_alpha": [
+     0.5,
+     2.0
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -15.0,
+     -5.0
+    ],
+    "instrument_noise_exponent": 1.0
+   },
+   "score": 5.409836665666716,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3279962377778942,
+      "cal_median": 1.1105432011434013,
+      "position": 0.5556988779750572,
+      "width_ratio": 1.1790287481163386,
+      "score": 0.5556988779750572
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.824130640811699,
+      "cal_median": 5.612296095454788,
+      "position": 0.1650540693404802,
+      "width_ratio": 0.7419925253204154,
+      "score": 0.17306154402006482
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.318702425690147,
+      "cal_median": 0.3867169198524205,
+      "position": 0.8628045187551041,
+      "width_ratio": 3.153105544560523,
+      "score": 1.015910063315627
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7389755036777584,
+      "cal_median": 0.58126283658713,
+      "position": 1.0670398037247288,
+      "width_ratio": 0.7524788758058908,
+      "score": 1.0670398037247288
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3147084432997072,
+      "cal_median": 1.347651453469858,
+      "position": 0.08418550539463907,
+      "width_ratio": 1.000549411730598,
+      "score": 0.08418550539463907
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.559379914689938,
+      "cal_median": 8.79644658661256,
+      "position": 0.3046925498216802,
+      "width_ratio": 0.7248222880210193,
+      "score": 0.32987026180066087
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3205149568294156,
+      "cal_median": 0.43514754524341037,
+      "position": 1.4541829134862534,
+      "width_ratio": 3.1529784511275665,
+      "score": 1.6071613646138199
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7275337475447227,
+      "cal_median": 0.8128031961187412,
+      "position": 0.576909244822118,
+      "width_ratio": 0.8185266896848822,
+      "score": 0.576909244822118
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_7",
+   "background": {
+    "temporal_alpha": [
+     0.5,
+     2.0
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 1.0
+   },
+   "score": 5.518462019860409,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2502000587862454,
+      "cal_median": 1.1105432011434013,
+      "position": 0.3568915858558332,
+      "width_ratio": 0.9193573121118471,
+      "score": 0.3568915858558332
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.116408777049518,
+      "cal_median": 5.612296095454788,
+      "position": 0.06866106418747626,
+      "width_ratio": 0.6791202949713374,
+      "score": 0.13954076921613884
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.30481200409167447,
+      "cal_median": 0.3867169198524205,
+      "position": 1.0390128206794214,
+      "width_ratio": 2.8640350971699493,
+      "score": 1.0390128206794214
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.6622081174387872,
+      "cal_median": 0.58126283658713,
+      "position": 0.5476531351965684,
+      "width_ratio": 1.0677944094678016,
+      "score": 0.5476531351965684
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.24957226440405,
+      "cal_median": 1.347651453469858,
+      "position": 0.250640304500249,
+      "width_ratio": 0.8148135838036661,
+      "score": 0.250640304500249
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.877416323098232,
+      "cal_median": 8.79644658661256,
+      "position": 0.39757723145213225,
+      "width_ratio": 0.6923640548430372,
+      "score": 0.45521317660909505
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.31005349989608993,
+      "cal_median": 0.43514754524341037,
+      "position": 1.5868927487354874,
+      "width_ratio": 2.69676891144715,
+      "score": 1.5868927487354874
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.6439198522555795,
+      "cal_median": 0.8128031961187412,
+      "position": 1.1426174790676153,
+      "width_ratio": 1.1392832695462485,
+      "score": 1.1426174790676153
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_8",
+   "background": {
+    "temporal_alpha": [
+     0.5,
+     2.0
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 1.5
+   },
+   "score": 5.884532647098824,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.4880490368324821,
+      "cal_median": 1.1105432011434013,
+      "position": 0.9647120710209609,
+      "width_ratio": 1.3676032797715438,
+      "score": 0.9647120710209609
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.797251637546074,
+      "cal_median": 5.612296095454788,
+      "position": 0.1613931002042184,
+      "width_ratio": 0.7156796786309346,
+      "score": 0.19571342157328378
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3192923607871942,
+      "cal_median": 0.3867169198524205,
+      "position": 0.8553208393750863,
+      "width_ratio": 3.0662705828373675,
+      "score": 0.9215914222124538
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.697156342135358,
+      "cal_median": 0.58126283658713,
+      "position": 0.7841030507846906,
+      "width_ratio": 0.9714306423426721,
+      "score": 0.7841030507846906
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.5047686493975863,
+      "cal_median": 1.347651453469858,
+      "position": 0.4015112910765235,
+      "width_ratio": 1.2482173868131103,
+      "score": 0.4015112910765235
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.535107263216264,
+      "cal_median": 8.79644658661256,
+      "position": 0.3079985291030623,
+      "width_ratio": 0.726565580897858,
+      "score": 0.33143294820520425
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3249618142428717,
+      "cal_median": 0.43514754524341037,
+      "position": 1.3977718687839946,
+      "width_ratio": 2.874860339808848,
+      "score": 1.3977718687839946
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.6815981617085896,
+      "cal_median": 0.8128031961187412,
+      "position": 0.8876965734417128,
+      "width_ratio": 1.038719404832058,
+      "score": 0.8876965734417128
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s3_9",
+   "background": {
+    "temporal_alpha": [
+     0.5,
+     2.0
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 2.0
+   },
+   "score": 6.226899413318982,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.5721710799362516,
+      "cal_median": 1.1105432011434013,
+      "position": 1.179685040307696,
+      "width_ratio": 1.7333883009341289,
+      "score": 1.179685040307696
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.466039276771234,
+      "cal_median": 5.612296095454788,
+      "position": 0.2524831931559872,
+      "width_ratio": 0.7060626563414031,
+      "score": 0.29642053681458413
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3280772362831437,
+      "cal_median": 0.3867169198524205,
+      "position": 0.743879441949969,
+      "width_ratio": 3.208265391942392,
+      "score": 0.9521448338923608
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.730025964139349,
+      "cal_median": 0.58126283658713,
+      "position": 1.0064897218026243,
+      "width_ratio": 0.8369060288869212,
+      "score": 1.0064897218026243
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.5778732258231107,
+      "cal_median": 1.347651453469858,
+      "position": 0.5883292436939849,
+      "width_ratio": 1.768664794953109,
+      "score": 0.5883292436939849
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.299758655653241,
+      "cal_median": 8.79644658661256,
+      "position": 0.20385161859275308,
+      "width_ratio": 0.7243000507204839,
+      "score": 0.2295515678722692
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3310474387033717,
+      "cal_median": 0.43514754524341037,
+      "position": 1.3205720844051159,
+      "width_ratio": 3.0103330476021792,
+      "score": 1.330905132007295
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7177100941109784,
+      "cal_median": 0.8128031961187412,
+      "position": 0.6433733369281673,
+      "width_ratio": 0.8725201238757049,
+      "score": 0.6433733369281673
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s4_0",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     -10.0,
+     10.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 2.0
+   },
+   "score": 5.120311333815475,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3494724981780097,
+      "cal_median": 1.1105432011434013,
+      "position": 0.6105812286294849,
+      "width_ratio": 1.6987353480795302,
+      "score": 0.6105812286294849
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.369034362066437,
+      "cal_median": 5.612296095454788,
+      "position": 0.23927094732639073,
+      "width_ratio": 0.6288590832226942,
+      "score": 0.3604118641036965
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33024514234854657,
+      "cal_median": 0.3867169198524205,
+      "position": 0.7163782574964985,
+      "width_ratio": 3.0967745246985348,
+      "score": 0.8131527821950333
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.734669631537841,
+      "cal_median": 0.58126283658713,
+      "position": 1.0379074768939294,
+      "width_ratio": 0.8078559693497989,
+      "score": 1.0379074768939294
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3709238439515614,
+      "cal_median": 1.347651453469858,
+      "position": 0.05947234160825968,
+      "width_ratio": 1.6715689014147719,
+      "score": 0.05947234160825968
+     },
+     "alpha_peak_db": {
+      "sim_median": 7.189725336363167,
+      "cal_median": 8.79644658661256,
+      "position": 0.21883835682484246,
+      "width_ratio": 0.6722001845162001,
+      "score": 0.2966381723086423
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.33206046258376,
+      "cal_median": 0.43514754524341037,
+      "position": 1.3077212708782155,
+      "width_ratio": 3.032462950832398,
+      "score": 1.3401842217106135
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7238306678742584,
+      "cal_median": 0.8128031961187412,
+      "position": 0.6019632463658151,
+      "width_ratio": 0.8386569433162196,
+      "score": 0.6019632463658151
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s4_1",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     -10.0,
+     10.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 1.5
+   },
+   "score": 5.220791177444366,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.3329434326004033,
+      "cal_median": 1.1105432011434013,
+      "position": 0.5683413807174458,
+      "width_ratio": 1.4659870981058247,
+      "score": 0.5683413807174458
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.83178479168488,
+      "cal_median": 5.612296095454788,
+      "position": 0.16609657861190258,
+      "width_ratio": 0.6530306139990673,
+      "score": 0.2630659646128353
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3209733969504178,
+      "cal_median": 0.3867169198524205,
+      "position": 0.8339958906904777,
+      "width_ratio": 2.9491059178021097,
+      "score": 0.8339958906904777
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.704100393380283,
+      "cal_median": 0.58126283658713,
+      "position": 0.8310845597156206,
+      "width_ratio": 0.8859723755683973,
+      "score": 0.8310845597156206
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.349090392788248,
+      "cal_median": 1.347651453469858,
+      "position": 0.0036771938303513424,
+      "width_ratio": 1.4402366494513545,
+      "score": 0.0036771938303513424
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.437930966838478,
+      "cal_median": 8.79644658661256,
+      "position": 0.32123411742825414,
+      "width_ratio": 0.6485719752059067,
+      "score": 0.42266214222234744
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.32034930293274017,
+      "cal_median": 0.43514754524341037,
+      "position": 1.456284332196506,
+      "width_ratio": 2.8258260268260957,
+      "score": 1.456284332196506
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.6883996340563974,
+      "cal_median": 0.8128031961187412,
+      "position": 0.8416797134587821,
+      "width_ratio": 1.001931731726403,
+      "score": 0.8416797134587821
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s4_2",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     -3.0,
+     10.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 2.0
+   },
+   "score": 4.07195109565285,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2858022558738027,
+      "cal_median": 1.1105432011434013,
+      "position": 0.44787261459288713,
+      "width_ratio": 1.603731994821067,
+      "score": 0.44787261459288713
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.420336903116066,
+      "cal_median": 5.612296095454788,
+      "position": 0.11005662778690783,
+      "width_ratio": 0.6761554269345292,
+      "score": 0.1839012008523786
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3623086898615698,
+      "cal_median": 0.3867169198524205,
+      "position": 0.30963298911956383,
+      "width_ratio": 2.0672646097381127,
+      "score": 0.30963298911956383
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.743623692122472,
+      "cal_median": 0.58126283658713,
+      "position": 1.098488146950531,
+      "width_ratio": 0.684884533548598,
+      "score": 1.163603613401933
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2982109989059765,
+      "cal_median": 1.347651453469858,
+      "position": 0.12634454571405052,
+      "width_ratio": 1.671673548882695,
+      "score": 0.12634454571405052
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.429281112738259,
+      "cal_median": 8.79644658661256,
+      "position": 0.3224122432903306,
+      "width_ratio": 0.6315336048218239,
+      "score": 0.4408786384685067
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.36814512207579025,
+      "cal_median": 0.43514754524341037,
+      "position": 0.8499657931534031,
+      "width_ratio": 2.013873361249542,
+      "score": 0.8499657931534031
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7315477391084477,
+      "cal_median": 0.8128031961187412,
+      "position": 0.549751700350128,
+      "width_ratio": 0.8320087719919596,
+      "score": 0.549751700350128
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s4_3",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     -3.0,
+     10.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 1.5
+   },
+   "score": 4.29522799731436,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2659214339077063,
+      "cal_median": 1.1105432011434013,
+      "position": 0.39706738956238397,
+      "width_ratio": 1.488565646927251,
+      "score": 0.39706738956238397
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.031014220883997,
+      "cal_median": 5.612296095454788,
+      "position": 0.05703017030955649,
+      "width_ratio": 0.6574155450111109,
+      "score": 0.1496146252984456
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.352580511294938,
+      "cal_median": 0.3867169198524205,
+      "position": 0.43304074992008723,
+      "width_ratio": 1.940700722979049,
+      "score": 0.43304074992008723
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.709893292322073,
+      "cal_median": 0.58126283658713,
+      "position": 0.8702776940647645,
+      "width_ratio": 0.8519473714070344,
+      "score": 0.8702776940647645
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.288075356150303,
+      "cal_median": 1.347651453469858,
+      "position": 0.152246070907975,
+      "width_ratio": 1.4203699211060166,
+      "score": 0.152246070907975
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.96297537362367,
+      "cal_median": 8.79644658661256,
+      "position": 0.38592393314318524,
+      "width_ratio": 0.6118894864323511,
+      "score": 0.5240344467108342
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.35846421455744226,
+      "cal_median": 0.43514754524341037,
+      "position": 0.9727738924469509,
+      "width_ratio": 1.8845323381917158,
+      "score": 0.9727738924469509
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.6951256857690834,
+      "cal_median": 0.8128031961187412,
+      "position": 0.7961731284029179,
+      "width_ratio": 0.9507975337495354,
+      "score": 0.7961731284029179
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s4_4",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     0.0,
+     12.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 2.0
+   },
+   "score": 3.690744808386812,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2464051061208505,
+      "cal_median": 1.1105432011434013,
+      "position": 0.3471936254558915,
+      "width_ratio": 1.6749821748491047,
+      "score": 0.3471936254558915
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.957161942066771,
+      "cal_median": 5.612296095454788,
+      "position": 0.0469713556012658,
+      "width_ratio": 0.6328044627099491,
+      "score": 0.16416689289131675
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3791134155434513,
+      "cal_median": 0.3867169198524205,
+      "position": 0.09645499767300274,
+      "width_ratio": 1.4502211914975982,
+      "score": 0.09645499767300274
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7453055133236638,
+      "cal_median": 0.58126283658713,
+      "position": 1.1098668789035484,
+      "width_ratio": 0.679326581186562,
+      "score": 1.1805402977169863
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2460979999316923,
+      "cal_median": 1.347651453469858,
+      "position": 0.2595187496990752,
+      "width_ratio": 1.6573500681146944,
+      "score": 0.2595187496990752
+     },
+     "alpha_peak_db": {
+      "sim_median": 6.094658755524397,
+      "cal_median": 8.79644658661256,
+      "position": 0.36798841700320745,
+      "width_ratio": 0.621613232355269,
+      "score": 0.49637518464793845
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.38745863702756034,
+      "cal_median": 0.43514754524341037,
+      "position": 0.6049623100182655,
+      "width_ratio": 1.4547717195995904,
+      "score": 0.6049623100182655
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7327625321565008,
+      "cal_median": 0.8128031961187412,
+      "position": 0.5415327502843363,
+      "width_ratio": 0.8118304288628396,
+      "score": 0.5415327502843363
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s4_5",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     0.0,
+     12.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 1.5
+   },
+   "score": 4.016078042513223,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.237537213226105,
+      "cal_median": 1.1105432011434013,
+      "position": 0.3245318212894311,
+      "width_ratio": 1.520007152810696,
+      "score": 0.3245318212894311
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.691771313756338,
+      "cal_median": 5.612296095454788,
+      "position": 0.010824669293884903,
+      "width_ratio": 0.5844833805731317,
+      "score": 0.17634128872075325
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3652847319601459,
+      "cal_median": 0.3867169198524205,
+      "position": 0.27188011596681205,
+      "width_ratio": 1.4198327191167153,
+      "score": 0.27188011596681205
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7133165695526357,
+      "cal_median": 0.58126283658713,
+      "position": 0.8934386305423393,
+      "width_ratio": 0.8059297471835491,
+      "score": 0.8934386305423393
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2497146421474614,
+      "cal_median": 1.347651453469858,
+      "position": 0.2502764597203051,
+      "width_ratio": 1.457997179869234,
+      "score": 0.2502764597203051
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.676619331958161,
+      "cal_median": 8.79644658661256,
+      "position": 0.4249261468845042,
+      "width_ratio": 0.5909816095262633,
+      "score": 0.5839445373582408
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.376618129103318,
+      "cal_median": 0.43514754524341037,
+      "position": 0.742480633690882,
+      "width_ratio": 1.401681156407325,
+      "score": 0.742480633690882
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.6985234870281618,
+      "cal_median": 0.8128031961187412,
+      "position": 0.7731845552244602,
+      "width_ratio": 0.9674558481533404,
+      "score": 0.7731845552244602
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s4_6",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     3.0,
+     15.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 2.0
+   },
+   "score": 3.4985366086185206,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2096867367877822,
+      "cal_median": 1.1105432011434013,
+      "position": 0.2533602306445023,
+      "width_ratio": 1.6511898057441212,
+      "score": 0.2533602306445023
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.878047422418238,
+      "cal_median": 5.612296095454788,
+      "position": 0.03619581412001355,
+      "width_ratio": 0.6026635488523587,
+      "score": 0.18353226526765481
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.39736403777336304,
+      "cal_median": 0.3867169198524205,
+      "position": 0.13506505586868267,
+      "width_ratio": 1.1958914374069665,
+      "score": 0.13506505586868267
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7444610046174605,
+      "cal_median": 0.58126283658713,
+      "position": 1.1041531691506519,
+      "width_ratio": 0.6576130159471646,
+      "score": 1.1965401532034874
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.216748668867842,
+      "cal_median": 1.347651453469858,
+      "position": 0.3345206470922759,
+      "width_ratio": 1.628606315039843,
+      "score": 0.3345206470922759
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.928412289819924,
+      "cal_median": 8.79644658661256,
+      "position": 0.39063148802567466,
+      "width_ratio": 0.6376218150361512,
+      "score": 0.5030096729895235
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.40593218943148146,
+      "cal_median": 0.43514754524341037,
+      "position": 0.37061425394754216,
+      "width_ratio": 1.1804231670581242,
+      "score": 0.37061425394754216
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7356651677395387,
+      "cal_median": 0.8128031961187412,
+      "position": 0.521894329604852,
+      "width_ratio": 0.806501741200593,
+      "score": 0.521894329604852
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s4_7",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     3.0,
+     15.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 1.5
+   },
+   "score": 3.616267830996812,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2022082376040037,
+      "cal_median": 1.1105432011434013,
+      "position": 0.23424900704568755,
+      "width_ratio": 1.508487057395168,
+      "score": 0.23424900704568755
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.618158638779502,
+      "cal_median": 5.612296095454788,
+      "position": 0.0007984890644820006,
+      "width_ratio": 0.5811204854274484,
+      "score": 0.16967800363703356
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.38258946018782997,
+      "cal_median": 0.3867169198524205,
+      "position": 0.05235929331609268,
+      "width_ratio": 1.1975175516161645,
+      "score": 0.05235929331609268
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7150688662253947,
+      "cal_median": 0.58126283658713,
+      "position": 0.9052941798286487,
+      "width_ratio": 0.7996875185206496,
+      "score": 0.9052941798286487
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.223919874629773,
+      "cal_median": 1.347651453469858,
+      "position": 0.3161947085019971,
+      "width_ratio": 1.429747760060125,
+      "score": 0.3161947085019971
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.664660869057728,
+      "cal_median": 8.79644658661256,
+      "position": 0.426554911283354,
+      "width_ratio": 0.5716267837242223,
+      "score": 0.6049281275591317
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.3900136397198352,
+      "cal_median": 0.43514754524341037,
+      "position": 0.5725505734394908,
+      "width_ratio": 1.1817589113991107,
+      "score": 0.5725505734394908
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7003223520265939,
+      "cal_median": 0.8128031961187412,
+      "position": 0.7610139376687299,
+      "width_ratio": 0.9786370913919369,
+      "score": 0.7610139376687299
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s5_0",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     6.0,
+     18.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 2.0
+   },
+   "score": 3.6696286052182323,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1953812899255027,
+      "cal_median": 1.1105432011434013,
+      "position": 0.21680281625593034,
+      "width_ratio": 1.669490703300566,
+      "score": 0.21680281625593034
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.795408171895877,
+      "cal_median": 5.612296095454788,
+      "position": 0.024940197882447262,
+      "width_ratio": 0.5751441542782997,
+      "score": 0.19979604360414757
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.40862454972195217,
+      "cal_median": 0.3867169198524205,
+      "position": 0.2779113816762137,
+      "width_ratio": 1.3502691137080391,
+      "score": 0.2779113816762137
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7448978950845135,
+      "cal_median": 0.58126283658713,
+      "position": 1.1071090478813417,
+      "width_ratio": 0.6530077792192677,
+      "score": 1.204101268662074
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.2020095341890358,
+      "cal_median": 1.347651453469858,
+      "position": 0.37218634599489886,
+      "width_ratio": 1.6902226298119518,
+      "score": 0.37218634599489886
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.685154364518626,
+      "cal_median": 8.79644658661256,
+      "position": 0.4237636599249966,
+      "width_ratio": 0.534418400210521,
+      "score": 0.6393452597144755
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.4162532214796621,
+      "cal_median": 0.43514754524341037,
+      "position": 0.2396857923149337,
+      "width_ratio": 1.2684438471747177,
+      "score": 0.2396857923149337
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7359747626527121,
+      "cal_median": 0.8128031961187412,
+      "position": 0.5197996969955584,
+      "width_ratio": 0.8027440691917921,
+      "score": 0.5197996969955584
+     }
+    }
+   },
+   "errors": 0
+  },
+  {
+   "tag": "s5_1",
+   "background": {
+    "temporal_alpha": [
+     0.3,
+     1.6
+    ],
+    "alpha_peak": {
+     "probability": 0.7,
+     "height_db": [
+      0.0,
+      10.0
+     ]
+    },
+    "beta": [
+     1.0,
+     4.0
+    ],
+    "ell0_mm": [
+     20.0,
+     80.0
+    ],
+    "_background_to_local_db": [
+     10.0,
+     22.0
+    ]
+   },
+   "noise": {
+    "instrument_noise_rel_db": [
+     -12.0,
+     -2.0
+    ],
+    "instrument_noise_exponent": 2.0
+   },
+   "score": 3.6954843128178245,
+   "detail": {
+    "gigadb": {
+     "aperiodic_exponent": {
+      "sim_median": 1.169019506581281,
+      "cal_median": 1.1105432011434013,
+      "position": 0.14943556467586244,
+      "width_ratio": 1.6770225708553952,
+      "score": 0.14943556467586244
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.7676145102675385,
+      "cal_median": 5.612296095454788,
+      "position": 0.021154650613468755,
+      "width_ratio": 0.569572640737375,
+      "score": 0.20158200987609373
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.41522945862585137,
+      "cal_median": 0.3867169198524205,
+      "position": 0.3616985996573341,
+      "width_ratio": 1.3927302085969342,
+      "score": 0.3616985996573341
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7447782434944936,
+      "cal_median": 0.58126283658713,
+      "position": 1.1062995186819093,
+      "width_ratio": 0.6599955729475049,
+      "score": 1.1963039457344045
+     }
+    },
+    "lemon": {
+     "aperiodic_exponent": {
+      "sim_median": 1.1745463288134763,
+      "cal_median": 1.347651453469858,
+      "position": 0.44236826963687104,
+      "width_ratio": 1.6679295306053399,
+      "score": 0.44236826963687104
+     },
+     "alpha_peak_db": {
+      "sim_median": 5.708632948061946,
+      "cal_median": 8.79644658661256,
+      "position": 0.4205658341400962,
+      "width_ratio": 0.5421725813400805,
+      "score": 0.6283932528000157
+     },
+     "eig_2to5_share": {
+      "sim_median": 0.4202052041291587,
+      "cal_median": 0.43514754524341037,
+      "position": 0.18955252983867205,
+      "width_ratio": 1.3596938475537619,
+      "score": 0.18955252983867205
+     },
+     "corr_0_40mm": {
+      "sim_median": 0.7350361421866867,
+      "cal_median": 0.8128031961187412,
+      "position": 0.5261501405985713,
+      "width_ratio": 0.7966070524837272,
+      "score": 0.5261501405985713
+     }
+    }
+   },
+   "errors": 0
+  }
+ ],
+ "best": {
+  "tag": "s4_6",
+  "background": {
+   "temporal_alpha": [
+    0.3,
+    1.6
+   ],
+   "alpha_peak": {
+    "probability": 0.7,
+    "height_db": [
+     0.0,
+     10.0
+    ]
+   },
+   "beta": [
+    1.0,
+    4.0
+   ],
+   "ell0_mm": [
+    20.0,
+    80.0
+   ],
+   "_background_to_local_db": [
+    3.0,
+    15.0
+   ]
+  },
+  "noise": {
+   "instrument_noise_rel_db": [
+    -12.0,
+    -2.0
+   ],
+   "instrument_noise_exponent": 2.0
+  },
+  "score": 3.4985366086185206,
+  "detail": {
+   "gigadb": {
+    "aperiodic_exponent": {
+     "sim_median": 1.2096867367877822,
+     "cal_median": 1.1105432011434013,
+     "position": 0.2533602306445023,
+     "width_ratio": 1.6511898057441212,
+     "score": 0.2533602306445023
+    },
+    "alpha_peak_db": {
+     "sim_median": 5.878047422418238,
+     "cal_median": 5.612296095454788,
+     "position": 0.03619581412001355,
+     "width_ratio": 0.6026635488523587,
+     "score": 0.18353226526765481
+    },
+    "eig_2to5_share": {
+     "sim_median": 0.39736403777336304,
+     "cal_median": 0.3867169198524205,
+     "position": 0.13506505586868267,
+     "width_ratio": 1.1958914374069665,
+     "score": 0.13506505586868267
+    },
+    "corr_0_40mm": {
+     "sim_median": 0.7444610046174605,
+     "cal_median": 0.58126283658713,
+     "position": 1.1041531691506519,
+     "width_ratio": 0.6576130159471646,
+     "score": 1.1965401532034874
+    }
+   },
+   "lemon": {
+    "aperiodic_exponent": {
+     "sim_median": 1.216748668867842,
+     "cal_median": 1.347651453469858,
+     "position": 0.3345206470922759,
+     "width_ratio": 1.628606315039843,
+     "score": 0.3345206470922759
+    },
+    "alpha_peak_db": {
+     "sim_median": 5.928412289819924,
+     "cal_median": 8.79644658661256,
+     "position": 0.39063148802567466,
+     "width_ratio": 0.6376218150361512,
+     "score": 0.5030096729895235
+    },
+    "eig_2to5_share": {
+     "sim_median": 0.40593218943148146,
+     "cal_median": 0.43514754524341037,
+     "position": 0.37061425394754216,
+     "width_ratio": 1.1804231670581242,
+     "score": 0.37061425394754216
+    },
+    "corr_0_40mm": {
+     "sim_median": 0.7356651677395387,
+     "cal_median": 0.8128031961187412,
+     "position": 0.521894329604852,
+     "width_ratio": 0.806501741200593,
+     "score": 0.521894329604852
+    }
+   }
+  },
+  "errors": 0
+ },
+ "stage3_note": "stage 3 added after stages 1-2: corr_0_40mm and eig_2to5_share did not respond to the LBO spatial range; T0.12 A1 showed channel-independent sensor noise is what lowers them",
+ "stage4_note": "stage 4: ongoing local contrast (composition.background_to_local_db) after \u03bb1 was traced to local-dominated samples",
+ "stage5_note": "stage 5: two local-contrast ranges beyond the stage-4 grid edge"
+}

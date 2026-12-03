@@ -1,0 +1,19 @@
+{
+ "timecourse_cache_dir": "generated_simulation_dataset/compose_cache/timecourses",
+ "libraries": {
+  "G2.npz": "dc279f3214a6cd1c23e83cf8b262239bee55ccc5b574c9e07b7e5bc1eaa77da6",
+  "G3.npz": "1ba244cbd10888e6485f455b46356e8c2e93b655534e85d129766a1acee8a56d",
+  "G4.npz": "70ba17a34fbd902aed3bdc4dd894b97c145feafe1ce4f2241c59184ed97a992b"
+ },
+ "library_frequency_balancing": true,
+ "code_and_config_sha256": "8925efac19b246bb7fad5668e7fb294b6d5ebc87e4c99c75c44aac9611620655",
+ "git_head": "b44fbb2476d0096bb4e724d33f8103669b83d9d6",
+ "git_note": "G-Compose and WP0/WP1 code are uncommitted; the digest identifies the version",
+ "p1_pinned": false,
+ "p2_merged": true,
+ "merged_utc": "2026-11-30",
+ "background_temporal_alpha": [
+  0.35,
+  1.65
+ ]
+}

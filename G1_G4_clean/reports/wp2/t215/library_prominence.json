@@ -1,0 +1,344 @@
+{
+ "G3": {
+  "shape": [
+   12,
+   78,
+   1280
+  ],
+  "prominence_percentiles": {
+   "p10": 2.536739881265925,
+   "p50": 3.527213424884481,
+   "p90": 15.853913780076462,
+   "p99": 21.84323629115733,
+   "max": 26.38906273237012
+  },
+  "fraction_over_limit": 0.0,
+  "per_recording": [
+   {
+    "label": "spike_jr:active49:seed397950531",
+    "median": 3.3072396454831914,
+    "max": 6.401848290893359,
+    "over_limit": 0,
+    "peak_hz_median": 14.5
+   },
+   {
+    "label": "spike_jr:active72:seed1646596279",
+    "median": 3.3519573456658778,
+    "max": 9.203878677765372,
+    "over_limit": 0,
+    "peak_hz_median": 14.0
+   },
+   {
+    "label": "alpha_jr:active76:seed384350895",
+    "median": 3.624888883578052,
+    "max": 10.364323297137226,
+    "over_limit": 0,
+    "peak_hz_median": 10.75
+   },
+   {
+    "label": "resting_jr:active52:seed2091427895",
+    "median": 3.453830151469906,
+    "max": 5.268527393877874,
+    "over_limit": 0,
+    "peak_hz_median": 14.0
+   },
+   {
+    "label": "wilson_cowan:active74:seed1952180498",
+    "median": 2.6798277005810456,
+    "max": 4.460855394122735,
+    "over_limit": 0,
+    "peak_hz_median": 15.0
+   },
+   {
+    "label": "wilson_cowan:active8:seed1838202713",
+    "median": 2.813416141892696,
+    "max": 4.126176696377257,
+    "over_limit": 0,
+    "peak_hz_median": 14.75
+   },
+   {
+    "label": "wilson_cowan:active31:seed1784450339",
+    "median": 2.9311648884734094,
+    "max": 4.000007929461953,
+    "over_limit": 0,
+    "peak_hz_median": 15.75
+   },
+   {
+    "label": "wilson_cowan:active16:seed1296867482",
+    "median": 2.8215605734029365,
+    "max": 4.167043725296611,
+    "over_limit": 0,
+    "peak_hz_median": 16.5
+   },
+   {
+    "label": "oscillator:active54:seed1252150620",
+    "median": 14.081661267011143,
+    "max": 24.31236392082946,
+    "over_limit": 0,
+    "peak_hz_median": 11.0
+   },
+   {
+    "label": "oscillator:active26:seed1498446826",
+    "median": 14.569283939761714,
+    "max": 23.666298569898874,
+    "over_limit": 0,
+    "peak_hz_median": 10.5
+   },
+   {
+    "label": "oscillator:active16:seed1412464391",
+    "median": 14.650933313008984,
+    "max": 26.38906273237012,
+    "over_limit": 0,
+    "peak_hz_median": 11.0
+   },
+   {
+    "label": "oscillator:active39:seed917742273",
+    "median": 13.873048502725583,
+    "max": 25.427998939051534,
+    "over_limit": 0,
+    "peak_hz_median": 10.75
+   }
+  ]
+ },
+ "G4": {
+  "shape": [
+   32,
+   78,
+   1280
+  ],
+  "prominence_percentiles": {
+   "p10": 3.9134066477370197,
+   "p50": 42.529201851669825,
+   "p90": 4261.887867968875,
+   "p99": 50588.8009320267,
+   "max": 190333.47797265608
+  },
+  "fraction_over_limit": 0.36498397435897434,
+  "per_recording": [
+   {
+    "label": "prior_draw0",
+    "median": 1132.1345351501186,
+    "max": 14274.779728219704,
+    "over_limit": 77,
+    "peak_hz_median": 8.0
+   },
+   {
+    "label": "prior_draw1",
+    "median": 2532.1337481312303,
+    "max": 91159.21559605186,
+    "over_limit": 75,
+    "peak_hz_median": 10.0
+   },
+   {
+    "label": "prior_draw2",
+    "median": 5.253105532791054,
+    "max": 428.56967181295147,
+    "over_limit": 2,
+    "peak_hz_median": 8.0
+   },
+   {
+    "label": "prior_draw3",
+    "median": 42.735063241347305,
+    "max": 4716.226067713578,
+    "over_limit": 17,
+    "peak_hz_median": 11.25
+   },
+   {
+    "label": "prior_draw4",
+    "median": 1216.6455939590883,
+    "max": 23924.144255869793,
+    "over_limit": 78,
+    "peak_hz_median": 8.0
+   },
+   {
+    "label": "prior_draw5",
+    "median": 42.59189226223204,
+    "max": 17154.423448487603,
+    "over_limit": 21,
+    "peak_hz_median": 9.5
+   },
+   {
+    "label": "prior_draw6",
+    "median": 15.139160066283711,
+    "max": 1030.5451635287388,
+    "over_limit": 2,
+    "peak_hz_median": 14.5
+   },
+   {
+    "label": "prior_draw7",
+    "median": 320.00825607701324,
+    "max": 19717.98759782159,
+    "over_limit": 56,
+    "peak_hz_median": 6.5
+   },
+   {
+    "label": "prior_draw8",
+    "median": 196.38281079930448,
+    "max": 16462.71181863343,
+    "over_limit": 41,
+    "peak_hz_median": 11.0
+   },
+   {
+    "label": "prior_draw9",
+    "median": 868.328018984656,
+    "max": 53492.09815730467,
+    "over_limit": 75,
+    "peak_hz_median": 9.5
+   },
+   {
+    "label": "prior_draw10",
+    "median": 90.24039585098438,
+    "max": 7674.08242047064,
+    "over_limit": 24,
+    "peak_hz_median": 6.0
+   },
+   {
+    "label": "prior_draw11",
+    "median": 1551.6390968258572,
+    "max": 25785.30792520371,
+    "over_limit": 78,
+    "peak_hz_median": 9.0
+   },
+   {
+    "label": "prior_draw12",
+    "median": 742.8397984559185,
+    "max": 55143.76897625579,
+    "over_limit": 52,
+    "peak_hz_median": 11.5
+   },
+   {
+    "label": "prior_draw13",
+    "median": 14379.425553073117,
+    "max": 103605.32918398861,
+    "over_limit": 76,
+    "peak_hz_median": 11.25
+   },
+   {
+    "label": "prior_draw14",
+    "median": 17299.29215574562,
+    "max": 190333.47797265608,
+    "over_limit": 70,
+    "peak_hz_median": 15.5
+   },
+   {
+    "label": "prior_draw15",
+    "median": 1224.4642316336221,
+    "max": 5152.338713574439,
+    "over_limit": 72,
+    "peak_hz_median": 7.0
+   },
+   {
+    "label": "taus_lower_bound0",
+    "median": 5.1345791180966875,
+    "max": 3764.513824730373,
+    "over_limit": 3,
+    "peak_hz_median": 21.0
+   },
+   {
+    "label": "taus_lower_bound1",
+    "median": 13.055779534303134,
+    "max": 462.11874316526325,
+    "over_limit": 4,
+    "peak_hz_median": 19.5
+   },
+   {
+    "label": "taus_lower_bound2",
+    "median": 9.792680747447315,
+    "max": 4043.7900083521145,
+    "over_limit": 11,
+    "peak_hz_median": 24.5
+   },
+   {
+    "label": "taus_lower_bound3",
+    "median": 3.8675304430540085,
+    "max": 2338.866099769839,
+    "over_limit": 6,
+    "peak_hz_median": 22.75
+   },
+   {
+    "label": "taus_lower_bound4",
+    "median": 5.588292686984197,
+    "max": 10094.858620012901,
+    "over_limit": 8,
+    "peak_hz_median": 23.5
+   },
+   {
+    "label": "taus_lower_bound5",
+    "median": 45.40377369367052,
+    "max": 2113.1808713682194,
+    "over_limit": 8,
+    "peak_hz_median": 18.0
+   },
+   {
+    "label": "taus_lower_bound6",
+    "median": 5.4259931193228965,
+    "max": 37.71194926349195,
+    "over_limit": 0,
+    "peak_hz_median": 2.0
+   },
+   {
+    "label": "taus_lower_bound7",
+    "median": 3.4245178976536694,
+    "max": 591.4353965610746,
+    "over_limit": 1,
+    "peak_hz_median": 21.25
+   },
+   {
+    "label": "fast_branch0",
+    "median": 6.470094607160106,
+    "max": 11.100710736461041,
+    "over_limit": 0,
+    "peak_hz_median": 15.0
+   },
+   {
+    "label": "fast_branch1",
+    "median": 10.285407990527794,
+    "max": 1401.73196731643,
+    "over_limit": 2,
+    "peak_hz_median": 18.5
+   },
+   {
+    "label": "fast_branch2",
+    "median": 47.41853461465832,
+    "max": 2727.9832405534826,
+    "over_limit": 20,
+    "peak_hz_median": 17.0
+   },
+   {
+    "label": "fast_branch3",
+    "median": 41.44576013957307,
+    "max": 672.8645790094913,
+    "over_limit": 4,
+    "peak_hz_median": 6.5
+   },
+   {
+    "label": "fast_branch4",
+    "median": 9.090461416669289,
+    "max": 27.800915590196926,
+    "over_limit": 0,
+    "peak_hz_median": 17.25
+   },
+   {
+    "label": "fast_branch5",
+    "median": 7.623765885781638,
+    "max": 395.66763875522446,
+    "over_limit": 4,
+    "peak_hz_median": 21.0
+   },
+   {
+    "label": "fast_branch6",
+    "median": 22.818368931426562,
+    "max": 363.1602321118712,
+    "over_limit": 5,
+    "peak_hz_median": 18.5
+   },
+   {
+    "label": "fast_branch7",
+    "median": 48.691643037939365,
+    "max": 2957.137555881211,
+    "over_limit": 19,
+    "peak_hz_median": 21.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+# Sample schema v2 (draft, T0.03; implemented in P1 / T1.01). Field names follow docs/contracts.md.
+schema: esi-sample-v2
+sample:
+  sample_id: str                      # unique; deterministic from (generator_version, seed, index)
+  task_type: [evoked_avg, event, ongoing]
+  condition_inputs:                   # written into every sample; shuffled only in ablations
+    task_type: str
+    log_n_trials: float               # 0 for single-trial and ongoing samples
+    montage: str                      # layout id, e.g. biosemi_64, lemon_62, mmidb_64, ssvep_64, wakeman_70
+  observation_view_id: str            # head, layout, units, reference, spatial processing; fixed per record
+  projection_id: str                  # A_true used to generate; A_assumed is chosen by the consumer
+  split: [calibration, validation, test]
+  ancestors: {subject_session: [str], donor_record: [str], nmm_parent: [str], spike_segment: [str]}
+  units: {source: [relative, A*m], sensor: [projected_relative_model_units, uV]}
+  sampling: {sfreq_hz: 128, window_s: 2.0, baseline_s: 2.0, internal_sfreq_hz: float}
+  preprocessing_id: str               # profile id from profiles.yaml
+  requested_index: int
+  resolved_index: int                 # must equal requested_index
+arrays:
+  sensor: [n_channels, n_times]       # float32; sum of all sensor components
+  baseline_sensor: [n_channels, n_baseline]
+  target_source: [20484, n_times]     # fsaverage5 labels; float32 factors, dense rebuilt on read
+  valid_mask: [20484]                 # vertices that can carry a label (medial wall excluded)
+  covariance: optional                # derived from baseline; see covariance block
+components:                           # one entry per component; sum over components == sensor (closure test)
+  - component_id: str
+    role: [target_source, simulated_brain_nuisance, measured_sensor_nuisance, instrument_noise, artifact_residual]
+    domain: [source, sensor]
+    generator_version: str            # version_manifest code digest + generator name
+    parent_record_id: str             # ancestor id; inherits its split
+    seed: int
+    units: str
+    projection_id: str                # 'none' for sensor-domain components
+    gain: float
+    preprocessing_id: str
+    requested: {}                     # requested parameters (e.g. snr_db, erd depth)
+    applied: {}                       # realized values
+snr:                                  # contract.snr_report
+  window: {quantile: 0.95, tie_rtol: 1.0e-6, n_samples: int}
+  snr_db: float
+  snr_full_window_db: float
+  component_power_w: {}
+  cross_term_w: float
+  bnr_db: optional                    # only when no measured donor is present
+  local_contrast_db: optional         # ongoing tasks
+covariance:
+  covariance_role: [noise, reference, data, oracle_diagnostic]
+  estimation_source: str
+  estimator: [empirical, oas, shrinkage]
+  regularization: float
+  effective_rank: int
+  dtype: float64

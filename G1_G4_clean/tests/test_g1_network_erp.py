@@ -86,6 +86,20 @@ class NetworkERPTests(unittest.TestCase):
         sample=masked.generate_sample(self.config,compute_diagnostics=False)
         np.testing.assert_array_equal(sample['source_total'][~mask],0)
 
+    def test_latency_jitter_tail_is_clipped_instead_of_failing_replay(self):
+        # Jitter sd far above the latency: unclipped, about half the seeds would put the peak before onset.
+        spectral={**self.config.spectral,'erp_latency_s':.05,'erp_latency_jitter_s':.5,'erp_component_interval_s':.1}
+        clipped=0
+        for seed in range(8):
+            config=replace(self.config,spectral=spectral,component_seeds={**self.config.component_seeds,'waveform':seed})
+            meta=self.sim.generate_source(config)[1]['network_erp']
+            self.assertLessEqual(abs(meta['latency_jitter_s']),.05)
+            self.assertGreaterEqual(min(meta['latencies_s']),0.)
+            clipped+=meta['latency_jitter_clipped']
+        self.assertGreater(clipped,0)
+        # The preset-scale jitter of setUp is untouched.
+        self.assertFalse(self.sim.generate_source(self.config)[1]['network_erp']['latency_jitter_clipped'])
+
 
 if __name__=='__main__':
     unittest.main()

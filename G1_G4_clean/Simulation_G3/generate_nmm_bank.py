@@ -27,7 +27,8 @@ from Simulation_G2.nmm_bank import (
 from Simulation_G3.g3_tvb_core import (
     ROOT, TVBSignalConfig, TVBSourceGenerator, find_default_connectivity,
 )
-from Simulation_G3.atlas_profiles import ATLAS_CHOICES, get_atlas_profile, validate_atlas_connectivity, load_connectivity_metadata
+from Simulation_G3.atlas_profiles import (ATLAS_CHOICES, expected_projection_sha256, get_atlas_profile,
+                                          validate_atlas_connectivity, load_connectivity_metadata)
 
 
 def _sha256(path: Path) -> str:
@@ -63,13 +64,21 @@ def generate_bank(plan_path: str | Path, output_dir: str | Path | None = None,
     plan = json.loads(plan_path.read_text(encoding='utf-8-sig'))
     if not isinstance(plan, dict):
         raise ValueError('Plan must be a JSON object')
-    unknown = set(plan) - {'atlas', 'atlas_id', 'projection_path', 'defaults', 'samples'}
+    unknown = set(plan) - {'atlas', 'atlas_id', 'projection_path', 'anatomy_dir', 'defaults', 'samples'}
     if unknown:
         raise ValueError(f'Unknown plan fields: {sorted(unknown)}')
     if atlas is not None and plan.get('atlas') not in (None, atlas):
         raise ValueError('CLI atlas conflicts with the plan atlas')
     atlas_name = atlas or plan.get('atlas')
-    profile = get_atlas_profile(atlas_name) if atlas_name is not None else None
+    # optional asset locations, relative to the plan file: anatomy_dir replaces <root>/Anatomy for named atlases
+    plan_projection = plan.get('projection_path')
+    if plan_projection is not None and not Path(plan_projection).is_absolute():
+        plan_projection = plan_path.parent / plan_projection
+    anatomy_dir = plan.get('anatomy_dir')
+    if anatomy_dir is not None and not Path(anatomy_dir).is_absolute():
+        anatomy_dir = plan_path.parent / anatomy_dir
+    profile = (get_atlas_profile(atlas_name, anatomy_dir=anatomy_dir, projection_path=plan_projection)
+               if atlas_name is not None else None)
     atlas_id = plan.get('atlas_id', profile['atlas_id'] if profile else 'legacy998_export994')
     if profile and atlas_id != profile['atlas_id']:
         raise ValueError('atlas_id does not match the named atlas')
@@ -78,9 +87,9 @@ def generate_bank(plan_path: str | Path, output_dir: str | Path | None = None,
     defaults, samples = plan.get('defaults', {}), plan.get('samples')
     if not isinstance(defaults, dict) or not isinstance(samples, list) or not samples:
         raise ValueError('Plan needs a defaults object and nonempty samples list')
-    projection_path = Path(plan.get('projection_path', profile['projection_path'] if profile else ROOT / 'Anatomy/FS_994nmm_to_20k.mat'))
-    if not projection_path.is_absolute():
-        projection_path = plan_path.parent / projection_path
+    projection_path = Path(plan_projection if plan_projection is not None else
+                           profile['projection_path'] if profile else
+                           Path(anatomy_dir or ROOT / 'Anatomy') / 'FS_994nmm_to_20k.mat')
     projection = load_projection_matrix(projection_path.resolve())
     projection.sum_duplicates()
     projection.eliminate_zeros()
@@ -89,10 +98,8 @@ def generate_bank(plan_path: str | Path, output_dir: str | Path | None = None,
         raise ValueError('Projection must be finite with a nonempty column for every region')
     identity = {'atlas_id': atlas_id, 'n_regions': int(projection.shape[1]),
                 'projection_sha256': projection_hash(projection)}
-    if profile:
-        expected_projection = load_projection_matrix(profile['projection_path'])
-        if identity['projection_sha256'] != projection_hash(expected_projection):
-            raise ValueError('Projection differs from the named atlas; use a custom atlas_id without atlas')
+    if profile and identity['projection_sha256'] != expected_projection_sha256(profile):
+        raise ValueError('Projection differs from the named atlas; use a custom atlas_id without atlas')
     if atlas_id == 'legacy998_export994' and identity['n_regions'] != 994:
         raise ValueError('A non-994 projection requires an explicit, appropriate atlas_id')
     generator_digest = hashlib.sha256()

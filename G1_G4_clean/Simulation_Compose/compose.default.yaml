@@ -1,0 +1,212 @@
+# G-Compose: multiscale composition layer (background field + local slots + residual).
+# Every numeric range used by the generator lives here; the code only reads this file.
+# Relative paths are resolved against `path_root` (relative to this file).
+schema: g-compose-v1
+path_root: ..
+
+assets:
+  cortex: ../../Dataset/Anatomy/Cortex_FS_20k.mat
+  leadfield: ../../Dataset/Anatomy/Gain_20k_FS.mat
+  # fsaverage spheres/sulc, vertex order identical to Cortex_FS_20k (faces checked at build time)
+  fsaverage_gifti_dir: ../../Dataset/fsaverage_mesh_hierarchy/data/fsaverage/raw_gifti
+  # fsaverage2 is not distributed by FreeSurfer; derived bundle (first 162 fs3 vertices)
+  fsaverage2_gifti_dir: ../../Dataset/fsaverage_multires/derived_gifti
+  geometry_cache: generated_simulation_dataset/compose_cache/geometry_K500.npz
+  # P2 merge (2026-11-30, owner next-step 11): the 11-27 multiscale retarget libraries. The P1 gate used the
+  # look-3 libraries in compose_cache/timecourses_v20261120 (P1 pin, reports/wp1/gcompose_pin.md); the merge was
+  # checked on calibration subjects (reports/wp1/p2_gcompose_merge.md).
+  # #15 merge (2026-12-02, T2.05): G4.npz replaced by the ESI-mode library (G2/G3 unchanged); the 11-30 set is
+  # archived in compose_cache/timecourses_v20261130. Gate vs the #13 reference (owner): reports/wp2/t215_t211.md.
+  timecourse_cache_dir: generated_simulation_dataset/compose_cache/timecourses
+  g1_recipes: generated_simulation_dataset/compose_cache/G1_recipes
+  nmm_spikes: ../../Dataset/nmm_spikes
+  g2_projection: ../../Dataset/Anatomy/FS_994nmm_to_20k.mat
+  g3_connectivity: ../../Dataset/Anatomy/G3_AAL78_TVB/connectivity_78.zip
+  g4_connectivity: ../../Dataset/Anatomy/G4_resources/SCmatrices88healthy.mat
+  gigadb_dir: ../../Dataset/GigaDB          # real 64-channel rest EEG for 5.4 (Biosemi order = leadfield order)
+  chanlocs: ../../Dataset/Anatomy/Chanlocs.mat
+  report_dir: reports/compose
+  dense_validation_dir: generated_simulation_dataset/compose_dense_validation
+
+# Repository defaults (DATA_GENERATION_PLAN.md section 1): 128 Hz, 2 s event window.
+sampling:
+  srate_hz: 128
+  duration_s: 2.0
+
+geometry:
+  lbo_modes_per_hemisphere: 500
+  lbo_eigensolver_tol: 1.0e-10
+  geodesic_radius_mm: 60.0          # radius used for distance queries
+  distance: heat                     # T2.08 (2026-12-01): footprint geodesics by the heat method. Mesh-edge Dijkstra
+  # overestimates surface distance by ~8 % (exact sphere), which made footprints ~6.5 % too narrow at half maximum
+  # (ratio 0.93, outside [0.95, 1.05]); heat 0.99-1.00. reports/footprint_benchmark.md
+  heat_time_factor: 1.0              # t = factor * (mean edge length)^2
+  hierarchy_levels: [5, 4, 3, 2]
+  nesting_atol: 0.05                 # sphere-coordinate tolerance (sphere radius 100; GIFTI float rounding)
+
+background:
+  beta: [1.0, 4.0]                   # uniform; spatial spectral decay
+  ell0_mm: [20.0, 80.0]              # log-uniform; knee wavelength, lambda0 = (2 pi / ell0)^2
+  temporal_alpha: [0.5, 2.0]         # uniform; aperiodic exponent of c_j(t)
+  low_frequency_hz: 0.5              # spectral floor of the 1/f^alpha shaping (DC excluded)
+  alpha_peak:
+    probability: 0.7
+    frequency_hz: [8.0, 12.0]
+    height_db: [0.0, 10.0]           # peak above the aperiodic spectrum at the peak frequency
+    width_hz: 1.5                    # Gaussian bump standard deviation
+  slow_modulation:
+    enabled: true
+    probability: 0.3
+    period_s: [5.0, 20.0]            # time scale > 5 s
+    depth: [0.0, 0.3]
+  hemispheres_correlated: false      # open question 8: independent by default
+
+voronoi:                             # sharp_background family
+  n_regions: [4, 20]
+
+slots:
+  n_slots:                           # T2.06 (2026-12-01): explicit categorical on M = 0..6. Was M ~ Poisson(mu),
+    # mu ~ U(0.5, 3), clipped at 6 (P(6) 0.020 instead of 0.013) with a floor of 1 for local_only (P(1) 0.51).
+    # These are that mixture's probabilities on 0..6, renormalized (tail >= 7 was 0.007).
+    probabilities: [0.2243, 0.2862, 0.2265, 0.1414, 0.0743, 0.0338, 0.0135]
+    conditional_min:                 # these families draw from M | M >= min, not max(M, min)
+      local_only: 1                  # (event requests ask for min 1 too: Composer.generate(min_slots=1))
+  sigma_mm: [3.0, 40.0]              # log-uniform marginal of every slot footprint, coupled or not
+  truncate_sigma: 3.0
+  sign_probability_positive: 0.5
+  stratify:                          # T2.09 (2026-12-01): per-block quotas over gain stratum x extent bin
+    gain_strata: 3                   # equal-count strata of the EEG gain (was depth_strata: same proxy, drawn freely)
+    extent_bins: 4                   # equal bins of log sigma0 on sigma_mm (sigma0 = the uncoupled draw)
+    block_size: 100                  # samples per planning block (Composer.plan_slots); unplanned calls draw freely
+  sigma_frequency_joint:             # T2.06: explicit bounded joint of (dominant frequency, sigma); replaces
+    # sigma = sigma0·(f/10)^-kappa·jitter clipped to [3, 40], which piled 26 % / 27 % of coupled slots on the bounds.
+    kind: gaussian_copula            # Simulation_Compose.slots.copula_sigma: sigma marginal stays log-uniform
+    probability: 0.5                 # share of samples whose slots are scale-frequency coupled
+    rho: [-0.9, -0.3]                # copula correlation of the sigma score with the frequency score
+    inverted_rho: [0.3, 0.9]         # inverted_scale family (was coupling.inverted_kappa)
+    frequency_reference: {n: 4000, seed: 20261201}   # draws of the slot dominant frequency (empirical CDF)
+  gabor:                             # fallback when no generator time course is available
+    frequency_hz: [2.0, 60.0]        # 2-80 Hz requested; capped below Nyquist (64 Hz) at 128 Hz
+    duration_ms: [50.0, 500.0]
+  generators: [G2, G3, G4]
+  dominant_frequency_band_hz: [1.0, 60.0]
+  # 2026-11-27: draw a dominant-frequency band uniformly among the bands a generator's library covers,
+  # then a row inside it (bands from the whole stored row). Off = every row equally likely (2026-11-20 runs).
+  library_frequency_balancing:
+    enabled: true                    # on from 11-27; off under the P1 pin; re-enabled at the P2 merge (11-30)
+    band_edges_hz: [1.0, 4.0, 8.0, 13.0, 30.0]
+  g2_embed_taper_fraction: 0.1       # 1 s G2 clips are embedded in the 2 s window with a Tukey taper
+  irregular:
+    anisotropic_probability: 0.5     # otherwise 2-3 adjacent lobes
+    elongation: [2.0, 4.0]
+    n_lobes: [2, 3]
+    lobe_offset_sigma: [1.0, 2.0]
+
+coupling:
+  probability: 0.3                   # requested rate: each ERD band and PAC independently
+  erd:
+    bands:                           # T2.06: one request per band, applied only if the carrier peak is in the
+      alpha: {carrier: alpha, min_height_db: 3.0}   # background with enough power; requested and applied recorded
+      beta: {carrier: beta, min_height_db: 3.0}     # the background has no beta rhythm, so never applied (recorded)
+    radius_mm: [20.0, 60.0]
+    eta: [0.2, 0.8]
+    truncate_radius: 3.0
+    envelope_smoothing_s: 0.1
+  pac:
+    band_hz: [2.0, 8.0]
+    mu: [0.0, 0.8]                   # requested depth; realized depth and phase reliability recorded (T2.06)
+
+composition:
+  background_to_local_db: [-10.0, 10.0]   # sensor-side power ratio R_bl
+  residual_db: -20.0                       # relative to total source power
+  normalize_source_rms: 1.0                # total cortical vertex RMS after composition
+
+sensor:
+  noise_type: iid_white
+  snr_db: [-5.0, 30.0]               # range of the G1 network recipes
+  snr_mode: active_rms
+  snr_reference: total               # both components are targets in G-Compose
+  clip_quantile: 0.95
+  average_reference: true
+
+reproducibility:
+  blas_threads: 1                    # BLAS rounding depends on thread count; fixed so workers match
+
+g1:
+  max_recipe_attempts: 5             # recipes failing G1's own quality gate are skipped deterministically
+
+families:                            # sample shares
+  compose_full: 0.35
+  compose_indep: 0.15
+  background_only: 0.05
+  local_only: 0.05
+  sharp_background: 0.10
+  irregular_local: 0.10
+  inverted_scale: 0.10
+  G1: 0.10
+
+labels:
+  levels: [4, 3, 2]
+  weighting: unweighted_mean         # open question 6
+  exclude_medial_wall: true
+  component_level: 3                 # background / local labels stored at this level
+
+storage:
+  shard_size: 64
+  label_dtype: float32
+  coefficient_dtype: float32
+  sensor_dtype: float32
+
+timecourse_library:
+  g2_clips: 256
+  # G3 recordings per TVB signal type (2026-11-27: Wilson-Cowan and Generic2dOscillator added to reach
+  # 10-20 Hz; the JR presets sit at 1-6 Hz). Types without a preset use TVB defaults.
+  g3_recordings_by_type: {spike_jr: 2, alpha_jr: 1, resting_jr: 1, wilson_cowan: 4, oscillator: 4}
+  g3_length_ms: 10000.0
+  g3_warmup_ms: 1000.0
+  g4_draws: 16                       # default-prior draws through Simulation_G4.bank.generate_bank
+  # Extra G4 draws with fast kinetics, inside the G4 prior bounds (simulate() rejects values outside).
+  # Each variant overrides the named parameters for every region; the rest come from sample_parameters.
+  g4_fast_variants:
+    taus_lower_bound:
+      draws: 8
+      overrides: {tau_e1_ms: 10.0, tau_i1_ms: 10.0, tau_e2_ms: 3.9, tau_i2_ms: 7.3}
+    fast_branch:
+      draws: 8
+      overrides: {tau_e1_ms: 10.0, tau_i1_ms: 10.0, tau_e2_ms: 3.9, tau_i2_ms: 7.3, C3: 0.375, C4: 0.375}
+  # T2.05 / T2.11 (2026-12-02): G4 ESI mode replaced (2026-12-02, #15 merge) the prior draws + lower-bound fast variants (legacy).
+  g4_mode: esi
+  g4_esi:
+    prior: Simulation_G4/priors/g4_prior_v1.npz   # T2.11 empirical proposal distribution (calibration subjects)
+    rate_factors: {1.0: 20, 1.5: 6, 2.0: 6}       # exact rate scaling (Simulation_G4.esi_mode): beta from k 1.5-2
+    prominence_limit: 171.5701             # 2 x real p99 (137 calibration subjects; reports/wp2/t215)
+    prominence_median_ref: 8.0939          # real median: noise_driven vs near_bifurcation label
+    cycle_std_mv: 0.1                               # deterministic std above this = limit_cycle label
+  g4_duration_s: 10.0
+  g4_warmup_s: 1.0
+  seed: 20261127
+
+diagnostics:
+  rank_rtol: 1.0e-10                 # numerical rank of the (whitened) leadfield
+  family_samples: 500
+  dense_validation_samples: 200
+  spectrum_draws: 200
+  spectrum_fit_band_hz: [2.0, 40.0]
+  footprint_sigmas_mm: [3.0, 5.0, 10.0, 20.0, 40.0]
+  footprint_centres: 50
+  overlap_sigmas_mm: [3.0, 10.0, 20.0, 40.0]
+  overlap_centres: 200
+  overlap_modes: [3, 6, 10, 20, 50]
+  mode_groups: [[1, 10], [10, 30], [30, 60], [60, 120], [120, 250], [250, 500]]
+  ambiguity_deep_sigma_mm: [3.0, 5.0]
+  ambiguity_shallow_sigma_mm: [20.0, 30.0, 40.0]
+  ambiguity_deep_centres: 200
+  ambiguity_shallow_candidates: 1500
+  prior_predictive_subjects: 52
+  prior_predictive_band_hz: [1.0, 45.0]
+  prior_predictive_eigen: 20
+  prior_predictive_alpha_band_hz: [8.0, 12.0]
+  prior_predictive_aperiodic_exclusion_hz: [7.0, 14.0]
+  prior_predictive_angle_bins_deg: [0, 30, 60, 90, 120, 180]
+  workers: 12
+  seed: 7

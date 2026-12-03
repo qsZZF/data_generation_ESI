@@ -27,11 +27,14 @@ def baseline_sample_count(duration_s, srate):
 
 def sensor_noise_with_baseline(backend, clean, *, srate, sensor_noise_type, snr_db,
                                seed, baseline_samples, average_reference,
-                               snr_mode='global_rms', clip_quantile=.95, real_sensor_noise=None):
+                               snr_mode='global_rms', clip_quantile=.95, real_sensor_noise=None,
+                               reference_signal=None):
     """Generate disjoint baseline/event segments with shared mixing and gain.
 
     SNR is calibrated using the event only. The baseline never contains target
     signal, and is not independently normalized to a desired noise power.
+    reference_signal (default: clean) supplies the SNR signal power, e.g. the
+    foreground-only sensor projection so background never counts as signal.
     """
     try:
         from .g1_simulation_core import TimeSeriesGenerator
@@ -79,7 +82,10 @@ def sensor_noise_with_baseline(backend, clean, *, srate, sensor_noise_type, snr_
         baseline -= baseline.mean(axis=0, keepdims=True)
         event -= event.mean(axis=0, keepdims=True)
     power = float(np.mean(event ** 2))
-    target = backend._snr_reference_power(clean, snr_mode, clip_quantile)
+    reference = clean if reference_signal is None else np.asarray(reference_signal, dtype=np.float64)
+    if reference.shape != clean.shape or not np.isfinite(reference).all():
+        raise ValueError('reference_signal must be finite and match the clean sensor shape')
+    target = backend._snr_reference_power(reference, snr_mode, clip_quantile)
     if power <= 0 or target <= 0:
         raise ValueError('Event signal/noise has zero power; cannot calibrate baseline and event SNR')
     gain = float(np.exp(.5 * (np.log(target) - np.log(power)) - np.log(10) * snr_db / 20))

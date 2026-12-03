@@ -1,4 +1,4 @@
-"""Create 200/256 Hz training views and compare fixed-rank regional storage."""
+"""Create 128/200/256 Hz training views and compare fixed-rank regional storage."""
 from __future__ import annotations
 
 import argparse
@@ -149,8 +149,8 @@ def convert_bank(input_dir, output_dir, *, sample_ids=None, rate=256., codecs=("
     """Write new schema2 banks; fixed-k codecs are evaluated, never silently rejected."""
     original=Path(input_dir).resolve(); destination=Path(output_dir).resolve()
     bank=read_bank(original)
-    if rate not in (200.,256.):
-        raise ValueError("Training view rate must be 200 or 256 Hz")
+    if rate not in (128.,200.,256.):
+        raise ValueError("Training view rate must be 128, 200 or 256 Hz")
     codecs=list(codecs); ranks=list(ranks)
     if not codecs or len(set(codecs))!=len(codecs) or set(codecs)-{'dense','int16','lowrank'}:
         raise ValueError("Choose unique dense/int16/lowrank codecs")
@@ -244,7 +244,7 @@ def main():
     parser.add_argument('--input-bank',type=Path,required=True)
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--sample-ids',nargs='+')
-    parser.add_argument('--rate',type=float,choices=[200.,256.],default=256.)
+    parser.add_argument('--rate',type=float,choices=[128.,200.,256.],default=256.)
     parser.add_argument('--codecs',nargs='+',choices=['dense','int16','lowrank'],default=['dense','int16','lowrank'])
     parser.add_argument('--ranks',nargs='+',type=int,default=[8,16,32])
     parser.add_argument('--protection',choices=['auto','configured','events'],default='auto')

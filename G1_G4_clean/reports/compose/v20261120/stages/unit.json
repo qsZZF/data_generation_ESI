@@ -1,0 +1,291 @@
+{
+ "lbo_orthogonality": {
+  "passed": true,
+  "value": 8.659739592076221e-15,
+  "threshold": 1e-06
+ },
+ "lbo_eigenvalues": {
+  "passed": true,
+  "value": 3.1337108771044403e-16,
+  "threshold": 1e-08,
+  "min_eigenvalue_step": 7.926404721182029e-06,
+  "max_eigenvalue_mm2": [
+   0.08433954792446376,
+   0.08397621036993715
+  ]
+ },
+ "hierarchy": {
+  "passed": true,
+  "value": 16.322581685704286,
+  "threshold": null,
+  "nested": {
+   "fs2_is_first_vertices_of_fs5": true,
+   "fs3_is_first_vertices_of_fs5": true,
+   "fs4_is_first_vertices_of_fs5": true
+  },
+  "max_parent_angle_deg": {
+   "fs3_to_fs2": 9.352150413483884,
+   "fs4_to_fs3": 4.72284802309514,
+   "fs5_to_fs4": 2.368794233985317
+  }
+ },
+ "background_spatial_spectrum": {
+  "passed": true,
+  "value": 0.0018730647683622426,
+  "threshold": 0.1,
+  "cases": [
+   {
+    "passed": true,
+    "value": -0.0018730647683622426,
+    "threshold": 0.1,
+    "slope": -1.0018730647683622,
+    "beta": 1.0,
+    "ell0_mm": 47.57458043256978,
+    "draws": 200,
+    "max_abs_log_variance_error": 0.08029278368012593
+   },
+   {
+    "passed": true,
+    "value": -0.0014534150271492408,
+    "threshold": 0.1,
+    "slope": -2.5014534150271492,
+    "beta": 2.5,
+    "ell0_mm": 69.37556433257085,
+    "draws": 200,
+    "max_abs_log_variance_error": 0.08029278368012616
+   },
+   {
+    "passed": true,
+    "value": -0.0016086453110659704,
+    "threshold": 0.1,
+    "slope": -4.001608645311066,
+    "beta": 4.0,
+    "ell0_mm": 58.61912285554514,
+    "draws": 200,
+    "max_abs_log_variance_error": 0.08029278368012616
+   }
+  ]
+ },
+ "background_temporal_spectrum": {
+  "passed": true,
+  "value": 0.03568030717561621,
+  "threshold": 0.15,
+  "cases": [
+   {
+    "passed": true,
+    "value": 0.02658031247913295,
+    "threshold": 0.15,
+    "fitted_exponent": 0.526580312479133,
+    "alpha": 0.5,
+    "n_series": 200,
+    "band_hz": [
+     2.0,
+     40.0
+    ]
+   },
+   {
+    "passed": true,
+    "value": 0.02878466553301684,
+    "threshold": 0.15,
+    "fitted_exponent": 1.0287846655330168,
+    "alpha": 1.0,
+    "n_series": 200,
+    "band_hz": [
+     2.0,
+     40.0
+    ]
+   },
+   {
+    "passed": true,
+    "value": 0.031813281755513456,
+    "threshold": 0.15,
+    "fitted_exponent": 1.5318132817555135,
+    "alpha": 1.5,
+    "n_series": 200,
+    "band_hz": [
+     2.0,
+     40.0
+    ]
+   },
+   {
+    "passed": true,
+    "value": 0.03568030717561621,
+    "threshold": 0.15,
+    "fitted_exponent": 2.035680307175616,
+    "alpha": 2.0,
+    "n_series": 200,
+    "band_hz": [
+     2.0,
+     40.0
+    ]
+   }
+  ]
+ },
+ "footprint_width": {
+  "passed": true,
+  "value": [
+   0.9175225286624998,
+   0.9220469920071633,
+   0.9169986333113493
+  ],
+  "threshold": [
+   0.85,
+   1.15
+  ],
+  "cases": [
+   {
+    "passed": null,
+    "value": 0.962965824280335,
+    "threshold": [
+     0.85,
+     1.15
+    ],
+    "sigma_mm": 3.0,
+    "gated": false,
+    "p10": 0.8446844739913695,
+    "p90": 1.1015695565328252,
+    "n_centres": 50
+   },
+   {
+    "passed": null,
+    "value": 0.9101339409899434,
+    "threshold": [
+     0.85,
+     1.15
+    ],
+    "sigma_mm": 5.0,
+    "gated": false,
+    "p10": 0.839632689478821,
+    "p90": 0.9768130061136063,
+    "n_centres": 50
+   },
+   {
+    "passed": true,
+    "value": 0.9175225286624998,
+    "threshold": [
+     0.85,
+     1.15
+    ],
+    "sigma_mm": 10.0,
+    "gated": true,
+    "p10": 0.8583212962855424,
+    "p90": 0.9563379315769412,
+    "n_centres": 50
+   },
+   {
+    "passed": true,
+    "value": 0.9220469920071633,
+    "threshold": [
+     0.85,
+     1.15
+    ],
+    "sigma_mm": 20.0,
+    "gated": true,
+    "p10": 0.8463727968661433,
+    "p90": 0.9654563758745064,
+    "n_centres": 50
+   },
+   {
+    "passed": true,
+    "value": 0.9169986333113493,
+    "threshold": [
+     0.85,
+     1.15
+    ],
+    "sigma_mm": 40.0,
+    "gated": true,
+    "p10": 0.7949127975048367,
+    "p90": 0.9824554027253858,
+    "n_centres": 50
+   }
+  ],
+  "mean_vertex_spacing_mm": 3.0941491647012658
+ },
+ "reproducibility": {
+  "passed": true,
+  "value": 0,
+  "threshold": 0,
+  "checked": [
+   "compose_full",
+   "compose_indep",
+   "background_only",
+   "local_only",
+   "sharp_background",
+   "irregular_local",
+   "inverted_scale",
+   "G1"
+  ],
+  "mismatched": [],
+  "parallel_vs_serial_mismatched": []
+ },
+ "reconstruction": {
+  "passed": true,
+  "value": 0.0,
+  "threshold": 1e-06
+ },
+ "forward_consistency": {
+  "passed": true,
+  "value": 2.590868654808543e-08,
+  "threshold": 1e-05
+ },
+ "g1_g4_regression": {
+  "passed": true,
+  "value": 0,
+  "threshold": 0,
+  "generators": {
+   "G1_plain": {
+    "n_arrays": 13,
+    "identical": true,
+    "mismatched": []
+   },
+   "G1_recipe": {
+    "n_arrays": 52,
+    "identical": true,
+    "mismatched": []
+   },
+   "G2_legacy": {
+    "n_arrays": 2,
+    "identical": true,
+    "mismatched": []
+   },
+   "G3_tvb": {
+    "n_arrays": 2,
+    "identical": true,
+    "mismatched": []
+   },
+   "G4_jr": {
+    "n_arrays": 2,
+    "identical": true,
+    "mismatched": []
+   }
+  },
+  "file_manifest": {
+   "added": [
+    "Simulation_Compose/README.md",
+    "Simulation_Compose/__init__.py",
+    "Simulation_Compose/checks.py",
+    "Simulation_Compose/compose.default.yaml",
+    "Simulation_Compose/compose.py",
+    "Simulation_Compose/config.py",
+    "Simulation_Compose/diagnostics.py",
+    "Simulation_Compose/fields.py",
+    "Simulation_Compose/figures.py",
+    "Simulation_Compose/geometry.py",
+    "Simulation_Compose/runner.py",
+    "Simulation_Compose/slots.py",
+    "Simulation_Compose/storage.py",
+    "Simulation_Compose/timecourses.py",
+    "scripts/compose_regression.py",
+    "scripts/prepare_compose_geometry.py",
+    "scripts/prepare_compose_timecourses.py",
+    "scripts/run_compose_checks.py",
+    "tests/test_compose.py"
+   ],
+   "removed": [],
+   "modified": [
+    "requirements.txt"
+   ]
+  }
+ },
+ "stage_seconds": 101.3271513003856
+}

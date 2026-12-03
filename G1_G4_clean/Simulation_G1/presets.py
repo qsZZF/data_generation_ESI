@@ -26,8 +26,9 @@ def make_g1_config(preset, *, resource_root=None, **overrides):
     if preset != 'rest_lbo':
         spectral.update(network_path=NETWORK_PATH, network_indices=[3,5,6])
     if preset == 'erp_network':
+        # ROI ratio 8 (+9 dB): ratio 2 left the ERP weaker than the background over most of the cortex.
         spectral.update(scenario='erp', erp_spatial_mode='geodesic',
-            erp_local_width_mm=35., erp_roi_power_ratio=2., erp_component_interval_s=.2,
+            erp_local_width_mm=35., erp_roi_power_ratio=8., erp_component_interval_s=.2,
             erp_secondary_gain=.2, event_onset_s=.2, erp_latency_s=.15,
             erp_width_s=.06, erp_latency_jitter_s=.015,
             temporal_exponent=1.2, alpha_power_ratio=.5)

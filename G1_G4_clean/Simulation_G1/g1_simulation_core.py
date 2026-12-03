@@ -71,6 +71,10 @@ class G1SimulationConfig:
     sensor_snr_db: float | None = 10.0
     sensor_snr_mode: str = "active_rms"
     sensor_snr_clip_quantile: float = 0.95
+    # Signal side of the sensor SNR. 'foreground': the projected true activity (source foreground)
+    # vs. measurement noise, so the projected source background never counts as signal.
+    # 'total' (legacy): the whole clean sensor signal, foreground + projected background.
+    sensor_snr_reference: str = 'foreground'
     real_noise_id: str | None = None
     real_noise_registry: str | None = None
     real_noise_record_id: str | None = None
@@ -98,12 +102,71 @@ class G1SimulationConfig:
     spectral: dict[str, Any] = field(default_factory=dict)
     multiscale: dict[str, Any] = field(default_factory=dict)
     source_background_multiscale: dict[str, Any] = field(default_factory=dict)
+    # 'rms': each ROI waveform is scaled to its 'amplitude' parameter in AC RMS, so relative
+    # patch strength is amplitude*patch_gain rather than an accident of the waveform family.
+    roi_normalization: str = 'none'
+    # 'global': source_snr_db compares whole-cortex, whole-epoch mean power (legacy).
+    # 'local_active': area-weighted power on the patch supports during the samples where the
+    # foreground is active, so the background level no longer depends on patch size or duty cycle.
+    # 'summed_active': area-summed foreground power (patch supports) / area-summed background power
+    # over the whole cortex, both in the same active window. Because the sensors see the whole
+    # cortex, this keeps the patch above the background at the scalp; the local contrast on the
+    # patch is then a diagnostic only (local_contrast_db). See DATA_GENERATION_PLAN.md section 2.3.
+    source_snr_mode: str = 'global'
+    # Second, spatially very smooth whole-cortex background from the lowest LBO modes. Its SNR is
+    # total (area-summed) active foreground power / total whole-cortex power of this field, in the
+    # same active window. None = bound to local_active: enabled with snr_db=source_snr_db and
+    # GLOBAL_BACKGROUND_MODES whenever local_active uses a spectral_rest background. {} disables it.
+    # Under summed_active None means off: the main background already uses this summed definition.
+    # A dict {'n_modes': int, 'snr_db': float} enables it; a missing snr_db binds to source_snr_db.
+    source_global_background: dict[str, Any] | None = None
+
+    def resolved_global_background(self) -> dict[str, Any] | None:
+        """Effective smooth global background settings, or None when it is off."""
+        settings = self.source_global_background
+        if settings is None:
+            if (self.source_snr_mode != 'local_active' or self.source_background_type != 'spectral_rest'
+                    or self.source_snr_db is None):
+                return None
+            settings = {}
+        elif not settings:
+            return None
+        return dict(snr_db=float(settings.get('snr_db', self.source_snr_db)),
+                    n_modes=int(settings.get('n_modes', GLOBAL_BACKGROUND_MODES)),
+                    bound_to_source_snr='snr_db' not in settings)
 
     def validate_recipe(self) -> None:
         """Validate opt-in replay fields without changing legacy RNG behavior."""
         baseline_sample_count(self.baseline_duration_s, self.srate)
+        if self.roi_normalization not in ('none', 'rms'):
+            raise ValueError('roi_normalization must be none or rms')
+        if self.source_snr_mode not in SOURCE_SNR_MODES:
+            raise ValueError(f'source_snr_mode must be one of {SOURCE_SNR_MODES}')
+        if self.source_snr_mode != 'global' and self.source_model != 'patch':
+            raise ValueError(f'{self.source_snr_mode} source SNR requires patch foregrounds')
+        if (self.source_snr_mode != 'global' and self.source_snr_db is not None
+                and self.source_snr_db < MIN_LOCAL_SOURCE_SNR_DB):
+            raise ValueError(f'{self.source_snr_mode} source_snr_db must be >= {MIN_LOCAL_SOURCE_SNR_DB} dB; '
+                             'below that the background masks the patch activity')
+        if self.source_global_background is not None and not isinstance(self.source_global_background, dict):
+            raise ValueError('source_global_background must be None or a dictionary')
+        if self.source_global_background:
+            settings = self.source_global_background
+            if set(settings) - {'snr_db', 'n_modes'}:
+                raise ValueError('source_global_background takes optional snr_db and n_modes')
+            snr = settings.get('snr_db', self.source_snr_db)
+            if (snr is None or isinstance(snr, (bool, np.bool_))
+                    or not isinstance(snr, (int, float, np.integer, np.floating)) or not np.isfinite(snr)):
+                raise ValueError('source_global_background needs a finite snr_db or a source_snr_db to bind to')
+            modes = settings.get('n_modes', GLOBAL_BACKGROUND_MODES)
+            if isinstance(modes, (bool, np.bool_)) or not isinstance(modes, (int, np.integer)) or modes < 1:
+                raise ValueError('source_global_background n_modes must be a positive integer')
+            if self.source_background_type != 'spectral_rest':
+                raise ValueError('source_global_background requires the spectral_rest background (its LBO basis)')
         if self.sensor_snr_mode not in ('global_rms', 'robust_global_rms', 'active_rms'):
             raise ValueError('Unknown sensor_snr_mode')
+        if self.sensor_snr_reference not in SENSOR_SNR_REFERENCES:
+            raise ValueError(f'sensor_snr_reference must be one of {SENSOR_SNR_REFERENCES}')
         if (isinstance(self.sensor_snr_clip_quantile, (bool, np.bool_))
                 or not np.isfinite(self.sensor_snr_clip_quantile)
                 or not .5 <= self.sensor_snr_clip_quantile <= .999):
@@ -274,6 +337,37 @@ def coordinate_unit_scale_to_mm(vertices: Array) -> float:
     return 1000.0 if float(np.max(np.abs(vertices))) < 10.0 else 1.0
 
 
+# Waveforms with an off state: exactly zero outside their events.
+EVENT_WAVEFORMS = frozenset({'erp', 'gaussian_pulse', 'spike'})
+FOREGROUND_CENTERING = ('event patches (erp, gaussian_pulse, spike) not demeaned, exactly zero outside their events; '
+                        'ongoing patches demeaned per vertex; background demeaned per segment (baseline, event); '
+                        'sensor data not demeaned')
+
+
+def _unit_rms(signal: Array) -> Array:
+    signal = np.asarray(signal, dtype=float)
+    return signal / max(float(np.sqrt(np.mean(signal ** 2))), 1e-12)
+
+
+def flush_negligible(field: Array, relative: float = 1e-9) -> Array:
+    """Set values below `relative` x peak to exactly zero, in place.
+
+    An uncentered evoked foreground decays to ~1e-200 of its peak far from the event; in float32 those
+    tails become subnormal and lose relative precision under scaling, so they are stored as zero.
+    """
+    peak = float(np.max(np.abs(field), initial=0))
+    if peak > 0:
+        field[np.abs(field) < relative * peak] = 0
+    return field
+
+
+def _center_segments(field: Array, baseline_samples: int) -> None:
+    """Demean the baseline and event segments of a joint background separately, in place."""
+    for part in (field[:, :baseline_samples], field[:, baseline_samples:]):
+        if part.shape[1]:
+            part -= part.mean(axis=1, keepdims=True)
+
+
 def _as_list(value: float | list[float], length: int) -> list[float]:
     if isinstance(value, list):
         if len(value) == length:
@@ -318,6 +412,19 @@ def grow_patch_by_area(
     return np.asarray(patch, dtype=int)
 
 
+WHITE_FLOOR_REFERENCE_HZ = 40.0
+# local_active source SNR: smoothing of the region power and the active-sample threshold.
+LOCAL_SNR_SMOOTHING_S = 0.05
+LOCAL_SNR_ACTIVE_FRACTION = 0.1
+GLOBAL_BACKGROUND_MODES = 16
+# Below this source SNR (local_active or summed_active) the background masks the patch activity.
+MIN_LOCAL_SOURCE_SNR_DB = 5.0
+SENSOR_SNR_REFERENCES = ('foreground', 'total')
+SOURCE_SNR_MODES = ('global', 'local_active', 'summed_active')
+_NETWORK_SPECTRAL_KEYS = ('network_path', 'network_sha256', 'network_indices', 'rhythm_network_indices',
+                          'rhythm_network_fraction', 'network_lateralization')
+
+
 class TimeSeriesGenerator:
     def __init__(self, srate: float, time_window: tuple[float, float], rng: np.random.Generator):
         self.srate = float(srate)
@@ -344,6 +451,17 @@ class TimeSeriesGenerator:
         signal = np.real(np.fft.ifft(full))
         return signal[:n_samples]
 
+    @staticmethod
+    def _white_floor_power(aperiodic_power: Array, freqs: Array, white_floor: float) -> float:
+        """Flat floor power for a relative ``white_floor``.
+
+        ``white_floor`` is the floor as a fraction of the aperiodic power at 40 Hz (Nyquist if lower).
+        It used to be added as raw power, where typical values (0.02-0.2) exceeded the 1/f part above
+        ~10 Hz and roughly halved the fitted 2-40 Hz exponent.
+        """
+        reference = min(WHITE_FLOOR_REFERENCE_HZ, float(freqs[-1]))
+        return float(white_floor) * float(np.interp(reference, freqs[1:], aperiodic_power[1:]))
+
     def aperiodic_noise(
         self,
         n_samples: int | None = None,
@@ -358,7 +476,7 @@ class TimeSeriesGenerator:
         freqs = np.fft.rfftfreq(n_fft, d=1.0 / self.srate)
         spectral_power = 1.0 / (freqs + low_freq_knee_hz) ** exponent
         spectral_power[0] = 0.0
-        spectral_amplitude = np.sqrt(spectral_power + white_floor)
+        spectral_amplitude = np.sqrt(spectral_power + self._white_floor_power(spectral_power, freqs, white_floor))
         spectral_amplitude *= self.rng.lognormal(mean=0.0, sigma=0.20, size=len(freqs))
         phases = np.exp(1j * 2.0 * np.pi * self.rng.random(len(freqs)))
         spectrum = spectral_amplitude * phases
@@ -390,7 +508,8 @@ class TimeSeriesGenerator:
             power = np.power(np.maximum(freqs, 1.0 / (n_fft / self.srate)), -float(exponent))
         else:
             power = 1.0 / (float(knee_hz) + np.power(freqs, float(exponent)))
-        power = np.power(10.0, float(offset)) * power + float(white_floor)
+        power = np.power(10.0, float(offset)) * power
+        power = power + self._white_floor_power(power, freqs, white_floor)
         power[0] = 0.0
         coeff = self.rng.standard_normal(len(freqs)) + 1j * self.rng.standard_normal(len(freqs))
         spectrum = coeff * np.sqrt(np.maximum(power, 0.0) / 2.0)
@@ -418,12 +537,13 @@ class TimeSeriesGenerator:
             log_power = float(offset) - float(exponent) * np.log10(safe_freqs)
         else:
             log_power = float(offset) - np.log10(float(knee_hz) + np.power(safe_freqs, float(exponent)))
+        floor = self._white_floor_power(np.power(10.0, log_power), freqs, white_floor)
         for peak in peaks or []:
             center = float(peak.get("center_hz", peak.get("center", 10.0)))
             bandwidth = max(float(peak.get("bandwidth_hz", peak.get("bandwidth", 2.0))), 1e-6)
             height = float(peak.get("height", peak.get("power", 0.5)))
             log_power += height * np.exp(-((freqs - center) ** 2) / (2.0 * bandwidth**2))
-        power = np.power(10.0, log_power) + float(white_floor)
+        power = np.power(10.0, log_power) + floor
         power[0] = 0.0
         coeff = self.rng.standard_normal(len(freqs)) + 1j * self.rng.standard_normal(len(freqs))
         spectrum = coeff * np.sqrt(np.maximum(power, 0.0) / 2.0)
@@ -782,7 +902,7 @@ class TimeSeriesGenerator:
         freqs = np.fft.rfftfreq(n_fft, d=1.0 / self.srate)
         amp = 1.0 / np.power(freqs + low_freq_knee_hz, exponent / 2.0)
         amp[0] = 0.0
-        amp = np.sqrt(amp**2 + white_floor)
+        amp = np.sqrt(amp**2 + self._white_floor_power(amp**2, freqs, white_floor))
         phases = np.exp(1j * 2.0 * np.pi * self.rng.random(len(freqs)))
         spectrum = amp * phases
         spectrum[0] = 0.0
@@ -942,21 +1062,29 @@ class G1SourceSimulator:
         patch_gains = (np.asarray(config.patch_gains, dtype=float) if config.patch_gains is not None
                        else streams.get("gain", rng).uniform(0.9, 1.1, len(seeds)))
         spatial_metadata = []
+        event_patches = self._event_patches(config, len(seeds))
         for idx, vertices in enumerate(patch_indices):
             area = float(self.vertex_area_coord2[vertices].sum() * self.coord_to_mm**2)
             hops = patch_hop_order(vertices, int(seeds[idx]), self.vert_conn)
             weights, details = spatial_envelope(patch_weights[idx], np.arange(ts.n_time)/config.srate,
                 config.spatial, area_mm2=area, hop_order=hops)
-            source[vertices, :] = (weights * (roi_signals[idx] * patch_gains[idx])[None, :]).astype(np.float32)
+            rows = weights * (roi_signals[idx] * patch_gains[idx])[None, :]
+            # Event patches (ERP, pulse, spike) keep their zero baseline: a temporal demean would leave a
+            # constant -mean offset on every inactive sample. Ongoing activity has no off state; it is
+            # centered per vertex, which also removes the DC that dynamic spatial envelopes introduce.
+            if not event_patches[idx]:
+                rows = rows - rows.mean(axis=1, keepdims=True)
+            source[vertices, :] = rows.astype(np.float32)
             spatial_metadata.append(details)
-
-        # Dynamic envelopes can introduce DC; calibrate background to the exported AC signal.
-        source -= source.mean(axis=1, keepdims=True)
+        flush_negligible(source)
         foreground_power = None
         foreground_source = None
         source_background = None
         baseline_background = None
         background_details = None
+        local = None
+        global_details = None
+        primary_background = None
         if config.source_snr_db is not None and config.source_background_type is not None:
             foreground_source = source.copy()
             foreground_power = float(np.mean(source.astype(float)**2))
@@ -964,6 +1092,10 @@ class G1SourceSimulator:
             background_ts = (TimeSeriesGenerator(config.srate, config.time_window, background_rng)
                              if config.component_seeds is not None else ts)
             baseline_samples = baseline_sample_count(config.baseline_duration_s, config.srate)
+            local = (self._local_active_region(foreground_source, patch_indices, config.srate)
+                     if config.source_snr_mode != 'global' else None)
+            if local is not None:
+                local['summed'] = config.source_snr_mode == 'summed_active'
             if config.source_background_type == 'spectral_rest':
                 try:
                     from .spectral import generate_rest_background
@@ -979,10 +1111,14 @@ class G1SourceSimulator:
                     multiscale=config.source_background_multiscale, components=components)
                 event_field[~self.cortex_mask] = 0
                 baseline_field[~self.cortex_mask] = 0
-                background_power = float(np.mean(event_field ** 2))
-                if foreground_power <= 0 or background_power <= 0:
+                event_field -= event_field.mean(axis=1, keepdims=True)
+                baseline_field -= baseline_field.mean(axis=1, keepdims=True)
+                reference_power = foreground_power if local is None else self._snr_power(foreground_source, local)
+                background_power = (float(np.mean(event_field ** 2)) if local is None
+                                    else self._snr_power(event_field, local))
+                if reference_power <= 0 or background_power <= 0:
                     raise ValueError('Foreground and spectral background must have positive power')
-                gain = float(np.exp(.5 * (np.log(foreground_power) - np.log(background_power))
+                gain = float(np.exp(.5 * (np.log(reference_power) - np.log(background_power))
                                     - np.log(10) * config.source_snr_db / 20))
                 if not np.isfinite(gain) or gain <= 0:
                     raise ValueError('Source SNR exceeds numerical scaling range')
@@ -998,11 +1134,33 @@ class G1SourceSimulator:
                 joint_background = self._make_source_background(
                     source, background_ts, background_rng, config.source_background_type,
                     config.source_snr_db, baseline_samples=baseline_samples)
+                _center_segments(joint_background, baseline_samples)
+                if local is not None:
+                    event_power = self._snr_power(joint_background[:, baseline_samples:], local)
+                    if event_power <= 0:
+                        raise ValueError('Source background has no power on the active patch region')
+                    joint_background *= np.sqrt(self._snr_power(foreground_source, local)
+                                                / event_power / 10.0 ** (config.source_snr_db / 10.0))
+            primary_background = joint_background[:, baseline_samples:].copy()
+            if local is not None:
+                # Measured before export normalization rescales foreground_source in place.
+                local['realized_snr_db'] = float(10*np.log10(self._snr_power(foreground_source, local)
+                                                             / self._snr_power(primary_background, local)))
+                local['local_contrast_db'] = float(10*np.log10(self._region_power(foreground_source, local)
+                                                               / self._region_power(primary_background, local)))
+            global_settings = config.resolved_global_background()
+            if global_settings is not None:
+                region = local if local is not None else dict(
+                    vertices=np.unique(np.concatenate([np.asarray(p, dtype=int) for p in patch_indices])),
+                    active=np.ones(foreground_source.shape[1], dtype=bool))
+                joint_background, global_details = self._add_global_background(
+                    config, global_settings, joint_background, foreground_source, region,
+                    background_seed, baseline_samples)
+                _center_segments(joint_background, baseline_samples)
             baseline_background = joint_background[:, :baseline_samples].astype(np.float32)
             source_background = joint_background[:, baseline_samples:]
             source += source_background.astype(np.float32)
 
-        source -= source.mean(axis=1, keepdims=True)
         source_scale = 1.0
         if config.normalize_source:
             source_scale = max(float(np.max(np.abs(source))), 1e-12)
@@ -1010,7 +1168,6 @@ class G1SourceSimulator:
 
         exported_background = None
         if foreground_source is not None:
-            foreground_source -= foreground_source.mean(axis=1, keepdims=True)
             foreground_source /= source_scale
             # The residual includes float32 addition/normalization rounding in the actual source.
             exported_background = source.astype(float) - foreground_source.astype(float)
@@ -1022,14 +1179,38 @@ class G1SourceSimulator:
                          hop_order=details["hop_order"], spatial_dynamics=details,
                          spatial_weights_role="base_before_temporal_envelope")
         meta.update(foreground_overlap_policy="disjoint_full_supports",
-                    spatial_transform_order="patch_envelope_then_temporal_demean_then_background_snr_then_optional_global_normalization",
-                    source_snr_definition="whole-mesh mean vertex power after temporal demeaning")
+                    spatial_transform_order="patch_envelope_then_background_snr_then_optional_global_normalization",
+                    temporal_centering=FOREGROUND_CENTERING,
+                    source_snr_definition=("whole-mesh mean vertex power (foreground not demeaned)"
+                        if config.source_snr_mode == 'global' else
+                        "area-weighted mean power on the union of patch supports during active foreground samples"
+                        " (50 ms smoothed region power >= 10% of its maximum)"
+                    if config.source_snr_mode == 'local_active' else
+                        "area-summed foreground power on the patch supports / area-summed background power over the"
+                        " whole cortex, during active foreground samples (50 ms smoothed region power >= 10% of its maximum)"))
         if background_details is not None:
             meta['source_background_metadata'] = background_details
         if source_background is not None and foreground_power > 0:
-            noise_power = float(np.mean(source_background**2))
-            meta["realized_source_snr_db"] = (float(10*np.log10(foreground_power/noise_power))
-                                                if noise_power > 0 else None)
+            # Realized SNR uses the calibrated background; the optional smooth global field is reported separately.
+            if local is None:
+                primary_power = float(np.mean(primary_background**2))
+                meta["realized_source_snr_db"] = (float(10*np.log10(foreground_power/primary_power))
+                                                    if primary_power > 0 else None)
+            else:
+                meta["source_snr_metric"] = config.source_snr_mode
+                meta["realized_source_snr_db"] = local['realized_snr_db']
+                # Same key for both active-window modes; local_contrast_db is the patch-support ratio
+                # (the controlled quantity under local_active, a diagnostic under summed_active).
+                meta["local_source_snr_region"] = dict(n_vertices=int(len(local['vertices'])),
+                    area_mm2=float(local['area'].sum()*self.coord_to_mm**2),
+                    active_samples=int(local['active'].sum()), n_samples=int(local['active'].size),
+                    local_contrast_db=local['local_contrast_db'],
+                    whole_mesh_snr_db=float(10*np.log10(foreground_power/float(np.mean(primary_background**2)))))
+            total_power = float(np.mean(source_background**2))
+            meta["whole_mesh_snr_vs_total_background_db"] = (float(10*np.log10(foreground_power/total_power))
+                                                               if total_power > 0 else None)
+            if global_details is not None:
+                meta['source_global_background_metadata'] = global_details
         source, exported_background, baseline_background = self._physical_source_amplitude(
             config, source, exported_background, baseline_background, meta)
         if components:
@@ -1112,8 +1293,9 @@ class G1SourceSimulator:
             source_background = None
             if source_components is not None:
                 source_components.clear()
+        # No temporal demean: the background is already zero-mean per segment, and the evoked
+        # foreground keeps its zero baseline (like baseline-corrected EEG), so clean = L @ source exactly.
         clean = self.leadfield @ source
-        clean = clean - clean.mean(axis=1, keepdims=True)
         average_reference = config.average_reference and config.modality.upper() == "EEG"
         if average_reference:
             clean -= clean.mean(axis=0, keepdims=True)
@@ -1129,6 +1311,9 @@ class G1SourceSimulator:
             if average_reference:
                 baseline_sensor -= baseline_sensor.mean(axis=0, keepdims=True)
         meta["reference_mode"] = "average" if average_reference else "as_supplied"
+        # Sensor SNR signal: the true activity only, unless the legacy total-clean reference is requested.
+        snr_signal = (clean - background_sensor if config.sensor_snr_reference == 'foreground'
+                      and background_sensor is not None else clean)
         if config.real_noise_registry:
             if real_sensor_noise is not None:
                 raise ValueError('Provide registered noise or a bare array, not both')
@@ -1190,6 +1375,7 @@ class G1SourceSimulator:
                 clip_quantile=config.sensor_snr_clip_quantile,
                 real_sensor_noise=real_sensor_noise,
                 average_reference=average_reference,
+                reference_signal=snr_signal,
             )
             baseline_metadata.update(noise_info)
         peak_scale = 1.0
@@ -1208,6 +1394,7 @@ class G1SourceSimulator:
             sensor = sensor / scale
             clean = clean / scale
             noise = noise / scale
+            snr_signal = snr_signal / scale
             baseline_sensor /= scale
             if background_sensor is not None:
                 background_sensor /= scale
@@ -1217,13 +1404,14 @@ class G1SourceSimulator:
         meta["clean_sensor_power"] = float(np.mean(clean**2))
         meta["noise_sensor_power"] = float(np.mean(noise**2))
         meta["sensor_snr_mode"] = config.sensor_snr_mode
+        meta["sensor_snr_reference"] = config.sensor_snr_reference
         power_floor = np.finfo(float).tiny
         noise_log_power = np.log10(max(float(np.mean(noise**2)), power_floor))
         meta["realized_sensor_snr_db"] = float(10.0 * (np.log10(max(float(np.mean(clean**2)), power_floor)) - noise_log_power))
         meta["realized_sensor_snr_reference_db"] = float(
             10.0
             * (
-                np.log10(max(self._snr_reference_power(clean, config.sensor_snr_mode, config.sensor_snr_clip_quantile), power_floor))
+                np.log10(max(self._snr_reference_power(snr_signal, config.sensor_snr_mode, config.sensor_snr_clip_quantile), power_floor))
                 - noise_log_power
             )
         )
@@ -1286,7 +1474,11 @@ class G1SourceSimulator:
             return float(10*(np.log10(a)-np.log10(b))) if a>0 and b>0 else None
         target_gfp=np.sqrt(np.mean(fg_sensor**2,axis=0))
         target_threshold=float(np.quantile(target_gfp,config.sensor_snr_clip_quantile))
-        target_window=target_gfp >= target_threshold
+        try:
+            from .quality import active_window_mask
+        except ImportError:
+            from quality import active_window_mask
+        target_window=active_window_mask(target_gfp,config.sensor_snr_clip_quantile)
         mixed_units=config.amplitude_mode=='physical' and len(set(physical_settings['sensor_units']))>1
         active_power=float(np.mean(fg_sensor[:,target_window]**2))
         nuisance_power=float(np.mean(nuisance**2))
@@ -1295,10 +1487,13 @@ class G1SourceSimulator:
         meta.update(supervision_target='source_foreground',
             source_total_definition='source_foreground + source_background; source is a source_total alias',
             source_temporal_representation='per_vertex_event_mean_removed',
-            sensor_snr_reference_definition='selected clean-signal reference power / whole-event measurement-noise power',
+            sensor_snr_reference_definition=(
+                'selected true-activity (foreground sensor) reference power / whole-event measurement-noise power'
+                if config.sensor_snr_reference == 'foreground'
+                else 'selected clean-signal (foreground + projected background) reference power / whole-event measurement-noise power'),
             sensor_snr_calibration_definition=(
                 'no requested SNR; fixed sensor-noise amplitude independent of target' if config.amplitude_mode=='physical'
-                else f'10log10({config.sensor_snr_mode} total-clean reference power / GLOBAL event measurement-noise power); baseline shares event-calibrated gain'),
+                else f'10log10({config.sensor_snr_mode} {config.sensor_snr_reference} reference power / GLOBAL event measurement-noise power); baseline shares event-calibrated gain'),
             effective_target_snr_db=None if mixed_units else power_snr(fg_sensor,nuisance),
             effective_target_global_snr_db=None if mixed_units else power_snr(fg_sensor,nuisance),
             effective_target_active_snr_db=None if mixed_units else active_reference_snr,
@@ -1585,7 +1780,14 @@ class G1SourceSimulator:
                 waveform_rng = np.random.default_rng(np.random.SeedSequence([config.component_seeds["waveform"], idx]))
                 waveform_ts = TimeSeriesGenerator(config.srate, config.time_window, waveform_rng)
             kind, params = config.waveform_params[idx % len(config.waveform_params)]
-            base.append(waveform_ts.waveform(kind, params))
+            wave = np.asarray(waveform_ts.waveform(kind, params), dtype=float)
+            if config.roi_normalization == 'rms':
+                # Families differ by ~50 dB in raw RMS. Scale only (no shift), so pre-onset zeros stay zero.
+                std = float(np.std(wave))
+                if std <= 1e-12:
+                    raise ValueError(f"Waveform {idx} ({kind}) is constant; it cannot be RMS-normalized")
+                wave = wave * (abs(float(params.get("amplitude", 1.0))) / std)
+            base.append(wave)
         base = np.asarray(base, dtype=float)
         if mode == "synchronous":
             return np.repeat(base, n_roi, axis=0)
@@ -1593,7 +1795,9 @@ class G1SourceSimulator:
             return base
         if mode == "correlated":
             corr = self._correlation_matrix(config.coupling, n_roi)
-            whitened = np.asarray([self._standardize(row) for row in base])
+            # Event rows are scaled by RMS without a shift, so their pre-onset zeros survive the mixing.
+            standardize = (_unit_rms if all(self._event_patches(config, n_roi)) else self._standardize)
+            whitened = np.asarray([standardize(row) for row in base])
             return np.linalg.cholesky(corr) @ whitened
         if mode == "causal":
             coupling = self._coupling_matrix(config.coupling, n_roi)
@@ -1606,6 +1810,82 @@ class G1SourceSimulator:
                 signals[:, time_idx] = coupling @ signals[:, time_idx - 1] + base[:, time_idx]
             return signals
         raise ValueError(f"Unsupported connectivity_mode: {config.connectivity_mode}")
+
+    @staticmethod
+    def _event_patches(config: G1SimulationConfig, n_roi: int) -> list[bool]:
+        """Per patch: True when its time course has an off state (only event waveforms feed it)."""
+        kinds = [str(kind).lower() for kind, _ in config.waveform_params]
+        mode = config.connectivity_mode.lower()
+        if mode in ('correlated', 'causal') and n_roi > 1:
+            used = {kinds[idx % len(kinds)] for idx in range(n_roi)}   # every patch mixes every row
+            return [used <= EVENT_WAVEFORMS] * n_roi
+        if mode == 'synchronous':
+            return [kinds[0] in EVENT_WAVEFORMS] * n_roi
+        return [kinds[idx % len(kinds)] in EVENT_WAVEFORMS for idx in range(n_roi)]
+
+    def _local_active_region(self, foreground: Array, patch_indices: list[Array], srate: float) -> dict[str, Array]:
+        """Patch-support vertices, their areas and the samples where the foreground is active."""
+        vertices = np.unique(np.concatenate([np.asarray(patch, dtype=int) for patch in patch_indices]))
+        area = np.asarray(self.vertex_area_coord2[vertices], dtype=float)
+        power = area @ (np.asarray(foreground[vertices], dtype=float) ** 2) / area.sum()
+        width = max(1, int(round(LOCAL_SNR_SMOOTHING_S * srate)))
+        smooth = np.convolve(power, np.ones(width) / width, mode='same')
+        if not np.any(smooth > 0):
+            raise ValueError('local_active source SNR requires a nonzero foreground')
+        active = smooth >= LOCAL_SNR_ACTIVE_FRACTION * smooth.max()
+        return dict(vertices=vertices, area=area, active=active)
+
+    def _snr_power(self, field: Array, region: dict[str, Array]) -> float:
+        """Source-SNR power of a field: patch-support mean (local_active) or whole-cortex sum (summed_active)."""
+        if region.get('summed'):
+            return self._area_energy(field, np.flatnonzero(self.cortex_mask), region['active'])
+        return self._region_power(field, region)
+
+    @staticmethod
+    def _region_power(field: Array, region: dict[str, Array]) -> float:
+        values = np.asarray(field[region['vertices']][:, region['active']], dtype=float)
+        return float(region['area'] @ np.mean(values ** 2, axis=1) / region['area'].sum())
+
+    def _area_energy(self, field: Array, vertices: Array, active: Array) -> float:
+        """Area-weighted sum over vertices of the mean power in the active samples."""
+        values = np.asarray(field[vertices][:, active], dtype=float)
+        return float(self.vertex_area_coord2[vertices] @ np.mean(values ** 2, axis=1))
+
+    def _add_global_background(self, config, settings_in, joint_background, foreground, region,
+                               background_seed, baseline_samples):
+        """Add a very smooth whole-cortex field from the lowest LBO modes.
+
+        SNR = total activated power (area-summed over the patch supports) / total power of this
+        field summed over the whole cortex, both in the active window. Summing over the whole
+        cortex spreads the field thinly, so it is weak at any single vertex.
+        """
+        try:
+            from .spectral import generate_rest_background
+        except ImportError:
+            from spectral import generate_rest_background
+        settings = {key: value for key, value in config.source_background_spectral.items()
+                    if key not in _NETWORK_SPECTRAL_KEYS}
+        n_modes = settings_in['n_modes']
+        settings.update(n_modes=n_modes, network_fraction=0.)
+        seed = int(np.random.SeedSequence([int(background_seed), 11]).generate_state(1)[0])
+        event, baseline, _ = generate_rest_background(
+            self, settings, srate=config.srate, time_window=config.time_window,
+            baseline_duration_s=config.baseline_duration_s, seed=seed, source_model='lbo')
+        event[~self.cortex_mask] = 0
+        baseline[~self.cortex_mask] = 0
+        cortex = np.flatnonzero(self.cortex_mask)
+        activated = self._area_energy(foreground, region['vertices'], region['active'])
+        power = self._area_energy(event, cortex, region['active'])
+        if power <= 0 or activated <= 0:
+            raise ValueError('Global background and foreground must have positive power')
+        snr_db = settings_in['snr_db']
+        gain = float(np.sqrt(activated / power / 10.0 ** (snr_db / 10.0)))
+        joint_background = joint_background + np.concatenate((baseline, event), axis=1) * gain
+        realized = float(10 * np.log10(activated / self._area_energy(event * gain, cortex, region['active'])))
+        return joint_background, dict(snr_db_requested=snr_db, snr_db_realized=realized, n_modes=n_modes,
+            bound_to_source_snr=settings_in['bound_to_source_snr'], gain=gain, seed=seed,
+            snr_definition='area-summed activated foreground power on the patch supports / area-summed power '
+                           'of this field over the whole cortex, both in the active window')
 
     @staticmethod
     def _correlation_matrix(coupling: float | list[float], n_roi: int) -> Array:
@@ -1738,9 +2018,11 @@ class G1SourceSimulator:
             clipped = np.clip(clean, -limit, limit)
             return float(np.mean(clipped**2))
         if mode == "active_rms":
-            global_field_power = np.sqrt(np.mean(clean**2, axis=0))
-            threshold = float(np.quantile(global_field_power, np.clip(clip_quantile, 0.5, 0.999)))
-            active = global_field_power >= threshold
+            try:
+                from .quality import active_window_mask
+            except ImportError:
+                from quality import active_window_mask
+            active = active_window_mask(np.sqrt(np.mean(clean**2, axis=0)), clip_quantile)
             return float(np.mean(clean[:, active] ** 2)) if np.any(active) else float(np.mean(clean**2))
         raise ValueError(f"Unsupported sensor_snr_mode: {mode}")
 
@@ -2072,6 +2354,8 @@ class G1ScenarioSampler:
                         "min_rel_amplitude": float(self.rng.uniform(0.05, 0.4)),
                     },
                     "amplitude": float(self.rng.uniform(0.5, 2.0)),
+                    # Drawn last so earlier draws are unchanged; without it every carrier is sin(2*pi*f*t).
+                    "base_phase_rad": float(self.rng.uniform(0.0, 2.0 * np.pi)),
                 },
             )
         if kind == "spike":

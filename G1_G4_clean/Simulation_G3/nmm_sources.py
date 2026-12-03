@@ -75,7 +75,8 @@ def _trajectory_id(config, profile):
 
 
 def resolve_trajectory(config: TVBSignalConfig, *, provider: str, atlas: str,
-                       bank_dir: Path, sample_id: str | None = None):
+                       bank_dir: Path, sample_id: str | None = None,
+                       anatomy_dir: str | Path | None = None, projection_path: str | Path | None = None):
     """Return regional source, zero-based clock and verified trajectory metadata.
 
     bank: requires an explicit stored ID. cache: an ID replays; otherwise the
@@ -90,7 +91,7 @@ def resolve_trajectory(config: TVBSignalConfig, *, provider: str, atlas: str,
         raise ValueError('bank provider requires an explicit sample_id')
     if provider == 'online' and sample_id is not None:
         raise ValueError('online provider does not accept a stored sample_id')
-    profile = get_atlas_profile(atlas)
+    profile = get_atlas_profile(atlas, anatomy_dir=anatomy_dir, projection_path=projection_path)
     bank_dir = Path(bank_dir).resolve()
     if sample_id is not None:
         return _verified_replay(bank_dir, sample_id, profile)
@@ -117,6 +118,8 @@ def resolve_trajectory(config: TVBSignalConfig, *, provider: str, atlas: str,
     config = replace(config, sample_id=identifier)
     plan = dict(atlas=atlas, projection_path=str(Path(profile['projection_path']).resolve()),
                 samples=[asdict(config)])
+    if anatomy_dir is not None:
+        plan['anatomy_dir'] = str(Path(anatomy_dir).resolve())
     # One shared producer owns all numerical/provenance checks; temporary online
     # banks also exercise exactly the same stored-format validation as cache.
     with TemporaryDirectory(prefix='nmm_trajectory_') as temporary:

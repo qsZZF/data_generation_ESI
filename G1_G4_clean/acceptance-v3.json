@@ -1,0 +1,288 @@
+{
+ "schema": "acceptance-v3",
+ "status": "frozen",
+ "frozen": true,
+ "supersedes": {
+  "schema": "acceptance-v2",
+  "rules_sha256": "77260a903acd19575b70adba88a0c21f51945664d9266dc7c07b944ab4f04d19",
+  "frozen_utc": "2026-11-25T10:31:34+00:00"
+ },
+ "gate_split": "validation",
+ "fit_split": "calibration",
+ "test_lists_sha256": {
+  "gigadb": "d72e6dc01652f548d9fcacec226e9fe9b05290bb6ff9d73bcee70fffadfff5f4",
+  "lemon": "19699d8fe686a2eeb18a673acbb41a9ae708253000c4e999b881d93dd6c10d7f",
+  "eegmmidb": "2d0c60cdb9dbf7b18b7f0dd287fc713ec073724816d78274bae1b3e03c1bae2b",
+  "ssvep": "02167d8a32bda09149ecebc61a589afd5736dd67026ecb59807989e721eb6803",
+  "ds000117": "1057eda3ddbd9657a7909798e7b81864d4cb1aea1acb55427a92ee480f72ea7d"
+ },
+ "split_manifest_sha256": "c10ea6c320e340999576b827cac5b73985adb541bd3a24ef25526912411badb4",
+ "sheet_thresholds": [
+  {
+   "statistic": "aperiodic slope median difference",
+   "tolerance": 0.3,
+   "unit": "subject, bootstrap interval",
+   "task": "T1.08"
+  },
+  {
+   "statistic": "task quota deviation",
+   "tolerance": "<= 2 percentage points",
+   "unit": "epoch/shard",
+   "task": "T2.01"
+  },
+  {
+   "statistic": "band-balanced recipe",
+   "tolerance": ">= 15 % per band",
+   "unit": "band-balance experiment only",
+   "task": "T2.04"
+  },
+  {
+   "statistic": "NMM spectral peak prominence",
+   "tolerance": "<= 2 x real 99th percentile",
+   "unit": "subject",
+   "task": "T2.05, T2.11"
+  },
+  {
+   "statistic": "footprint half-width ratio",
+   "tolerance": "[0.95, 1.05]; resolution-dependent near mesh spacing",
+   "unit": "per sigma",
+   "task": "T2.08"
+  },
+  {
+   "statistic": "normalized boundary jump",
+   "tolerance": "to be set in P0B; 30 % absolute jump diagnostic only",
+   "unit": "-",
+   "task": "T2.09"
+  },
+  {
+   "statistic": "C2ST AUC",
+   "tolerance": "report only",
+   "unit": "grouped by subject/ancestor, bootstrap",
+   "task": "T0.09-T0.11"
+  },
+  {
+   "statistic": "non-inferiority (rollback)",
+   "tolerance": "per task, P0B; 5 % as reference",
+   "unit": "paired fixed set",
+   "task": "R.03"
+  },
+  {
+   "statistic": "G1 recomputation tolerance",
+   "tolerance": "0.002 dB",
+   "unit": "same definition twice",
+   "task": "T0.02"
+  },
+  {
+   "statistic": "storage per sample",
+   "tolerance": "<= 2.5 MB target",
+   "unit": "-",
+   "task": "T1.09"
+  },
+  {
+   "statistic": "float16 relative error",
+   "tolerance": "< 1e-3 else keep float32",
+   "unit": "-",
+   "task": "T1.09"
+  }
+ ],
+ "correctness_checks": "units, closure, splits and storage are exact checks; not relaxed",
+ "illustration_only": "real median inside simulated 25-75 % quantiles (figure, not a gate)",
+ "core": {
+  "task": "ongoing",
+  "datasets": [
+   "gigadb",
+   "lemon",
+   "eegmmidb"
+  ],
+  "statistics": [
+   "aperiodic_exponent",
+   "alpha_peak_db",
+   "eig_2to5_share",
+   "corr_0_40mm"
+  ],
+  "note": "all other ongoing statistics are report-only"
+ },
+ "rules": {
+  "position": {
+   "metric": "|median_sim - median_real| / S",
+   "median_real": "median of validation subjects' medians",
+   "pass_if": "<= 0.5",
+   "estimate": "point"
+  },
+  "width": {
+   "metric": "IQR_sim / S",
+   "fail_if": "95 % bootstrap interval entirely below 0.75 or entirely above 3.0",
+   "bootstrap": "2000 resamples of simulated parents, stratified by family; S fixed"
+  },
+  "coverage": {
+   "covered": "validation subjects whose median lies in the simulated 2.5-97.5 % quantiles",
+   "pass_if": "covered_count >= binom.ppf(0.05, n_gate, 0.95)",
+   "examples": {
+    "11": 9,
+    "13": 11,
+    "18": 15,
+    "26": 23,
+    "40": 36,
+    "54": 48
+   },
+   "also_report": "exact binomial (Clopper-Pearson) 95 % lower bound"
+  },
+  "heterogeneous": {
+   "classify": "from calibration subjects only: spread = (max - min over the three datasets of the median of subject medians) / S; heterogeneous if spread > 1.0",
+   "position": "judged once against the pooled validation subjects of all three datasets, each DATASET weighted 1/3 regardless of its subject count: median_real = weighted median of the subject medians with weight 1/(3 n_d) per subject of dataset d; median_sim = weighted median of the simulated rows of the three views, each view weighted 1/3; pass if <= 0.5",
+   "width_and_coverage": "per dataset, unchanged",
+   "dataset_pass": "pooled position pass AND that dataset's width pass AND that dataset's coverage pass",
+   "report_only": "per-dataset position (position_dataset)",
+   "other_statistics": "per-dataset position rule unchanged",
+   "pool_weighting": "datasets (equal, 1/3 each); v2 used subjects",
+   "implementation": "wp0.realism_v2.evaluate(..., pool_weighting='datasets')"
+  },
+  "sample_size": {
+   "min_distinct_parents_per_stratum": 1000,
+   "below": "rule is report-only and flagged, never counted as passed"
+  },
+  "statistical_unit": {
+   "real": "subject",
+   "simulated": "distinct parent (sample ancestor)"
+  },
+  "gate_split_subjects": {
+   "gigadb": 11,
+   "lemon": 40,
+   "eegmmidb": 18
+  }
+ },
+ "report_only": [
+  "W1 / max(IQR_real, floor) (v1 floors)",
+  "grouped C2ST AUC",
+  "real-vs-real baselines",
+  "all non-core ongoing statistics"
+ ],
+ "pending": {
+  "rms_uv": "pending (WP4): not evaluable until simulated sensors are in microvolts; never counted as passed",
+  "event_and_evoked": "pending until a generator for the task exists; then SSVEP and ds000117 gate on calibration + validation subjects with subject-level k-fold (fit on k-1 folds, check the held-out fold, each subject checked once; where nothing is fitted on those subjects, calibration + validation are pooled directly); test subjects stay unread until P4"
+ },
+ "gates": {
+  "progress": {
+   "phases": [
+    "P1",
+    "P2"
+   ],
+   "reference": "P0 baseline under v2, production mix",
+   "rule": "no core statistic's position worsens by more than 0.1 (in S units) vs the P0 baseline, and the statistics targeted by the phase pass position + width in >= 2 of 3 datasets; for a heterogeneous statistic the position is the pooled-validation position (P0 re-evaluated the same way) and a dataset counts when the pooled position and that dataset's width pass",
+   "targets": {
+    "P1": [
+     "aperiodic_exponent",
+     "alpha_peak_db",
+     "eig_2to5_share",
+     "corr_0_40mm"
+    ],
+    "P2": "event statistics"
+   }
+  },
+  "final_realism": {
+   "when": "end of P3, before training-data generation",
+   "rule": "all evaluable core rules pass, or exactly one fails with a written diagnosis attached; two or more failures fail the gate"
+  },
+  "validation_looks": {
+   "tuning": "calibration subjects only",
+   "looks": "one validation look per phase gate: the full P1 gate (after T1.06 and T1.02), then one per later phase",
+   "record": "every look is counted, dated and given its reason in the change log",
+   "test_split": "unread until P4"
+  }
+ },
+ "pooled_scale": {
+  "aperiodic_exponent": {
+   "S": 0.39131451448468346,
+   "definition": "median over gigadb, lemon, eegmmidb of the calibration IQR (subject-weighted window-level)",
+   "calibration_iqr": {
+    "gigadb": 0.31489484990548644,
+    "lemon": 0.39131451448468346,
+    "eegmmidb": 0.4364026222678762
+   }
+  },
+  "alpha_peak_db": {
+   "S": 7.342045853211229,
+   "definition": "median over gigadb, lemon, eegmmidb of the calibration IQR (subject-weighted window-level)",
+   "calibration_iqr": {
+    "gigadb": 4.344036288993712,
+    "lemon": 7.736946376306444,
+    "eegmmidb": 7.342045853211229
+   }
+  },
+  "eig_2to5_share": {
+   "S": 0.07882955256239049,
+   "definition": "median over gigadb, lemon, eegmmidb of the calibration IQR (subject-weighted window-level)",
+   "calibration_iqr": {
+    "gigadb": 0.06922553559688133,
+    "lemon": 0.09474660572246174,
+    "eegmmidb": 0.07882955256239049
+   }
+  },
+  "corr_0_40mm": {
+   "S": 0.14780392122215025,
+   "definition": "median over gigadb, lemon, eegmmidb of the calibration IQR (subject-weighted window-level)",
+   "calibration_iqr": {
+    "gigadb": 0.1627514481550047,
+    "lemon": 0.04796296473483508,
+    "eegmmidb": 0.14780392122215025
+   }
+  }
+ },
+ "heterogeneity": {
+  "aperiodic_exponent": {
+   "calibration_medians": {
+    "gigadb": 1.1105432011434013,
+    "lemon": 1.347651453469858,
+    "eegmmidb": 1.2280340451747989
+   },
+   "spread_over_S": 0.6059275686175383,
+   "heterogeneous": false
+  },
+  "alpha_peak_db": {
+   "calibration_medians": {
+    "gigadb": 5.612296095454788,
+    "lemon": 8.79644658661256,
+    "eegmmidb": 7.710605049370292
+   },
+   "spread_over_S": 0.43368708869682476,
+   "heterogeneous": false
+  },
+  "eig_2to5_share": {
+   "calibration_medians": {
+    "gigadb": 0.3867169198524205,
+    "lemon": 0.43514754524341037,
+    "eegmmidb": 0.39153526824355095
+   },
+   "spread_over_S": 0.6143714357969864,
+   "heterogeneous": false
+  },
+  "corr_0_40mm": {
+   "calibration_medians": {
+    "gigadb": 0.58126283658713,
+    "lemon": 0.8128031961187412,
+    "eegmmidb": 0.6469846737920727
+   },
+   "spread_over_S": 1.566537326053783,
+   "heterogeneous": true
+  }
+ },
+ "changelog": {
+  "summary": "acceptance-v3 supersedes the frozen acceptance-v2 (rules_sha256 77260a90...). Changed: (1) pooled reference of heterogeneous statistics weights each dataset equally; (2) validation-look policy added to the hashed gates. Everything else is copied verbatim from v2.",
+  "sequence_of_events": [
+   "2026-11-25 10:31 UTC: acceptance-v2 frozen after validation look 3; the P1 progress gate passed under it.",
+   "2026-11-25: the look-3 report showed that the pooled corr 0-40 mm reference was weighted by validation-subject count (LEMON 40 of 69): pooled real median 0.787, close to LEMON's 0.809, while GigaDB's per-dataset position was 1.38.",
+   "2026-11-25: the project owner decided equal dataset weights (1/3 each) for v3, as a design rule, before any P3 evaluation; and limited validation looks to one per phase gate, with tuning on calibration subjects only.",
+   "v3 written as a proposal the same day. P1 look 3 has NOT been re-scored under v3 (that would be another look at validation).",
+   "2026-11-25: owner: freeze v3 now. Frozen with no rule change; the frozen hash equals the proposal hash 82abbcf5... No validation data were evaluated under v3 before freezing."
+  ],
+  "reasons": {
+   "equal_dataset_weights": "A pooled reference weighted by subject count measures agreement mostly with the largest dataset. Each recording system should count equally, independent of how many subjects it contributes.",
+   "validation_looks": "The validation split is development data; three recorded looks so far are acceptable, dozens would turn it into a tuning set. Tuning moves to calibration subjects; validation is looked at once per phase gate."
+  },
+  "unchanged": "v2 stays frozen and is not edited; the P1 progress result (look 3) stands under v2. Heterogeneity classification (corr 0-40 mm only, spread 1.57 S), S, position/width/coverage thresholds and test lists are unchanged.",
+  "decision": "2026-11-25: the project owner decided to freeze v3 now. v3 governs every validation look from the full P1 gate onward (the next look); v2 remains the frozen record of the P1 progress gate (looks 1-3)."
+ },
+ "frozen_utc": "2026-11-25T14:47:27+00:00",
+ "rules_sha256": "82abbcf503e5d365c0de7c40fd1c8ee7e5ee4394ebe0e9d7c74310c2c95da659",
+ "rules_sha256_definition": "sha256 of json.dumps({gate_split, fit_split, test_lists_sha256, split_manifest_sha256, sheet_thresholds, correctness_checks, illustration_only, core, rules, report_only, pending, gates, pooled_scale, heterogeneity}, sort_keys=True, separators=(\",\", \":\"))"
+}

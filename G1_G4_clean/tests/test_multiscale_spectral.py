@@ -70,11 +70,11 @@ class MultiscaleSpectralTests(unittest.TestCase):
         source, metadata, background, _ = generate_source_components(self.sim, self.config('erp', 0))
         self.assertIn('causal', metadata['coefficient_erp_support'])
         self.assertNotIn('erp_support', metadata)
-        self.assertIn('constant offset', metadata['exported_foreground_centering'])
+        self.assertIn('exactly zero before onset', metadata['exported_foreground_centering'])
         foreground = source.astype(float)-background
         prestim = np.arange(128)/128 < self.settings['event_onset_s']
-        self.assertGreater(np.max(np.abs(foreground[:, prestim])), 0)
-        np.testing.assert_allclose(np.ptp(foreground[:, prestim], axis=1), 0, atol=1e-12)
+        self.assertGreater(np.max(np.abs(foreground)), 0)
+        np.testing.assert_allclose(foreground[:, prestim], 0, atol=1e-12)
 
     def test_rest_erp_ersp_fraction_masks_and_component_truth(self):
         for scenario in ('rest', 'erp', 'ersp'):

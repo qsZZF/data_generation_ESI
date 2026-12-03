@@ -1,0 +1,16 @@
+{
+ "name": "g4_prior_v1",
+ "kind": "empirical proposal distribution (mixture of per-subject NPE posteriors), not a population posterior",
+ "created": "2026-12-02",
+ "task": "T2.11 first G4 calibration round (resting state)",
+ "fitted_on": "calibration subjects only: gigadb, lemon, eegmmidb (baseline runs)",
+ "method": "wp2.t211_npe (amortized NPE on the wp2.t210_g4 20,000-row table; SBC reports/wp2/t211/npe_sbc.json)",
+ "latents": "Simulation_G4.esi_mode.LATENTS; screened-out latents drawn uniform",
+ "sha256": "43f46a119c45242047c2cb8767bc381c8abc2e01c4f9d9f5f7d6af843151f54c",
+ "prominence_reference": {
+  "p50": 8.093936003444725,
+  "p99": 85.78504507150144,
+  "limit": 171.5700901430029,
+  "n_subjects": 137
+ }
+}

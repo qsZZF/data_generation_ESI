@@ -1,0 +1,841 @@
+{
+ "declared_rules": "P2 next-step 16 prerequisite: evoked source complexity refit for topo_top2_share (owner 2026-12-03: \"Refit\ntopography first\"). CALIBRATION ONLY; not a look.\n\nWhy: the v5 calibration rehearsal (wp1.evoked_gate folds --acceptance v5, 2026-12-03, 14,000-row pool after #13/#15\nand background round 4) passes the five P1 evoked core statistics but fails topo_top2_share: position 0.72 S\n(limit 0.5; sim median ~0.974 vs real ~0.946, S = 0.031). The share falls only with noise (sim median 0.994 at\n+5 dB single-trial SNR, 0.918 at -15 dB); the SNR range is pinned by the other statistics, so the clean simulated\nresponse has too few spatial components. Lever: Simulation_Common/tasks.yaml evoked_avg.erp_source (the target\nsource and, through pre_event, the preceding-event source).\n\nRules, declared before any run (written to the output first):\n  1. Only evoked_avg.erp_source.n_patches and .sigma_mm change. G-Compose, the residual routes, the SNR / rel\n     procedure (wp1.evoked_gate joint rule) and the acceptance file are unchanged.\n  2. Candidates: n_patches in N_PATCHES x sigma_mm in SIGMAS (c0 = the current setting).\n  3. Screen: N_SCREEN rows per calibration view (7 views), single-trial SNR and rel drawn inside the production\n     ranges (an exact uniform draw on the production rectangle, as restricting the wide pool), the same per-index\n     seeds for every candidate. Scored in-sample against the 7 calibration subjects (subject value = median of its 3\n     condition values; position = |median of subject values - sim median| / S, v5 evoked scale), as\n     wp1.evoked_gate.shipped.\n  4. Feasible: every one of the five P1 evoked core statistics has screen position <= OTHER_MAX. Among feasible\n     candidates the smallest topo_top2_share position wins; ties within TIE go to the smallest move (candidate\n     order). If the winner's topo position > TOPO_MAX (no room for fold refits and validation), stop and report.\n  5. Confirmation: the winner is written to tasks.yaml, the 2,000-per-view calibration pool is rebuilt\n     (wp2.t216_pools evoked) and the v5 rehearsal folds are rerun. The look goes ahead only if all six evoked core\n     statistics pass the rehearsal; otherwise the owner decides.\n\n    python -m wp1.p2_topography_refit [--jobs 16]        resumable per candidate\n",
+ "declared_utc": "2026-12-03T05:15:59+00:00",
+ "g_compose": {
+  "timecourse_cache_dir": "generated_simulation_dataset/compose_cache/timecourses",
+  "libraries": {
+   "G2.npz": "dc279f3214a6cd1c23e83cf8b262239bee55ccc5b574c9e07b7e5bc1eaa77da6",
+   "G3.npz": "1ba244cbd10888e6485f455b46356e8c2e93b655534e85d129766a1acee8a56d",
+   "G4.npz": "daddce26df16c6a565ff7611f5f935af5d1fd1d54c7446610af67f86c0a18371"
+  },
+  "library_frequency_balancing": true,
+  "code_and_config_sha256": "0b329822b923c920d9d52b0d585fb9f3c8cb5b359d6cdabfb876bb07fbdda825",
+  "git_head": "b44fbb2476d0096bb4e724d33f8103669b83d9d6",
+  "git_note": "G-Compose and WP0/WP1 code are uncommitted; the digest identifies the version",
+  "p1_pinned": false,
+  "p2_merged": false,
+  "p2_t215": true
+ },
+ "production_ranges": {
+  "snr": [
+   -10.0,
+   5.0
+  ],
+  "rel": [
+   0.3,
+   1.1
+  ]
+ },
+ "start": {
+  "n_patches": [
+   1,
+   4
+  ],
+  "sigma_mm": [
+   5.0,
+   30.0
+  ],
+  "latency_ms": [
+   50.0,
+   600.0
+  ],
+  "inter_patch_delay_ms": [
+   5.0,
+   50.0
+  ],
+  "n_components": [
+   1,
+   3
+  ],
+  "width_ms": [
+   10.0,
+   80.0
+  ],
+  "gabor_probability": 0.3,
+  "gabor_frequency_hz": [
+   3.0,
+   15.0
+  ]
+ },
+ "candidates": [
+  {
+   "n_patches": [
+    1,
+    4
+   ],
+   "sigma_mm": [
+    5.0,
+    30.0
+   ]
+  },
+  {
+   "n_patches": [
+    1,
+    4
+   ],
+   "sigma_mm": [
+    5.0,
+    20.0
+   ]
+  },
+  {
+   "n_patches": [
+    2,
+    6
+   ],
+   "sigma_mm": [
+    5.0,
+    30.0
+   ]
+  },
+  {
+   "n_patches": [
+    2,
+    6
+   ],
+   "sigma_mm": [
+    5.0,
+    20.0
+   ]
+  },
+  {
+   "n_patches": [
+    3,
+    8
+   ],
+   "sigma_mm": [
+    5.0,
+    30.0
+   ]
+  },
+  {
+   "n_patches": [
+    3,
+    8
+   ],
+   "sigma_mm": [
+    5.0,
+    20.0
+   ]
+  },
+  {
+   "n_patches": [
+    4,
+    10
+   ],
+   "sigma_mm": [
+    5.0,
+    30.0
+   ]
+  },
+  {
+   "n_patches": [
+    4,
+    10
+   ],
+   "sigma_mm": [
+    5.0,
+    20.0
+   ]
+  }
+ ],
+ "n_screen": 100,
+ "results": [
+  {
+   "k": 0,
+   "erp_source": {
+    "n_patches": [
+     1,
+     4
+    ],
+    "sigma_mm": [
+     5.0,
+     30.0
+    ]
+   },
+   "n_rows": 700,
+   "n_errors": 0,
+   "errors": [],
+   "feasible": true,
+   "worst_other": 0.35259238745247945,
+   "topo_position": 0.8452554618779716,
+   "statistics": {
+    "rms_vs_n_slope": {
+     "position": 0.35259238745247945,
+     "width": 1.0299967554495515,
+     "covered": 6,
+     "n": 7,
+     "sim_median": -0.49961589441257975,
+     "real_median": -0.49001371078992995
+    },
+    "baseline_ratio_avg_over_single": {
+     "position": 0.18633128937519824,
+     "width": 2.6874785014987967,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.07262068048095602,
+     "real_median": 0.07663375223274292
+    },
+    "pm_residual_exponent": {
+     "position": 0.23048979767938385,
+     "width": 1.4877391526071033,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 1.4156300977100391,
+     "real_median": 1.4684045516680124
+    },
+    "pm_residual_over_evoked": {
+     "position": 0.025259166498656258,
+     "width": 2.8718909143460247,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.16049312515278077,
+     "real_median": 0.15924499448633136
+    },
+    "gfp_peak_over_baseline": {
+     "position": 0.2656697237986873,
+     "width": 2.2369967134043724,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 8.921001123104979,
+     "real_median": 7.543462274613398
+    },
+    "topo_top2_share": {
+     "position": 0.8452554618779716,
+     "width": 1.3576568304971715,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.9764067725214736,
+     "real_median": 0.9505077127192679
+    },
+    "gfp_peak_latency_ms": {
+     "position": 0.2857142857142857,
+     "width": 1.7142857142857142,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 187.5,
+     "real_median": 171.875
+    },
+    "n_topo_components_95": {
+     "position": 0.0,
+     "width": 1.0,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 2.0,
+     "real_median": 2.0
+    }
+   }
+  },
+  {
+   "k": 1,
+   "erp_source": {
+    "n_patches": [
+     1,
+     4
+    ],
+    "sigma_mm": [
+     5.0,
+     20.0
+    ]
+   },
+   "n_rows": 700,
+   "n_errors": 0,
+   "errors": [],
+   "feasible": true,
+   "worst_other": 0.3460296085037698,
+   "topo_position": 0.7350015527249232,
+   "statistics": {
+    "rms_vs_n_slope": {
+     "position": 0.3460296085037698,
+     "width": 1.035223863491849,
+     "covered": 6,
+     "n": 7,
+     "sim_median": -0.4994371695995012,
+     "real_median": -0.49001371078992995
+    },
+    "baseline_ratio_avg_over_single": {
+     "position": 0.1689001544571988,
+     "width": 2.8520073882024075,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.07299609995760738,
+     "real_median": 0.07663375223274292
+    },
+    "pm_residual_exponent": {
+     "position": 0.22308987520235005,
+     "width": 1.4722887350309726,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 1.4173244324354313,
+     "real_median": 1.4684045516680124
+    },
+    "pm_residual_over_evoked": {
+     "position": 0.006281904463378347,
+     "width": 2.8878975960529085,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.1589345868723325,
+     "real_median": 0.15924499448633136
+    },
+    "gfp_peak_over_baseline": {
+     "position": 0.2635485692017086,
+     "width": 2.2185183115237126,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 8.910002606528778,
+     "real_median": 7.543462274613398
+    },
+    "topo_top2_share": {
+     "position": 0.7350015527249232,
+     "width": 1.5107526336113883,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.9730285363368324,
+     "real_median": 0.9505077127192679
+    },
+    "gfp_peak_latency_ms": {
+     "position": 0.2857142857142857,
+     "width": 1.7142857142857142,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 187.5,
+     "real_median": 171.875
+    },
+    "n_topo_components_95": {
+     "position": 0.0,
+     "width": 1.0,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 2.0,
+     "real_median": 2.0
+    }
+   }
+  },
+  {
+   "k": 2,
+   "erp_source": {
+    "n_patches": [
+     2,
+     6
+    ],
+    "sigma_mm": [
+     5.0,
+     30.0
+    ]
+   },
+   "n_rows": 700,
+   "n_errors": 0,
+   "errors": [],
+   "feasible": true,
+   "worst_other": 0.3691614340313154,
+   "topo_position": 0.2674679708159582,
+   "statistics": {
+    "rms_vs_n_slope": {
+     "position": 0.3691614340313154,
+     "width": 1.0885255796462037,
+     "covered": 7,
+     "n": 7,
+     "sim_median": -0.500067120909135,
+     "real_median": -0.49001371078992995
+    },
+    "baseline_ratio_avg_over_single": {
+     "position": 0.09323743313607255,
+     "width": 3.071757053115915,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.07864183423755353,
+     "real_median": 0.07663375223274292
+    },
+    "pm_residual_exponent": {
+     "position": 0.13859221018424775,
+     "width": 1.4261188184149864,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 1.4366715713411502,
+     "real_median": 1.4684045516680124
+    },
+    "pm_residual_over_evoked": {
+     "position": 0.04574780820537647,
+     "width": 2.7768759603467434,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.15698445899530422,
+     "real_median": 0.15924499448633136
+    },
+    "gfp_peak_over_baseline": {
+     "position": 0.32602919321269946,
+     "width": 2.1116892471366677,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 9.233974362220275,
+     "real_median": 7.543462274613398
+    },
+    "topo_top2_share": {
+     "position": 0.2674679708159582,
+     "width": 1.7534048935930104,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.9587030681872426,
+     "real_median": 0.9505077127192679
+    },
+    "gfp_peak_latency_ms": {
+     "position": 0.42857142857142855,
+     "width": 1.7142857142857142,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 195.3125,
+     "real_median": 171.875
+    },
+    "n_topo_components_95": {
+     "position": 0.0,
+     "width": 1.0,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 2.0,
+     "real_median": 2.0
+    }
+   }
+  },
+  {
+   "k": 3,
+   "erp_source": {
+    "n_patches": [
+     2,
+     6
+    ],
+    "sigma_mm": [
+     5.0,
+     20.0
+    ]
+   },
+   "n_rows": 700,
+   "n_errors": 0,
+   "errors": [],
+   "feasible": true,
+   "worst_other": 0.37200723991943435,
+   "topo_position": 0.030185407631072365,
+   "statistics": {
+    "rms_vs_n_slope": {
+     "position": 0.37200723991943435,
+     "width": 1.0999678426904604,
+     "covered": 7,
+     "n": 7,
+     "sim_median": -0.5001446210244652,
+     "real_median": -0.49001371078992995
+    },
+    "baseline_ratio_avg_over_single": {
+     "position": 0.15297829681442565,
+     "width": 3.150211455586751,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.0799284907795592,
+     "real_median": 0.07663375223274292
+    },
+    "pm_residual_exponent": {
+     "position": 0.12898661897277927,
+     "width": 1.4078010376305181,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 1.4388709304287655,
+     "real_median": 1.4684045516680124
+    },
+    "pm_residual_over_evoked": {
+     "position": 0.10168140563682888,
+     "width": 2.7473552300568067,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.15422061331406428,
+     "real_median": 0.15924499448633136
+    },
+    "gfp_peak_over_baseline": {
+     "position": 0.27641135321576976,
+     "width": 2.1179480067429344,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 8.976698142722253,
+     "real_median": 7.543462274613398
+    },
+    "topo_top2_share": {
+     "position": 0.030185407631072365,
+     "width": 1.9086257613691537,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.9495828163859699,
+     "real_median": 0.9505077127192679
+    },
+    "gfp_peak_latency_ms": {
+     "position": 0.2857142857142857,
+     "width": 1.7142857142857142,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 187.5,
+     "real_median": 171.875
+    },
+    "n_topo_components_95": {
+     "position": 1.0,
+     "width": 1.0,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 3.0,
+     "real_median": 2.0
+    }
+   }
+  },
+  {
+   "k": 4,
+   "erp_source": {
+    "n_patches": [
+     3,
+     8
+    ],
+    "sigma_mm": [
+     5.0,
+     30.0
+    ]
+   },
+   "n_rows": 700,
+   "n_errors": 0,
+   "errors": [],
+   "feasible": true,
+   "worst_other": 0.3176012425050638,
+   "topo_position": 0.3889820441447408,
+   "statistics": {
+    "rms_vs_n_slope": {
+     "position": 0.3176012425050638,
+     "width": 1.0683870777540507,
+     "covered": 6,
+     "n": 7,
+     "sim_median": -0.4986629770754262,
+     "real_median": -0.49001371078992995
+    },
+    "baseline_ratio_avg_over_single": {
+     "position": 0.1685985241823343,
+     "width": 3.904572383014476,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.08026490820798379,
+     "real_median": 0.07663375223274292
+    },
+    "pm_residual_exponent": {
+     "position": 0.13270743679062424,
+     "width": 1.4649459702328698,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 1.4380189876070402,
+     "real_median": 1.4684045516680124
+    },
+    "pm_residual_over_evoked": {
+     "position": 0.11072757116957202,
+     "width": 2.6776735628280526,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.15377361532559958,
+     "real_median": 0.15924499448633136
+    },
+    "gfp_peak_over_baseline": {
+     "position": 0.09834320913580846,
+     "width": 1.7494695679543129,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 8.05338711336756,
+     "real_median": 7.543462274613398
+    },
+    "topo_top2_share": {
+     "position": 0.3889820441447408,
+     "width": 2.095824540933667,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.9385891038753735,
+     "real_median": 0.9505077127192679
+    },
+    "gfp_peak_latency_ms": {
+     "position": 0.42857142857142855,
+     "width": 1.7142857142857142,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 195.3125,
+     "real_median": 171.875
+    },
+    "n_topo_components_95": {
+     "position": 1.0,
+     "width": 1.0,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 3.0,
+     "real_median": 2.0
+    }
+   }
+  },
+  {
+   "k": 5,
+   "erp_source": {
+    "n_patches": [
+     3,
+     8
+    ],
+    "sigma_mm": [
+     5.0,
+     20.0
+    ]
+   },
+   "n_rows": 700,
+   "n_errors": 0,
+   "errors": [],
+   "feasible": true,
+   "worst_other": 0.3036200830836833,
+   "topo_position": 0.6452033191288703,
+   "statistics": {
+    "rms_vs_n_slope": {
+     "position": 0.3036200830836833,
+     "width": 1.0784530269447752,
+     "covered": 6,
+     "n": 7,
+     "sim_median": -0.49828222676770795,
+     "real_median": -0.49001371078992995
+    },
+    "baseline_ratio_avg_over_single": {
+     "position": 0.24589013169270044,
+     "width": 4.133489713060134,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.08192956027898125,
+     "real_median": 0.07663375223274292
+    },
+    "pm_residual_exponent": {
+     "position": 0.11784415072163726,
+     "width": 1.4575594019063367,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 1.4414221829510834,
+     "real_median": 1.4684045516680124
+    },
+    "pm_residual_over_evoked": {
+     "position": 0.16241263720846155,
+     "width": 2.6210876749795706,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.15121970223729428,
+     "real_median": 0.15924499448633136
+    },
+    "gfp_peak_over_baseline": {
+     "position": 0.11499378891122926,
+     "width": 1.7359841197203707,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 8.139722959856153,
+     "real_median": 7.543462274613398
+    },
+    "topo_top2_share": {
+     "position": 0.6452033191288703,
+     "width": 2.195132964764317,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.9307383529217295,
+     "real_median": 0.9505077127192679
+    },
+    "gfp_peak_latency_ms": {
+     "position": 0.42857142857142855,
+     "width": 1.6071428571428572,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 195.3125,
+     "real_median": 171.875
+    },
+    "n_topo_components_95": {
+     "position": 1.0,
+     "width": 1.0,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 3.0,
+     "real_median": 2.0
+    }
+   }
+  },
+  {
+   "k": 6,
+   "erp_source": {
+    "n_patches": [
+     4,
+     10
+    ],
+    "sigma_mm": [
+     5.0,
+     30.0
+    ]
+   },
+   "n_rows": 700,
+   "n_errors": 0,
+   "errors": [],
+   "feasible": true,
+   "worst_other": 0.39235843484186367,
+   "topo_position": 0.7365079032603947,
+   "statistics": {
+    "rms_vs_n_slope": {
+     "position": 0.39235843484186367,
+     "width": 1.1497229789776597,
+     "covered": 7,
+     "n": 7,
+     "sim_median": -0.5006988471437454,
+     "real_median": -0.49001371078992995
+    },
+    "baseline_ratio_avg_over_single": {
+     "position": 0.3346683514218662,
+     "width": 3.6644969144474104,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.08384160289385122,
+     "real_median": 0.07663375223274292
+    },
+    "pm_residual_exponent": {
+     "position": 0.06270977718300472,
+     "width": 1.4389029612411979,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 1.4540461102880482,
+     "real_median": 1.4684045516680124
+    },
+    "pm_residual_over_evoked": {
+     "position": 0.038874776817533596,
+     "width": 2.626027161704674,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.15732407595167103,
+     "real_median": 0.15924499448633136
+    },
+    "gfp_peak_over_baseline": {
+     "position": 0.011841099665375233,
+     "width": 1.6766204969949323,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 7.604860218514131,
+     "real_median": 7.543462274613398
+    },
+    "topo_top2_share": {
+     "position": 0.7365079032603947,
+     "width": 2.295118592002032,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.9279407337506164,
+     "real_median": 0.9505077127192679
+    },
+    "gfp_peak_latency_ms": {
+     "position": 0.5714285714285714,
+     "width": 1.7142857142857142,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 203.125,
+     "real_median": 171.875
+    },
+    "n_topo_components_95": {
+     "position": 1.0,
+     "width": 1.0,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 3.0,
+     "real_median": 2.0
+    }
+   }
+  },
+  {
+   "k": 7,
+   "erp_source": {
+    "n_patches": [
+     4,
+     10
+    ],
+    "sigma_mm": [
+     5.0,
+     20.0
+    ]
+   },
+   "n_rows": 700,
+   "n_errors": 0,
+   "errors": [],
+   "feasible": false,
+   "worst_other": 0.45447169352029787,
+   "topo_position": 1.1696935870263065,
+   "statistics": {
+    "rms_vs_n_slope": {
+     "position": 0.3836872062352743,
+     "width": 1.164995499212122,
+     "covered": 7,
+     "n": 7,
+     "sim_median": -0.5004627027110308,
+     "real_median": -0.49001371078992995
+    },
+    "baseline_ratio_avg_over_single": {
+     "position": 0.45447169352029787,
+     "width": 3.809634201442654,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.0864218426890945,
+     "real_median": 0.07663375223274292
+    },
+    "pm_residual_exponent": {
+     "position": 0.06642758103633677,
+     "width": 1.4770619228100825,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 1.4531948575633815,
+     "real_median": 1.4684045516680124
+    },
+    "pm_residual_over_evoked": {
+     "position": 0.14919857071998754,
+     "width": 2.5911605562177447,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.15187264862860309,
+     "real_median": 0.15924499448633136
+    },
+    "gfp_peak_over_baseline": {
+     "position": 0.06401646673749302,
+     "width": 1.6331859728006732,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 7.875397613774922,
+     "real_median": 7.543462274613398
+    },
+    "topo_top2_share": {
+     "position": 1.1696935870263065,
+     "width": 2.5121612985877784,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 0.9146677027732284,
+     "real_median": 0.9505077127192679
+    },
+    "gfp_peak_latency_ms": {
+     "position": 0.5714285714285714,
+     "width": 1.5714285714285714,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 203.125,
+     "real_median": 171.875
+    },
+    "n_topo_components_95": {
+     "position": 1.0,
+     "width": 0.0,
+     "covered": 7,
+     "n": 7,
+     "sim_median": 3.0,
+     "real_median": 2.0
+    }
+   }
+  }
+ ],
+ "winner": {
+  "k": 3,
+  "erp_source": {
+   "n_patches": [
+    2,
+    6
+   ],
+   "sigma_mm": [
+    5.0,
+    20.0
+   ]
+  },
+  "topo_position": 0.030185407631072365,
+  "worst_other": 0.37200723991943435
+ },
+ "outcome": "winner; confirm by the 2,000-per-view pool and the v5 rehearsal folds"
+}

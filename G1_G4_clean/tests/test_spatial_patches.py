@@ -56,7 +56,7 @@ class PatchSamplingTests(unittest.TestCase):
             with self.subTest(updates=updates), self.assertRaises(ValueError):
                 self.sim.generate_source(replace(self.config, **updates))
 
-    def test_spatial_profile_is_applied_before_demeaning(self):
+    def test_spatial_profile_is_applied_without_demeaning(self):
         from Simulation_G1.spatial import SpatialDynamicsConfig, spatial_envelope
         config = replace(self.config, n_patch=1, seed_vertices=[40],
                          spatial=SpatialDynamicsConfig(mode='diffuse'))
@@ -67,10 +67,35 @@ class PatchSamplingTests(unittest.TestCase):
         weights, _ = spatial_envelope(info['spatial_weights'], np.arange(50)/100, config.spatial,
                                      area_mm2=info['area_mm2'], hop_order=info['hop_order'])
         expected = weights * trace * info['gain']
-        expected -= expected.mean(axis=1, keepdims=True)
         np.testing.assert_allclose(source[info['vertices']], expected, atol=3e-7)
         inactive = np.setdiff1d(np.arange(self.sim.n_sources), info['vertices'])
         self.assertTrue(np.all(source[inactive] == 0))
+
+    def test_ongoing_patch_is_demeaned_and_event_patch_keeps_its_baseline(self):
+        trace = np.sin(np.arange(50)*.4)[None, :] + 1
+        for kind, centered in (('oscillation', True), ('erp', False)):
+            with self.subTest(kind=kind):
+                config = replace(self.config, n_patch=1, seed_vertices=[40], waveform_params=[(kind, {})])
+                with patch.object(self.sim, '_build_roi_signals', return_value=trace):
+                    source, meta = self.sim.generate_source(config)
+                means = source[meta['patches'][0]['vertices']].astype(float).mean(axis=1)
+                if centered:
+                    np.testing.assert_allclose(means, 0, atol=1e-6)
+                else:
+                    self.assertTrue(np.all(means > .5))
+                self.assertIn('ongoing patches demeaned', meta['temporal_centering'])
+
+    def test_mixed_patches_are_events_only_when_every_mixed_row_is_an_event(self):
+        events = G1SourceSimulator._event_patches
+        two = [('erp', {}), ('oscillation', {})]
+        self.assertEqual(events(replace(self.config, connectivity_mode='independent', waveform_params=two), 3),
+                         [True, False, True])
+        for mode in ('correlated', 'causal'):
+            self.assertEqual(events(replace(self.config, connectivity_mode=mode, waveform_params=two), 2), [False]*2)
+            self.assertEqual(events(replace(self.config, connectivity_mode=mode,
+                                            waveform_params=[('erp', {}), ('spike', {})]), 2), [True]*2)
+        self.assertEqual(events(replace(self.config, connectivity_mode='synchronous', waveform_params=two[::-1]), 2),
+                         [False]*2)
 
     def test_source_snr_is_calibrated_after_spatial_demeaning(self):
         from Simulation_G1.spatial import SpatialDynamicsConfig

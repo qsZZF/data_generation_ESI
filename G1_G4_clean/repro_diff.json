@@ -1,0 +1,12 @@
+{
+ "?": {
+  "json": 200,
+  "labels/fs2": 28,
+  "labels/fs3": 28,
+  "labels/fs4": 28,
+  "labels/local_fs3": 28,
+  "sensors/eeg/clean": 28,
+  "sensors/eeg/noisy": 28,
+  "labels/background_fs3": 24
+ }
+}

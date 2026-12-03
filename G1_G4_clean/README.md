@@ -99,3 +99,5 @@ Current named-array training API, active-window SNR and transactional saving: [p
 Data-guided G4 regional-bank export and measured ancestry: [G4 interface](G4_UNIFIED_EXPORT.md).
 
 Current production defaults and QC: [usage](QUALITY_AND_TRAINING_POLICY.md), [sample audit and measured-noise comparison](OPTIMIZATION_RESULTS.md).
+
+Training data plan for G1–G5 (128 Hz, G1 patch + network recipes, SNR definitions): [DATA_GENERATION_PLAN.md](DATA_GENERATION_PLAN.md).

@@ -42,6 +42,9 @@ quality = assess_sample(
 python -m Simulation_G1.training_recipes --config Simulation_G1/training_recipe.production.json
 ```
 
+> 2026-11-17：当前计划改为 128 Hz，并新增 network 配方与按数据类型区分的 SNR 定义，见
+> [DATA_GENERATION_PLAN.md](DATA_GENERATION_PLAN.md)。以下为 2026-11-02 试生成时的设置。
+
 生产配置为 256 Hz、2 秒事件、2 秒 baseline、active-RMS SNR、OAS 协方差。
 空间相关背景采用现有 256-mode LBO，精细残差比例 0.1、8 个分量、10 mm。
 25,000 个空间支撑，训练支撑各 32 个变体，验证/测试支撑各 16 个，目标为 **720,000 个配方**。
